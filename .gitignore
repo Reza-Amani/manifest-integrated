@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors / IDEs (keep shared extension recommendations)
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+.cursor/
+
+# Office lock files
+~$*
+.~lock.*#
+
+# Local secrets (credentials are recorded by env-var name only)
+.env
+.env.*
+
+# Workbench: discovery shim and temporary working files
+.agents/
+scratch/
