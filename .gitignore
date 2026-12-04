@@ -19,5 +19,5 @@ Thumbs.db
 .env.*
 
 # Workbench: discovery shim and temporary working files
-.agents/
+.claude/
 scratch/
