@@ -1,6 +1,6 @@
 # Plans
 
-**Multi-session planning, specs, roadmaps, backlog, and daily continuity notes.** Use this folder to track work that spans sessions so you and agents can pick up cleanly where the last session stopped.
+**Multi-session planning, specs, roadmaps, and the backlog.** Use this folder to track work that spans sessions so you and agents can pick up cleanly where the last session stopped.
 
 ## What lives here
 
@@ -45,12 +45,12 @@ For multi-day tasks that need to be broken down to independent phases.
 
 ### Backlog and daily continuity
 
-- `backlog.plan.md` — the canonical multi-session backlog integrated with structured todos: immediate work, longer-term backlog, and active context. ADRs in [`adr/`](../adr/) remain authoritative if a backlog item conflicts with a decision.
-- `tomorrow.txt` — a short, human-recorded note of what needs to be done tomorrow morning. Keep it quick and informal; move anything durable into `backlog.plan.md` or a plan file.
+- [`backlog.plan.md`](backlog.plan.md) — a plain checkbox list of work that is not in an active plan yet. Check an item when it is done. ADRs in [`adr/`](../adr/) remain authoritative if an item conflicts with a decision.
+- [`tomorrow.txt`](../../tomorrow.txt) at the repo root — a short, human-recorded note of what needs to be done tomorrow morning. It is gitignored. Keep it quick and informal; move anything durable into `backlog.plan.md` or a plan file.
 
 ### Archive (`plans/archive/`)
 
-Created on demand when closing completed work. Archiving preserves the relative layout of finished tasks or epics while leaving active plans, `backlog.plan.md`, and `tomorrow.txt` in place.
+Created on demand when closing completed work. Archiving preserves the relative layout of finished tasks or epics while leaving active plans and `backlog.plan.md` in place.
 
 ## Rules
 

@@ -1,6 +1,6 @@
 # Scripts
 
-**Executable helper scripts** for this repository, covering both project maintenance scripts and manifest plumbing (such as linking `.claude/skills` to [`.agents/skills/`](../.agents/skills/)).
+**Executable helper scripts** for this repository, covering both project maintenance scripts and manifest plumbing. [`link-claude-skills.ps1`](link-claude-skills.ps1) / [`.sh`](link-claude-skills.sh) points `.claude/skills` at [`.agents/skills/`](../.agents/skills/). Run it once after each clone; see [`.agents/reference/setup.ref.md`](../.agents/reference/setup.ref.md).
 
 ## Conventions
 

@@ -18,8 +18,9 @@ Thumbs.db
 .env
 .env.*
 
-# Discovery shim, temporary working files, and short-lived task inputs
+# Discovery shim, temporary working files, short-lived task inputs, and the local morning note
 .claude/
+/tomorrow.txt
 scratch/*
 !scratch/README.md
 inputs/*
