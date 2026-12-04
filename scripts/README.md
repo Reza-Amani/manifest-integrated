@@ -1,0 +1,16 @@
+# Scripts
+
+**Executable helper scripts** for this repository, covering both project maintenance scripts and manifest plumbing (such as linking `.claude/skills` to [`.agents/skills/`](../.agents/skills/)).
+
+## Conventions
+
+- **Naming:** Use descriptive `<verb>-<noun>.<ext>` names (for example `.ps1` for Windows and `.sh` for macOS/Linux, or another language when the project calls for it).
+- **Document usage:** Record common build, test, run, and maintenance commands in `.agents/reference/commands.ref.md` and one-time machine setup in `.agents/reference/setup.ref.md`.
+- **Keep secrets out:** Read credentials from environment variables; never hardcode secret values in scripts.
+- **Keep flow-only helpers with their flow:** If a script only exists to support one flow, put it in that flow's companion folder `.agents/flows/<flow>/` rather than here.
+
+## What does not belong here
+
+- Application or library code → [`source/`](../source/)
+- Throwaway experiments → [`scratch/`](../scratch/)
+- Repeatable agent workflows → [`.agents/flows/`](../.agents/flows/) or [`.agents/skills/`](../.agents/skills/)

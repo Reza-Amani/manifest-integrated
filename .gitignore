@@ -18,6 +18,9 @@ Thumbs.db
 .env
 .env.*
 
-# Workbench: discovery shim and temporary working files
+# Discovery shim, temporary working files, and short-lived task inputs
 .claude/
-scratch/
+scratch/*
+!scratch/README.md
+inputs/*
+!inputs/README.md
