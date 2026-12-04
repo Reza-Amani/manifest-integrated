@@ -36,7 +36,7 @@ Keep the context, the options weighed, the limits, and the consequences. Leave o
 | Steps of a repeatable domain procedure | [`flows/`](../flows/) |
 | Reusable agent workflows and meta-tools | [`skills/`](../skills/) |
 | The result of an investigation or analysis | [`findings/`](../findings/) |
-| Future ideas and deferred work | [`plans/`](../plans/) (`backlog.plan.md`) |
+| Future coding ideas and deferred coding work | [`plans/`](../plans/) (`backlog.plan.md`). Do not open a task folder unless the user asks. Flows and operational work do not go in `plans/`. |
 | Raw source material (contracts, specs, PDFs) | [`library/`](../../library/), linked from the ADR if needed |
 | Secret values, or personal or financial data | Nowhere in `.agents/`. Name credentials by env-var only, and point to data instead of copying it. |
 | Change history | Nowhere. Git keeps it. |

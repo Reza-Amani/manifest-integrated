@@ -107,4 +107,4 @@ _Optional — include only when the flow carries state across runs, chunks large
 - Repo-wide durable decisions and trade-offs → [`adr/`](../adr/)
 - Reusable agent tools (`flow-run`, `flow-capture`, `flow-write`, planning skills, etc.) → [`skills/`](../skills/)
 - Disposable temporary work → [`scratch/`](../../scratch/) (graduate reusable flow helpers into `.agents/flows/<flow>/` when capturing a flow)
-- A one-time outcome → [`plans/`](../plans/)
+- A one-time coding change → [`source/`](../../source/), and [`plans/`](../plans/) only when the user asks for a coding plan. Operational work is not filed under `plans/` either; that process comes later.

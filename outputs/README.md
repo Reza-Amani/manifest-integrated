@@ -2,7 +2,7 @@
 
 **Deliverables you take away.** 
 
-In operation, these are the results of a task, mission, or flow run. In coding, they may be build outputs (unless the repo puts them somewhere else) or reports.
+In operation, these are the results of a task, epic, or flow run. In coding, they may be build outputs (unless the repo puts them somewhere else) or reports.
 
 Examples: a report, a filled-in form, a reconciled spreadsheet, a summary of the week, or a letter ready to send.
 

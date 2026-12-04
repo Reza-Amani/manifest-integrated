@@ -1,6 +1,6 @@
 # Scratch
 
-**Temporary working files** used while exploring, implementing a plan, running a mission, or trialing a flow. Everything here except this README is gitignored.
+**Temporary working files** used while exploring, implementing a plan, working on a task or epic, or trialing a flow. Everything here except this README is gitignored.
 
 Examples: temporary backups, baselines, comparison outputs, quick throwaway scripts, or working copies of files from [`inputs/`](../inputs/).
 
