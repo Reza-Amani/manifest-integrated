@@ -221,7 +221,7 @@ Check whether `<destination>/<repo-name>/` is already a workspace root (the agen
 #### 8b. Apply the integrated template
 
 1. Confirm the workspace has **both** this template repo and the new repo as roots. If still ambiguous, ask which folder is the target.
-2. Apply this integrated template to the new repo as the **target repo** by running [`apply-template`](../apply-template/SKILL.md).
+2. Apply this integrated template to the new repo as the **target repo** by running [`template-bootstrap`](../template-bootstrap/SKILL.md).
 3. Run the apply work as the [`manifester`](../../personas/manifester.agent.md) persona, and remind the user to run `scripts/link-claude-skills.ps1` (or `.sh`) once if they use Claude Code (see [`setup.ref.md`](../../reference/setup.ref.md)).
 
 ## Completion checks

@@ -39,8 +39,8 @@ Single discovery map for the whole repository. Scan the sections below for the r
 - Review and clean up one ADR → [`skills/sanitise-adr`](../skills/sanitise-adr/SKILL.md)
 - Review and clean up one reference doc → [`skills/sanitise-ref`](../skills/sanitise-ref/SKILL.md)
 - Create a new private GitHub repo, optionally using this integrated template → [`skills/create-github-repo`](../skills/create-github-repo/SKILL.md)
-- Bootstrap or upgrade an integrated manifest in another solo repo using this template → [`skills/apply-template`](../skills/apply-template/SKILL.md)
-- Sync recent structural, convention, script, persona, and skill updates from this template into an existing target repo → [`skills/sync-template`](../skills/sync-template/SKILL.md)
+- Bootstrap or upgrade an integrated manifest in another solo repo using this template → [`skills/template-bootstrap`](../skills/template-bootstrap/SKILL.md)
+- Update an existing target repo with recent structural, convention, script, persona, and skill changes from this template → [`skills/template-update`](../skills/template-update/SKILL.md)
 - _(add more skills under `skills/<skill>/SKILL.md` here)_
 
 ## Task → Personas

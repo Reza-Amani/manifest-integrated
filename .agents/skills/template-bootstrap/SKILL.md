@@ -1,9 +1,9 @@
 ---
-name: apply-template
-description: "Bootstraps or upgrades an integrated agent manifest in a *target* solo repository using this integrated template as the source of truth. Handles both new/empty repos and existing repos with code, docs, or operational files: studies the target, interviews the user for what files cannot reveal, moves approved existing files into the integrated layout, and creates or upgrades root AGENTS.md, top-level areas, and `.agents/` with real, repo-specific content. Use when the user opens a target repo alongside this template in one workspace and asks to \"apply the integrated template\", \"apply-template\", \"set up the manifest in my repo\", \"scaffold .agents for this repo\", or \"bootstrap an integrated manifest\"."
+name: template-bootstrap
+description: "Bootstraps or upgrades an integrated agent manifest in a *target* solo repository using this integrated template as the source of truth. Handles both new/empty repos and existing repos with code, docs, or operational files: studies the target, interviews the user for what files cannot reveal, moves approved existing files into the integrated layout, and creates or upgrades root AGENTS.md, top-level areas, and `.agents/` with real, repo-specific content. Use when the user opens a target repo alongside this template in one workspace and asks to \"bootstrap the integrated template\", \"template-bootstrap\", \"set up the manifest in my repo\", \"scaffold .agents for this repo\", or \"bootstrap an integrated manifest\"."
 ---
 
-# Apply Template
+# Template Bootstrap
 
 This skill installs a working integrated manifest into **another solo repository** in the same workspace, using this template (`manifest-integrated`) as the pattern. It handles both brand-new repos and existing repos with code, docs, or operational files, producing real documents tailored to the target repo instead of copying template examples or placeholders.
 
@@ -149,12 +149,12 @@ Write into the **target** repo, following [`manifest-structure.rule.md`](../../r
 - Top-level area READMEs — copy `library/README.md`, `inputs/README.md`, `outputs/README.md`, `runs/README.md`, `scratch/README.md`, `scripts/README.md`, and `source/README.md` if missing (skip `source/README.md` if the target uses another standard code directory like `src/` or `packages/`). Do not overwrite tailored READMEs, do not create on-demand folders (`outputs/review/`, `.agents/plans/archive/`) until they hold real files, and do not add empty placeholder files.
 - `scripts/link-claude-skills.ps1` and `scripts/link-claude-skills.sh` — copy both verbatim from this template.
 - `.agents/rules/manifest-structure.rule.md` — copy from this template (remove the template-scope quote, and keep the code folder note accurate for the target).
-- `.agents/rules/routing.rule.md` — write a real discovery map pointing only to files that actually exist in the target repo. Remove template-only rows (`apply-template`, `sync-template`, `create-github-repo`) and template placeholder comments that no longer apply.
+- `.agents/rules/routing.rule.md` — write a real discovery map pointing only to files that actually exist in the target repo. Remove template-only rows (`template-bootstrap`, `template-update`, `create-github-repo`) and template placeholder comments that no longer apply.
 - `.agents/rules/terms.rule.md` — keep the integrated layout and work-concept terms (`manifest`, `Claude skills link`, `ADR`, `library`, `raw inputs` / `inputs folder`, `task`, `epic`, `flow`, `run`, `gate`, `trigger`, `status`) and add the target's real domain terms. Remove the template-authoring role terms (`integrated template`, `coding template`, `workbench template`, `target repo`) unless the target needs them.
 - Manifest folder READMEs — copy `rules/README.md`, `adr/README.md`, `reference/README.md`, `flows/README.md`, `skills/README.md`, `personas/README.md`, `plans/README.md`, `findings/README.md`, and `learning/README.md` if missing.
 - `.agents/reference/setup.ref.md` — fill with the target's real prerequisites, runtime/build setup, external connectors, env-var names (never secret values), verify checks, and the `scripts/link-claude-skills` command for Claude Code. Where details are not known yet, leave a brief, clearly marked `_(to be filled in)_` note instead of inventing fake tools.
 - `.agents/personas/` — copy `manifester.agent.md`, `plain-speaker.agent.md`, and `delegator.agent.md` from this template, plus any target-specific persona the user asked for (such as `reviewer.agent.md`).
-- `.agents/skills/` — copy all **target-usable** skills from this template (such as `flow-run`, `flow-capture`, `flow-write`, `manifest-capture`, `re-pitch`, `sanitise-manifest`, `sanitise-adr`, `sanitise-ref`, and any other target-usable coding, planning, or manifest skills present in this template). Preserve any existing target skills. **Never copy template-side workspace tools** (`apply-template`, `sync-template`, `create-github-repo`) into the target.
+- `.agents/skills/` — copy all **target-usable** skills from this template (such as `flow-run`, `flow-capture`, `flow-write`, `manifest-capture`, `re-pitch`, `sanitise-manifest`, `sanitise-adr`, `sanitise-ref`, and any other target-usable coding, planning, or manifest skills present in this template). Preserve any existing target skills. **Never copy template-side workspace tools** (`template-bootstrap`, `template-update`, `create-github-repo`) into the target.
 - `.agents/plans/backlog.plan.md` — keep the coding-backlog structure, seeded with real open coding work from steps 4–5 if any (never invent fake items, and never list flows or operational work here).
 
 **Produce as the target warrants (real content only, never template examples):**
@@ -172,7 +172,7 @@ Write into the **target** repo, following [`manifest-structure.rule.md`](../../r
 **Upgrade path specifics:** for an existing manifest, make the smallest set of changes that brings it into line with `manifest-structure.rule.md` — add missing core files, fix misplaced docs, repair suffixes and relative links, and fill obvious gaps. If upgrading legacy coding plans, rename former `*.master.plan` files to `*.master.md` and legacy detailed plans to `*.planning.md`, move loose spec/plan/criteria files into `plans/<task>/` only with user confirmation, keep `backlog.plan.md` directly in `.agents/plans/`, and repair all affected links. List anything that needs human judgment instead of guessing.
 
 **Never copy template-only files into the target:**
-- `apply-template`, `sync-template`, `create-github-repo`
+- `template-bootstrap`, `template-update`, `create-github-repo`
 - This template's `README.md`, `LICENSE` (unless the user explicitly asks for a license), or local `tomorrow.txt`
 
 ### 8. Verify and Handle the Optional Claude Code Link

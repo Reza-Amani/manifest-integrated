@@ -1,13 +1,13 @@
 ---
-name: sync-template
-description: "Brings recent advances from this integrated template into an existing *target* solo repo's `.agents/`, scripts, and top-level scaffolding without undoing any changes the user applied to their manifest. Compares template history and structure against the target repo, applies clean structural, convention, persona, script, and skill updates surgically, skips template-only content, and asks the user with a clear recommendation whenever a logical conflict or ambiguity arises. Use when the user opens their repo alongside this template in one workspace and asks to \"sync the integrated template\", \"sync-template\", \"bring in recent manifest updates\", \"update my manifest from the template\", or \"pull integrated-template changes\"."
+name: template-update
+description: "Brings recent advances from this integrated template into an existing *target* solo repo's `.agents/`, scripts, and top-level scaffolding without undoing any changes the user applied to their manifest. Compares template history and structure against the target repo, applies clean structural, convention, persona, script, and skill updates surgically, skips template-only content, and asks the user with a clear recommendation whenever a logical conflict or ambiguity arises. Use when the user opens their repo alongside this template in one workspace and asks to \"update from the integrated template\", \"template-update\", \"bring in recent manifest updates\", \"update my manifest from the template\", or \"pull integrated-template changes\"."
 ---
 
-# Sync Template
+# Template Update
 
 Bring **recent structural, convention, script, persona, and skill advances** from this integrated template (`manifest-integrated`) into an existing target repo, while keeping every user customization and all real target content intact.
 
-This is the counterpart to [`apply-template`](../apply-template/SKILL.md): that skill bootstraps a new or un-scaffolded repo; this one upgrades an existing integrated repo without undoing the user's work.
+This is the counterpart to [`template-bootstrap`](../template-bootstrap/SKILL.md): that skill bootstraps a new or un-scaffolded repo; this one updates an existing integrated repo without undoing the user's work.
 
 **Persona:** Run this skill as the [`manifester`](../../personas/manifester.agent.md) — plain English, smallest surgical edit, correct placement and links, and no hard-wrapped Markdown prose.
 
@@ -17,7 +17,7 @@ This is the counterpart to [`apply-template`](../apply-template/SKILL.md): that 
 - The target repo already uses the integrated `.agents/` layout.
 - This template has recent improvements the user wants to pull into the target.
 
-Do **not** use this on a repo that has no `.agents/` manifest yet — use [`apply-template`](../apply-template/SKILL.md) instead. Do **not** use an ordinary sync to convert a repo from another template layout (`.manifest/` or `.team_manifest/` + `.local_manifest/`); use [`apply-template`](../apply-template/SKILL.md) or a deliberate migration so local decisions and files are carried forward cleanly.
+Do **not** use this on a repo that has no `.agents/` manifest yet — use [`template-bootstrap`](../template-bootstrap/SKILL.md) instead. Do **not** use an ordinary update to convert a repo from another template layout (`.manifest/` or `.team_manifest/` + `.local_manifest/`); use [`template-bootstrap`](../template-bootstrap/SKILL.md) or a deliberate migration so local decisions and files are carried forward cleanly.
 
 ## Hard Rules
 
@@ -50,7 +50,7 @@ Task progress:
 
 - **Source:** this integrated template repo (`manifest-integrated`, read-only).
 - **Target:** the user's solo repo with `.agents/`. If more than two workspace folders are open (for example, alongside `manifests-hub` or sibling templates) or the target is ambiguous, **ask the user** before proceeding. If only template or hub folders are open, stop and ask the user to add the target repo to the workspace.
-- If the target has no `.agents/` manifest yet (or uses a different template layout such as `.manifest/` or `.team_manifest/` + `.local_manifest/`), stop and direct the user to [`apply-template`](../apply-template/SKILL.md).
+- If the target has no `.agents/` manifest yet (or uses a different template layout such as `.manifest/` or `.team_manifest/` + `.local_manifest/`), stop and direct the user to [`template-bootstrap`](../template-bootstrap/SKILL.md).
 - Run `git -C <target> status --short` so you see any uncommitted user work and preserve it.
 
 ### 2. Scope Recent Updates from Template Git History
@@ -91,7 +91,7 @@ Use this table to classify every difference you find:
 
 | Bring across cleanly (logical integrated progress, no conflict) | Skip (template-only or target-specific) | Ask the user with a recommendation (logical conflict or ambiguity) |
 | --- | --- | --- |
-| New folder types, naming suffixes, placement rules, or lifecycle conventions | Template-side workspace tools (`apply-template`, `sync-template`, `create-github-repo`) | A template rule or convention conflicts with an accepted ADR or target domain rule (`authority.rule.md`, `data-handling.rule.md`) |
+| New folder types, naming suffixes, placement rules, or lifecycle conventions | Template-side workspace tools (`template-bootstrap`, `template-update`, `create-github-repo`) | A template rule or convention conflicts with an accepted ADR or target domain rule (`authority.rule.md`, `data-handling.rule.md`) |
 | New target-usable skills (flow, manifest, coding, planning, debugging, or review skills) | Template's own `README.md`, `LICENSE`, local `tomorrow.txt`, and template-only placeholders ("Target repos: replace this line...") | A shared file (rule, persona, skill, README, or script) has **both** a new template advance **and** local user edits that touch overlapping logic |
 | Improvements to existing unmodified shared skills, personas, or folder READMEs | Target's real ADRs, references, flows, coding plans, backlog items, findings, learning records, `source/`, `library/`, `inputs/`, `outputs/`, `runs/` | Unsure whether a target difference is an intentional customization or an outdated copy of the template |
 | `scripts/link-claude-skills.*` fixes and required `.gitignore` entries (`.claude/`, `/tomorrow.txt`, `scratch/*`, `inputs/*`) | Changes the target already has or improved upon locally | Adopting a new convention would require renaming, moving, or rewriting existing target files, plans, or flows |
