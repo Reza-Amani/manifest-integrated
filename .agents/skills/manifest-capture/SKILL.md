@@ -34,7 +34,7 @@ Task progress:
 
 Read only what this task needs:
 
-- Root [`AGENTS.md`](../../../AGENTS.md), [`routing.rule.md`](../../rules/routing.rule.md), [`manifest-structure.rule.md`](../../rules/manifest-structure.rule.md), [`terms.rule.md`](../../rules/terms.rule.md), [`plain-speaker.agent.md`](../../personas/plain-speaker.agent.md), and [`manifester.agent.md`](../../personas/manifester.agent.md), plus `authority.rule.md` and `data-handling.rule.md` under `.agents/rules/` when present.
+- Root [`AGENTS.md`](../../../AGENTS.md), [`routing.rule.md`](../../rules/routing.rule.md), [`manifest-structure.rule.md`](../../rules/manifest-structure.rule.md), [`terms.rule.md`](../../rules/terms.rule.md), [`plain-speaker.agent.md`](../../personas/plain-speaker.agent.md), and [`manifester.agent.md`](../../personas/manifester.agent.md), plus `authority.rule.md`, `data-handling.rule.md`, and `template-sync.rule.md` under `.agents/rules/` when present.
 - Open folder guides ([`reference/README.md`](../../reference/README.md), [`adr/README.md`](../../adr/README.md), [`findings/README.md`](../../findings/README.md), [`flows/README.md`](../../flows/README.md)) and existing domain files **only** for the targets and topics touched in this turn.
 
 Gather candidate material using one or more source lenses (a single request often combines them):
@@ -50,7 +50,7 @@ Split mixed material by role so each fact lands in one canonical home per [`mani
 | Material | Target | Deciding test |
 | --- | --- | --- |
 | Codebase subsystem, project commands (`commands.ref.md`), new-PC setup (`setup.ref.md`), external system, source, mailbox, drive, connector, account, contact, read/write access, credential env-var name, or agent-ready facts extracted from `library/` | `.agents/reference/<topic>.ref.md` | Describes *how things work, facts, mechanisms, or how things are set up* |
-| Repo-wide mandate (authority limits, approval boundaries, data handling) or canonical project term (`terms.rule.md`) | `.agents/rules/<category>.rule.md` | Governs the whole repo as a standing rule or shared term |
+| Repo-wide mandate (authority limits, approval boundaries, data handling), canonical project term (`terms.rule.md`), or template sync exemption / file-protection rule (`template-sync.rule.md`) | `.agents/rules/<category>.rule.md` | Governs the whole repo as a standing rule, shared term, or template-sync policy (never alter `last_synced_commit` or `last_synced_date` in `template-sync.rule.md`) |
 | Durable architecture, policy, vendor/tool choice, threshold, or cadence **plus why it was chosen** | `.agents/adr/NNNN-short-title.adr.md` | Passes **all three** tests in [`adr/README.md`](../../adr/README.md): hard to reverse, surprising without context, and a real trade-off (if not, put it in `reference/` or `rules/`) |
 | Point-in-time investigation, discrepancy check, performance dig, vendor comparison, or root-cause discovery | `.agents/findings/YYYY-MM-DD-<topic>.md` | Records a specific question or discovery, how it was checked, and the result at a point in time (also move any lasting mechanic into `reference/`) |
 | Deferred coding idea or future coding improvement | `.agents/plans/backlog.plan.md` | Future coding work rather than current truth. Open a task folder only when the user asks. Flows and operational work do not go in `plans/`. |

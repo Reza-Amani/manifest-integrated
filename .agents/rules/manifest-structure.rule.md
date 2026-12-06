@@ -78,6 +78,7 @@ Project-wide rules and the routing map (`<category>.rule.md`).
 - [`routing.rule.md`](routing.rule.md) — single discovery map for the whole repo.
 - `manifest-structure.rule.md` (this file) — layout and placement rules.
 - [`terms.rule.md`](terms.rule.md) — canonical project vocabulary.
+- `template-sync.rule.md` (in target repos) — tracks the last synced template commit, exempted capabilities/paths, and protected local customizations.
 - Target repos add domain rules alongside these, for example:
   - `authority.rule.md` — what the agent may do alone, what needs approval, and what it must never do.
   - `data-handling.rule.md` — what may be committed, what must be redacted, and how binary or sensitive outputs are pointed to instead of stored.

@@ -14,7 +14,7 @@ The manifest should end smaller and sharper than it started. Work autonomously: 
 ## Inputs and Scope
 
 - Use the repository named by the user, or the sole unambiguous target in the workspace. Ask if several repositories could be the target; do not assume the template repository is the target.
-- Read the target's root [`AGENTS.md`](../../../AGENTS.md), [`routing.rule.md`](../../rules/routing.rule.md), [`manifest-structure.rule.md`](../../rules/manifest-structure.rule.md), and ADR policy ([`adr/README.md`](../../adr/README.md)) before editing. Follow the target's conventions, not a fresh copy of this template.
+- Read the target's root [`AGENTS.md`](../../../AGENTS.md), [`routing.rule.md`](../../rules/routing.rule.md), [`manifest-structure.rule.md`](../../rules/manifest-structure.rule.md), `.agents/rules/template-sync.rule.md` (when present), and ADR policy ([`adr/README.md`](../../adr/README.md)) before editing. Follow the target's conventions, not a fresh copy of this template. Treat any capability or path listed under `exempt_capabilities` or `exempt_paths` in `template-sync.rule.md` as intentionally absent rather than missing scaffolding, and do not modify `last_synced_commit` or `last_synced_date`.
 - Audit the canonical files under `.agents/`, plus root `AGENTS.md` and `README.md`. Do not edit through `.claude/skills`; it is only a link to `.agents/skills/`.
 - Inspect existing changes and preserve unrelated work. Limit edits to manifest documents and affected links or routing entries.
 - Treat application code and operational records as protected. Do not edit them to make a document true:
