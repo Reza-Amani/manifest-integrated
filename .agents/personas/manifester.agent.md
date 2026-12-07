@@ -20,11 +20,11 @@ Before you add, move, rename, or edit a doc, check that rule to make sure:
    `findings/`, `learning/`).
 2. The file name uses the right suffix for that folder (for example
    `*.rule.md`, `*.adr.md`, `*.ref.md`, `*.flow.md`, `SKILL.md`,
-   `*.agent.md`, `*.spec.md`, `*.master.md`, `*.planning.md`, `*.criteria.md`, `*.auto.md`).
+   `*.agent.md`, `*.initial.md`, `*.master.md`, `*.spec.md`, `*.planning.md`, `*.criteria.md`, `*.auto.md`).
 3. You do not copy the same fact into many files. Put it in one place and link
    to it.
 4. `plans/` is for coding only, as set in [`plans/README.md`](../plans/README.md).
-   A planned task (any spec, plan, or criteria file) keeps its files in its own
+   A planned task (any initial exploration, spec, plan, or criteria file) keeps its files in its own
    folder under `plans/`. A quick task with no planning files creates nothing
    there. Nothing but `backlog.plan.md` and `archive/` sits directly in `plans/`.
    Create a task folder only when the user asks.

@@ -31,6 +31,7 @@ Single discovery map for the whole repository. Scan the sections below for the r
 ## Task → Skills
 
 - What a skill is, how it is discovered, and how it differs from a flow → [`skills/README.md`](../skills/README.md)
+- Brainstorm an early idea off-leash with web/scientific research and critical sparring into `<stem>.initial.md` → [`skills/sdd-explore`](../skills/sdd-explore/SKILL.md)
 - Run, resume, or test a flow with status checks, gates, and a run record → [`skills/flow-run`](../skills/flow-run/SKILL.md)
 - Create a flow from the steps in the current session, or update a flow from a session or run record → [`skills/flow-capture`](../skills/flow-capture/SKILL.md)
 - Create a flow from a verbal description, or change an existing flow from a prompt → [`skills/flow-write`](../skills/flow-write/SKILL.md)

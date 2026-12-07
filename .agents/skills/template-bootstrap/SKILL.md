@@ -174,7 +174,7 @@ Write into the **target** repo, following [`manifest-structure.rule.md`](../../r
 - `.agents/findings/YYYY-MM-DD-topic.md` — migrate or record real dated investigations only.
 - `THIRD_PARTY_NOTICES.md` — preserve or add required third-party notices if any copied template skill carries third-party attribution.
 
-**Upgrade path specifics:** for an existing manifest, make the smallest set of changes that brings it into line with `manifest-structure.rule.md` — add missing core files, fix misplaced docs, repair suffixes and relative links, and fill obvious gaps. If upgrading legacy coding plans, rename former `*.master.plan` files to `*.master.md` and legacy detailed plans to `*.planning.md`, move loose spec/plan/criteria files into `plans/<task>/` only with user confirmation, keep `backlog.plan.md` directly in `.agents/plans/`, and repair all affected links. List anything that needs human judgment instead of guessing.
+**Upgrade path specifics:** for an existing manifest, make the smallest set of changes that brings it into line with `manifest-structure.rule.md` — add missing core files, fix misplaced docs, repair suffixes and relative links, and fill obvious gaps. If upgrading legacy coding plans, rename former `*-initial.md` files to `*.initial.md`, `*.master.plan` files to `*.master.md`, legacy detailed plans to `*.planning.md`, and `*.manager.md` files to `*.auto.md`, move loose spec/plan/criteria files into `plans/<task>/` only with user confirmation, keep `backlog.plan.md` directly in `.agents/plans/`, and repair all affected links. List anything that needs human judgment instead of guessing.
 
 **Never copy template-only files into the target:**
 - `template-bootstrap`, `template-update`, `create-github-repo`

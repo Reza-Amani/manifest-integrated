@@ -106,7 +106,7 @@ Reusable agent workflows (`<skill-name>/SKILL.md`), such as coding and planning 
 Role-specific agent focus and constraints (`<role>.agent.md`), with `name` and `description` YAML frontmatter.
 
 ### `plans/`
-Coding specs, implementation plans, criteria, epics, and the backlog (`backlog.plan.md`). Flows and operational work do not go here. A quick coding task with no planning files creates nothing in `plans/`. When a spec, plan, or criteria file is created, that task gets its own folder under `plans/`; only `backlog.plan.md` and `archive/` sit directly in `plans/`. An agent creates a task folder only when the user asks. Which files each task keeps and how stages connect are set by [`plans/README.md`](../plans/README.md) and [`reference/sdd-flow.ref.md`](../reference/sdd-flow.ref.md). Suffixes: `*-initial.md`, `*.master.md`, `*.spec.md`, `*.planning.md`, `*.criteria.md`, `*.auto.md`. Completed work archives under `plans/archive/`. Human intent controls initial ideas and specs; link between stages instead of copying them.
+Coding specs, implementation plans, criteria, initial explorations, epics, and the backlog (`backlog.plan.md`). Flows and operational work do not go here. A quick coding task with no planning files creates nothing in `plans/`. When an initial exploration, spec, plan, or criteria file is created, that task gets its own folder under `plans/`; only `backlog.plan.md` and `archive/` sit directly in `plans/`. An agent creates a task folder only when the user asks. Which files each task keeps and how stages connect are set by [`plans/README.md`](../plans/README.md) and [`reference/sdd-flow.ref.md`](../reference/sdd-flow.ref.md). Suffixes: `*.initial.md`, `*.master.md`, `*.spec.md`, `*.planning.md`, `*.criteria.md`, `*.auto.md`. Completed work archives under `plans/archive/`. Human intent controls initial ideas and specs; link between stages instead of copying them.
 
 ### `findings/`
 Dated records of point-in-time investigations, discrepancies, or root-cause analyses (`YYYY-MM-DD-topic.md`). Durable choices that follow go in `adr/`; durable system facts go in `reference/`.
@@ -177,7 +177,7 @@ Never ignore `.agents/`.
 | `flows/` | `<flow>.flow.md` (optional `<flow>/` folder only when needed) |
 | `skills/` | `<skill>/SKILL.md` |
 | `personas/` | `<role>.agent.md` |
-| `plans/` | `<task>/` or `<epic>/` folders holding `*-initial.md`, `*.master.md`, `*.spec.md`, `*.planning.md`, `*.criteria.md`, `*.auto.md`; plus `backlog.plan.md` |
+| `plans/` | `<task>/` or `<epic>/` folders holding `*.initial.md`, `*.master.md`, `*.spec.md`, `*.planning.md`, `*.criteria.md`, `*.auto.md`; plus `backlog.plan.md` |
 | `findings/` | `YYYY-MM-DD-topic.md` |
 | `learning/` | `YYYY-MM-DD-topic.md` |
 | `scripts/` | `<verb>-<noun>.ps1` / `.sh` |

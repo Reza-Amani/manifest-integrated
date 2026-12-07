@@ -2,22 +2,22 @@
 
 This reference defines how coding work moves from user intent to shipped, documented code in an integrated repository. Every pre-implementation artifact is optional, so you run only the stages a task actually warrants while keeping clear boundaries between stages.
 
-A quick coding change that needs no spec, plan, or criteria file creates nothing under [`.agents/plans/`](../plans/). Invoking any `sdd-*` skill opens a dedicated dash-case folder under `.agents/plans/<task>/` (or `.agents/plans/<epic>/`), and all files for that work live inside that folder; see [`plans/README.md`](../plans/README.md). When multiple repositories are open in one workspace (for example alongside a template or coordination hub), resolve the target repository first and write all `sdd-*` artifacts, tests, code, and manifest updates strictly in that target repository.
+A quick coding change that needs no exploration, spec, plan, or criteria file creates nothing under [`.agents/plans/`](../plans/). Invoking any `sdd-*` skill opens a dedicated dash-case folder under `.agents/plans/<task>/` (or `.agents/plans/<epic>/`), and all files for that work live inside that folder; see [`plans/README.md`](../plans/README.md). When multiple repositories are open in one workspace (for example alongside a template or coordination hub), resolve the target repository first and write all `sdd-*` artifacts, tests, code, and manifest updates strictly in that target repository.
 
 ## Artifacts and Roles
 
 | File | Created by | Required? | Purpose |
 | --- | --- | --- | --- |
-| `<epic>-initial.md` | User, preserved by `sdd-epic` | Epics only | Faithful capture of the user's starting epic idea |
+| `<stem>.initial.md` | `sdd-explore` (or user / `sdd-epic`) | Optional (epics always keep `<epic>.initial.md`) | Pre-spec exploration notes: starting thoughts, highlighted and agreed points, ruled-out ideas, scientific/prior-art findings, and open questions |
 | `<epic>.master.md` | `sdd-epic` | Epics only | High-level epic outcome, architecture, boundaries, and numbered independent phases (`01-<phase-slug>`) |
 | `<stem>.spec.md` | `sdd-spec` (or `sdd-auto`) | Optional | Plain-language intended behavior and scenarios |
 | `<stem>.planning.md` | `sdd-plan` | Optional | Cursor Plan Mode implementation steps; links to `<stem>.spec.md` or embeds `## Spec` |
 | `<stem>.criteria.md` | `sdd-criteria` | Optional | Behavioral and narrative acceptance criteria plus pre-implementation red test contract; links to spec source or embeds `## Spec` |
 | `<stem>.auto.md` | `sdd-auto` | `sdd-auto` runs only | Orchestration checkpoint: chosen stages, delegation log, review findings, and pending human checks |
 
-For a standalone task, `<stem>` matches the folder name (`.agents/plans/<task>/<task>.*`). For an epic phase, `<stem>` is the exact numbered phase ID from `<epic>.master.md` inside the epic folder (`.agents/plans/<epic>/<01-phase-slug>.*`).
+For a standalone task or newly explored feature, `<stem>` matches the folder name (`.agents/plans/<stem>/<stem>.*` — a future session turns `<stem>.initial.md` into `<stem>.spec.md` or `<stem>.master.md`). For an epic phase, `<stem>` is the exact numbered phase ID from `<epic>.master.md` inside the epic folder (`.agents/plans/<epic>/<01-phase-slug>.*`).
 
-Each artifact has one job: the **spec** states **what should happen**, the **plan** states **how to build it**, and **criteria** state **how to prove it works**. Even when a stage is skipped, keep those roles distinct rather than mixing implementation steps into specs or test assertions into plans.
+Each artifact has one job: the **initial** file captures **open-ended discovery before a clear vision exists**, the **spec** states **what should happen**, the **plan** states **how to build it**, and **criteria** state **how to prove it works**. Even when a stage is skipped, keep those roles distinct rather than mixing implementation steps into specs or test assertions into plans.
 
 ## Spec Resolution (Single Source of Truth)
 
@@ -33,6 +33,7 @@ Because `<stem>.spec.md` is optional, intended behavior is recorded in **one** c
 
 Any combination below is valid for a standalone task or a single epic phase (when both `sdd-plan` and `sdd-criteria` are used, `sdd-plan` always runs before `sdd-criteria`):
 
+- **Discovery first (hazy idea, prior-art or scientific exploration):** `sdd-explore` (`<stem>.initial.md`) → _(future session: `sdd-spec`, `sdd-epic`, or `sdd-auto`)_
 - **Full rigour (complex and risk-sensitive):** `sdd-spec` → `sdd-plan` → `sdd-criteria` → `sdd-implement` → `sdd-wrapup`
 - **Plan-led (large or structural change, low ambiguity):** prompt → `sdd-plan` → `sdd-implement` → `sdd-wrapup` _(optionally running `sdd-criteria` after `sdd-plan` before `sdd-implement`)_
 - **Criteria-led (from prompt or spec, no plan):** prompt (or `sdd-spec`) → `sdd-criteria` → `sdd-implement` → `sdd-wrapup`
@@ -41,35 +42,41 @@ Any combination below is valid for a standalone task or a single epic phase (whe
 
 ## Grilling Depth
 
-`sdd-epic`, `sdd-spec`, and the grilling step of `sdd-auto` begin by asking the user to choose a grilling depth (skipping the question only when the user already stated their preferred depth in the prompt or supplied a ready spec):
+`sdd-epic`, `sdd-spec`, and the grilling step of `sdd-auto` begin by asking the user to choose a grilling depth (skipping the question only when the user already stated their preferred depth in the prompt or supplied a ready spec; `sdd-explore` uses open-ended brainstorming rather than a grilling tree):
 
 - **`Deep`** — walk every branch of the design tree one question at a time, stress-testing edge cases, failure and recovery behavior, and domain terms against [`terms.rule.md`](../rules/terms.rule.md) and [`adr/`](../adr/).
 - **`Standard` (default recommendation)** — ask one question at a time only about genuine trade-offs, unclear boundaries, and high-impact scenarios; infer straightforward details and list those assumptions before writing the file.
 - **`Light`** — ask only blocking essentials where guessing risks building the wrong thing (zero to a few questions); infer the rest and list assumptions before writing.
 
-Across all depths: look up facts in the codebase and `.agents/` rather than asking the user, reuse answers already settled earlier in the chat without re-asking, and give a recommended answer with every question.
+Across all depths: look up facts in the codebase and `.agents/` rather than asking the user, reuse answers already settled earlier in the chat (or in `<stem>.initial.md`) without re-asking, and give a recommended answer with every question.
 
 ## Skills and Stage Rules
 
-### 1. `sdd-epic` (Epic Roadmap)
+### 1. `sdd-explore` (Open-Minded Discovery and Brainstorming)
 
-- **Inputs:** Verbal epic explanation or an existing `.agents/plans/<epic>/<epic>-initial.md`.
-- **Behavior:** Asks grilling depth first. Preserves the user's starting words faithfully in `<epic>-initial.md` without adding inferred requirements. Grills at epic level only: overall outcome, boundaries, cross-phase requirements, high-level architecture, and phase split.
+- **Inputs:** Verbal prompt containing initial thoughts, intentions, and interests (or an existing `.agents/plans/<stem>/<stem>.initial.md` to continue exploring).
+- **Behavior:** Runs an open-minded, anti-sycophantic brainstorming session. Deliberately steps off-leash from ADRs, domain rules, and existing manifest/architectural boundaries during ideation so unconventional directions are not censored early (safe because it makes no code or manifest edits beyond `<stem>.initial.md`). Searches the web for similar applications, prior art, and reports, and consults reputable primary/scientific sources whenever domain science or deep technical facts are involved. Candidly criticises and challenges weak assumptions, proactively suggests unrequested alternatives and extensions, and captures user-highlighted points, agreements, ruled-out ideas (with reasons), discovered facts (with citations), and open questions.
+- **Output:** `.agents/plans/<stem>/<stem>.initial.md` in a dedicated directory for the new feature — structured pre-spec exploration notes, not a finalized vision or spec. A future session turns `<stem>.initial.md` into `<stem>.spec.md` (via `sdd-spec` or `sdd-auto`) or `<stem>.master.md` (via `sdd-epic`).
+
+### 2. `sdd-epic` (Epic Roadmap)
+
+- **Inputs:** Verbal epic explanation or an existing `.agents/plans/<epic>/<epic>.initial.md` (written by the user or produced by `sdd-explore`).
+- **Behavior:** Asks grilling depth first. Preserves `<epic>.initial.md` if it already exists (or faithfully captures the user's starting words in `<epic>.initial.md` without adding inferred requirements when starting from a verbal prompt). Re-engages repo ADRs and rules (reconciling any off-leash ideas carried over from `sdd-explore`) and grills at epic level only: overall outcome, boundaries, cross-phase requirements, high-level architecture, and phase split.
 - **Output:** `.agents/plans/<epic>/<epic>.master.md` with YAML frontmatter (`name`, `overview`, `todos` with numbered IDs like `01-<phase-slug>`, `isProject: true`) and matching Markdown phase checkboxes. Each phase must deliver a meaningful standalone outcome small enough for one spec/plan cycle. Does not write phase specs, file-level steps, criteria, or code.
 
-### 2. `sdd-spec` (Behavioral Spec)
+### 3. `sdd-spec` (Behavioral Spec)
 
-- **Inputs:** Verbal task prompt, or one numbered phase from `<epic>.master.md`.
-- **Behavior:** Asks grilling depth first. Interviews the user one question at a time while sharpening terminology against [`terms.rule.md`](../rules/terms.rule.md) and checking [`adr/`](../adr/) and code facts. Captures observable behavior across normal, boundary, error, and recovery scenarios in plain language without prescribing internal architecture, file edits, or test cases.
-- **Output:** `.agents/plans/<task>/<task>.spec.md` (or `.agents/plans/<epic>/<01-phase-slug>.spec.md`), ending with `## Potential manifest files to update` listing any rules, ADRs, or references made stale by the session's choices (left unedited until implementation or wrap-up).
+- **Inputs:** Verbal task prompt, an existing `<stem>.initial.md` (from `sdd-explore` or the user), or one numbered phase from `<epic>.master.md`.
+- **Behavior:** Asks grilling depth first. Interviews the user one question at a time (seeding from settled/highlighted points and ruled-out items in `<stem>.initial.md` when present) while sharpening terminology against [`terms.rule.md`](../rules/terms.rule.md) and checking [`adr/`](../adr/) and code facts — reconciling any off-leash exploration ideas against repo constraints. Captures observable behavior across normal, boundary, error, and recovery scenarios in plain language without prescribing internal architecture, file edits, or test cases.
+- **Output:** `.agents/plans/<task>/<task>.spec.md` (or `.agents/plans/<epic>/<01-phase-slug>.spec.md`), linking to `<stem>.initial.md` when present and ending with `## Potential manifest files to update` listing any rules, ADRs, or references made stale by the session's choices (left unedited until implementation or wrap-up).
 
-### 3. `sdd-plan` (Implementation Plan)
+### 4. `sdd-plan` (Implementation Plan)
 
 - **Inputs:** Either `<stem>.spec.md` or a verbal prompt directly. Rejects `<epic>.master.md` as a direct input; a single phase must be selected.
 - **Spec handling:** When `<stem>.spec.md` exists, records a relative link to `<stem>.spec.md` and leaves it untouched (reporting any blocking spec contradictions to the user first). When invoked from a verbal prompt only (no `<stem>.spec.md`), asks brief clarifying questions only if the prompt is too vague to plan safely, writes a concise plain-language `## Spec` section at the top of `<stem>.planning.md`, and plans from it.
 - **Detail and output:** Researches the repo via [`routing.rule.md`](../rules/routing.rule.md), ADRs, references, and code, then writes `<stem>.planning.md` in Cursor Plan Mode format (YAML frontmatter `todos` with `status: pending`, plus goals, approach, file-level changes, out-of-scope, manifest files to update, and risks). Uses high-detail mode (exact signatures, sketches, anchors, explicit do-not-change notes) when a smaller model will implement or the change is easy to get wrong. Does not add acceptance criteria or write tests.
 
-### 4. `sdd-criteria` (Acceptance Criteria and Red Tests)
+### 5. `sdd-criteria` (Acceptance Criteria and Red Tests)
 
 - **Inputs:** `<stem>.planning.md`, `<stem>.spec.md`, or a verbal prompt directly. Rejects `<epic>.master.md`.
 - **Spec handling:**
@@ -82,7 +89,7 @@ Across all depths: look up facts in the codebase and `.agents/` rather than aski
   - **Skips:** On a test-invalidating redesign or when no suitable test infrastructure exists, skips pre-implementation test authoring and records the reason alongside command-based or manual checks.
 - **Verification:** Runs newly authored tests to confirm they fail for the expected missing behavior (compile failure on a not-yet-built planned API also counts as red) and records the exact command and failure in `<stem>.criteria.md`. Leaves `<stem>.spec.md` and `<stem>.planning.md` byte-for-byte unchanged.
 
-### 5. `sdd-implement` (Build and Verify)
+### 6. `sdd-implement` (Build and Verify)
 
 - **Inputs:** `<stem>.planning.md` and/or `<stem>.criteria.md`, or `<stem>.spec.md` directly (when both plan and criteria were skipped). Rejects `<epic>.master.md`.
 - **Preparation:** Resolves the spec via [Spec Resolution](#spec-resolution-single-source-of-truth), reads relevant ADRs and references via [`routing.rule.md`](../rules/routing.rule.md), and keeps any temporary baselines or working files strictly under top-level [`scratch/`](../../scratch/) (`scratch/<stem>/`).
@@ -92,7 +99,7 @@ Across all depths: look up facts in the codebase and `.agents/` rather than aski
   - **Test protection:** Treats pre-existing and criteria-authored tests as a protected contract and tries to make them pass strictly through production implementation. If a test must be edited (for example, a flaw in the test itself, a boundary adjustment on a no-plan test, or a scope change), **stops, explains why the test needs to change, and obtains user permission** before modifying the test.
 - **Closeout (standalone):** Applies manifest doc updates in scope (`reference/*.ref.md`, `terms.rule.md`, `commands.ref.md`, `routing.rule.md`), removes disposable `scratch/<stem>/` contents (unless asked to retain them), updates plan todo statuses and the matching phase checkbox in `<epic>.master.md` when applicable, and reports verification results.
 
-### 6. `sdd-wrapup` (Docs, Checkboxes, and Archive)
+### 7. `sdd-wrapup` (Docs, Checkboxes, and Archive)
 
 - **Inputs:** An active task folder (`.agents/plans/<task>/`), a named completed phase in `.agents/plans/<epic>/`, or a finished epic folder (`.agents/plans/<epic>/`).
 - **User sign-off:** Invoking `sdd-wrapup` means the user considers the task ready to wrap up. **It does not run test suites and does not prompt the user to run tests or checks.**
@@ -111,7 +118,7 @@ When `sdd-auto` starts, the main agent **automatically adopts the [`delegator`](
 
 | Step | Stage | Runs in | Model tier | Notes |
 | --- | --- | --- | --- | --- |
-| 1 | Grill & specify (`sdd-spec`) | **Main agent** (never a subagent) | Original / main model | Asks grilling depth (`Deep` / `Standard` / `Light`) first unless already stated or a ready `<stem>.spec.md` exists; keeps user Q&A and judgment in the main thread |
+| 1 | Grill & specify (`sdd-spec`) | **Main agent** (never a subagent) | Original / main model | Asks grilling depth (`Deep` / `Standard` / `Light`) first unless already stated or a ready `<stem>.spec.md` exists (using `<stem>.initial.md` as starting context when present); keeps user Q&A and judgment in the main thread |
 | 2 | Optional-stage selection | **Main agent** | Original / main model | At the end of grilling, recommends and asks the user which optional stages to include: **Planning**, **Criteria**, **Post-implementation tests**, and **Pre-wrapup reviewer** |
 | 3 | Plan (`sdd-plan`, if chosen) | Fresh subagent | **Same model as main agent** (inherit) | Clean context window with full reasoning strength for architecture and file design |
 | 4 | Criteria (`sdd-criteria`, if chosen) | Fresh subagent | **Midsize model** | Translates spec/plan into `<stem>.criteria.md` and red pre-implementation tests |
@@ -140,8 +147,9 @@ The user may accept the recommended set or choose any combination (including ski
 
 ## Change Boundaries
 
-- **`sdd-epic`** owns `<epic>-initial.md` and `<epic>.master.md` only.
-- **`sdd-spec`** owns `<stem>.spec.md` only; it records stale manifest candidates at the bottom of the spec without editing them yet.
+- **`sdd-explore`** owns `<stem>.initial.md` only; it steps off-leash from ADRs and rules during ideation and never edits code, tests, flows, or other manifest files.
+- **`sdd-epic`** owns `<epic>.initial.md` (creating it only when none exists yet) and `<epic>.master.md` only.
+- **`sdd-spec`** owns `<stem>.spec.md` only; it leaves `<stem>.initial.md` untouched and records stale manifest candidates at the bottom of the spec without editing them yet.
 - **`sdd-plan`** owns `<stem>.planning.md` only; it never edits `<stem>.spec.md`, `<stem>.criteria.md`, tests, or production code.
 - **`sdd-criteria`** owns `<stem>.criteria.md` and new pre-implementation tests; it never edits `<stem>.spec.md`, `<stem>.planning.md`, or production code.
 - **`sdd-implement`** owns production code, deferred tests, in-scope manifest updates, `scratch/<stem>/`, and completion status markers; it never silently edits spec/plan/criteria requirements and must explain and get user approval before editing pre-existing or criteria-authored tests.
