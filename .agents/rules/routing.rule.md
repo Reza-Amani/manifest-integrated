@@ -48,7 +48,7 @@ Single discovery map for the whole repository. Scan the sections below for the r
 
 - `plain-speaker` — short, complete replies in plain English → [`personas/plain-speaker.agent.md`](../personas/plain-speaker.agent.md)
 - `manifester` — manifest keeper who writes and fixes manifest docs in plain English → [`personas/manifester.agent.md`](../personas/manifester.agent.md)
-- `delegator` — user-invoked when a heavy model orchestrates an epic, a large coding task, or a flow-building session and hands volume work to cheaper subagents → [`personas/delegator.agent.md`](../personas/delegator.agent.md)
+- `delegator` — invoked by the user (or automatically by `sdd-auto`) when a heavy model orchestrates an epic, a coding task, or a flow-building session and hands volume work to cheaper subagents → [`personas/delegator.agent.md`](../personas/delegator.agent.md)
 
 ## Task → Plans
 
