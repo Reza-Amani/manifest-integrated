@@ -8,7 +8,7 @@ A quick coding change that needs no exploration, spec, plan, or criteria file cr
 
 | File | Created by | Required? | Purpose |
 | --- | --- | --- | --- |
-| `<stem>.initial.md` | `sdd-explore` (or user / `sdd-epic`) | Optional (epics always keep `<epic>.initial.md`) | Pre-spec exploration notes: starting thoughts, highlighted and agreed points, ruled-out ideas, scientific/prior-art findings, and open questions |
+| `<stem>.initial.md` | `sdd-explore` (or user / `sdd-epic`) | Optional (epics always keep `<epic>.initial.md`) | Pre-spec coding exploration notes: starting thoughts, current codebase reality and flaws (when applicable), highlighted and agreed points, ruled-out ideas, technical/scientific/prior-art findings, and open questions |
 | `<epic>.master.md` | `sdd-epic` | Epics only | High-level epic outcome, architecture, boundaries, and numbered independent phases (`01-<phase-slug>`) |
 | `<stem>.spec.md` | `sdd-spec` (or `sdd-auto`) | Optional | Plain-language intended behavior and scenarios |
 | `<stem>.planning.md` | `sdd-plan` | Optional | Cursor Plan Mode implementation steps; links to `<stem>.spec.md` or embeds `## Spec` |
@@ -33,7 +33,7 @@ Because `<stem>.spec.md` is optional, intended behavior is recorded in **one** c
 
 Any combination below is valid for a standalone task or a single epic phase (when both `sdd-plan` and `sdd-criteria` are used, `sdd-plan` always runs before `sdd-criteria`):
 
-- **Discovery first (hazy idea, prior-art or scientific exploration):** `sdd-explore` (`<stem>.initial.md`) → _(future session: `sdd-spec`, `sdd-epic`, or `sdd-auto`)_
+- **Discovery first (hazy feature idea, refactor/flaw brainstorm, or technical/scientific exploration):** `sdd-explore` (`<stem>.initial.md`) → _(future session: `sdd-spec`, `sdd-epic`, or `sdd-auto`)_
 - **Full rigour (complex and risk-sensitive):** `sdd-spec` → `sdd-plan` → `sdd-criteria` → `sdd-implement` → `sdd-wrapup`
 - **Plan-led (large or structural change, low ambiguity):** prompt → `sdd-plan` → `sdd-implement` → `sdd-wrapup` _(optionally running `sdd-criteria` after `sdd-plan` before `sdd-implement`)_
 - **Criteria-led (from prompt or spec, no plan):** prompt (or `sdd-spec`) → `sdd-criteria` → `sdd-implement` → `sdd-wrapup`
@@ -52,11 +52,11 @@ Across all depths: look up facts in relevant `reference/*.ref.md` docs, ADRs, an
 
 ## Skills and Stage Rules
 
-### 1. `sdd-explore` (Open-Minded Discovery and Brainstorming)
+### 1. `sdd-explore` (Open-Minded Coding Discovery and Brainstorming)
 
-- **Inputs:** Verbal prompt containing initial thoughts, intentions, and interests (or an existing `.agents/plans/<stem>/<stem>.initial.md` to continue exploring).
-- **Behavior:** Runs an open-minded, anti-sycophantic brainstorming session. Deliberately steps off-leash from ADRs, domain rules, and existing manifest/architectural boundaries during ideation so unconventional directions are not censored early (safe because it makes no code or manifest edits beyond `<stem>.initial.md`). Searches the web for similar applications, prior art, and reports, and consults reputable primary/scientific sources whenever domain science or deep technical facts are involved. Candidly criticises and challenges weak assumptions, proactively suggests unrequested alternatives and extensions, and captures user-highlighted points, agreements, ruled-out ideas (with reasons), discovered facts (with citations), and open questions.
-- **Output:** `.agents/plans/<stem>/<stem>.initial.md` in a dedicated directory for the new feature — structured pre-spec exploration notes, not a finalized vision or spec. A future session turns `<stem>.initial.md` into `<stem>.spec.md` (via `sdd-spec` or `sdd-auto`) or `<stem>.master.md` (via `sdd-epic`).
+- **Inputs:** Verbal prompt containing initial feature thoughts, refactoring ideas, suspected architectural/design flaws, or research-heavy coding questions (or an existing `.agents/plans/<stem>/<stem>.initial.md` to continue exploring).
+- **Behavior:** Runs an open-minded, anti-sycophantic coding brainstorming session. Treats existing ADRs, rules, and code structure strictly as diagnostic context rather than ideation constraints (safe because it makes no code or manifest edits beyond `<stem>.initial.md`). Actively explores the existing codebase (`reference/*.ref.md`, source files, call graphs, invariants, tests) when brainstorming refactors, flaw repairs, or technical-debt overhauls, while keeping codebase inspection lighter for greenfield features. Searches the web for similar implementations, architecture patterns, libraries, benchmarks, and reputable primary/scientific sources. Candidly challenges design assumptions, proactively suggests simpler (`0.1x` deletion/simplification), bolder (`10x` architectural rethink), and migration-path alternatives, and captures verified codebase observations, user-highlighted points, agreements, ruled-out ideas (with reasons), discovered facts (with citations), and open questions.
+- **Output:** `.agents/plans/<stem>/<stem>.initial.md` in a dedicated directory for the task or refactor — structured pre-spec exploration notes, not a finalized spec, plan, or patch. A future session turns `<stem>.initial.md` into `<stem>.spec.md` (via `sdd-spec` or `sdd-auto`) or `<stem>.master.md` (via `sdd-epic`), or hands off to `debug-agent` if exploration narrows down to an isolated runtime bug.
 
 ### 2. `sdd-epic` (Epic Roadmap)
 
@@ -148,7 +148,7 @@ The user may accept the recommended set or choose any combination (including ski
 
 ## Change Boundaries
 
-- **`sdd-explore`** owns `<stem>.initial.md` only; it steps off-leash from ADRs and rules during ideation and never edits code, tests, flows, or other manifest files.
+- **`sdd-explore`** owns `<stem>.initial.md` only; it reads existing code and references freely for diagnosis while staying off-leash from ADRs and rules during ideation, and never edits code, tests, flows, or other manifest files.
 - **`sdd-epic`** owns `<epic>.initial.md` (creating it only when none exists yet) and `<epic>.master.md` only.
 - **`sdd-spec`** owns `<stem>.spec.md` only; it leaves `<stem>.initial.md` untouched and records stale manifest candidates at the bottom of the spec without editing them yet.
 - **`sdd-plan`** owns `<stem>.planning.md` only; it never edits `<stem>.spec.md`, `<stem>.criteria.md`, tests, or production code.

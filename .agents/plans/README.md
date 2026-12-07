@@ -22,15 +22,15 @@ plans/
 
 For single-feature or day-scale coding tasks. All pre-implementation files are optional; you choose which stages to run (or let `sdd-auto` recommend them). Creating any of these files makes the work a planned task, so its files go in `plans/<task>/` — see [`../reference/sdd-flow.ref.md`](../reference/sdd-flow.ref.md) for full stage and input rules:
 
-- `<task>.initial.md` — pre-spec exploration notes, highlighted ideas, ruled-out options, and web/scientific findings (from [`sdd-explore`](../skills/sdd-explore/SKILL.md)), before a clear spec or epic exists.
-- `<task>.spec.md` — intended behavior and scenarios in plain language (from `sdd-spec`). When skipped, `sdd-plan` or `sdd-criteria` embeds a brief `## Spec` section instead.
-- `<task>.planning.md` — detailed implementation plan (from `sdd-plan`).
-- `<task>.criteria.md` — behavioral and narrative criteria plus red tests when supported (from `sdd-criteria`).
-- `<task>.auto.md` — orchestration checkpoint when run end to end through `sdd-auto`.
+- `<task>.initial.md` — pre-spec coding exploration notes, observed codebase reality/flaws, highlighted ideas, ruled-out options, and technical/scientific findings (from [`sdd-explore`](../skills/sdd-explore/SKILL.md)), before a clear spec or epic exists.
+- `<task>.spec.md` — intended behavior and scenarios in plain language (from [`sdd-spec`](../skills/sdd-spec/SKILL.md)). When skipped, `sdd-plan` or `sdd-criteria` embeds a brief `## Spec` section instead.
+- `<task>.planning.md` — detailed implementation plan (from [`sdd-plan`](../skills/sdd-plan/SKILL.md)).
+- `<task>.criteria.md` — behavioral and narrative criteria plus red tests when supported (from [`sdd-criteria`](../skills/sdd-criteria/SKILL.md)).
+- `<task>.auto.md` — orchestration checkpoint when run end to end through [`sdd-auto`](../skills/sdd-auto/SKILL.md).
 
 When to add each stage:
 
-- **Explore (`sdd-explore`):** when the idea is still rough, open-ended, or needs prior-art and scientific/domain research and candid sparring before committing to a spec or epic.
+- **Explore (`sdd-explore`):** when a feature idea is still rough, or when brainstorming refactoring directions, flaw repairs, or technical/scientific trade-offs with codebase reconnaissance and candid sparring before committing to a spec or epic.
 - **Spec (`sdd-spec`):** when requirements are ambiguous or edge cases are not thought through yet. Grilling surfaces the gaps.
 - **Plan (`sdd-plan`):** when architecture is non-trivial, boundaries are tricky, or change volume is large enough that a separate session or smaller model benefits from a file-by-file blueprint.
 - **Criteria (`sdd-criteria`):** when the feature is risk-sensitive or testable and needs explicit behavioral proof and red tests before coding.
@@ -40,7 +40,7 @@ When to add each stage:
 For multi-day coding tasks that need to be broken down into independent phases:
 
 - `<epic>.initial.md` — starting intent and pre-epic discovery notes (carried over from `sdd-explore` or written by the user, or captured from the user's starting prompt by `sdd-epic`).
-- `<epic>.master.md` — high-level roadmap with architecture and independently plannable numbered phases (such as `01-<phase-slug>`), produced by `sdd-epic`.
+- `<epic>.master.md` — high-level roadmap with architecture and independently plannable numbered phases (such as `01-<phase-slug>`), produced by [`sdd-epic`](../skills/sdd-epic/SKILL.md).
 - `<01-phase-slug>.spec.md`, `<01-phase-slug>.planning.md`, `<01-phase-slug>.criteria.md`, `<01-phase-slug>.auto.md` — optional per-phase artifacts following the same flexible SDD stages (plus optional `<01-phase-slug>.initial.md` if a phase is explored separately).
 
 ### Backlog and daily continuity

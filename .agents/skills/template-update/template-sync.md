@@ -61,7 +61,7 @@ Use these exact names under `exempt_capabilities`. Exempting a capability covers
 
 | Capability | Files and skills exempted | Shared-file ripple effects skipped or removed |
 | --- | --- | --- |
-| `flows` | `.agents/flows/**`, `runs/**`, `.agents/skills/flow-*` (current and future) | Flow section and rows in `routing.rule.md`; `flow`, `run`, `gate`, `trigger`, and `status` terms in `terms.rule.md`; `runs/` and flow mentions in `AGENTS.md`, `manifest-structure.rule.md`, and `outputs/review/` |
+| `flows` | `.agents/flows/**`, `runs/**`, `.agents/skills/flow-*` (current and future), `.agents/skills/explore/**` | Flow section and rows in `routing.rule.md` (including `explore`); `flow`, `run`, `gate`, `trigger`, and `status` terms in `terms.rule.md`; `runs/` and flow mentions in `AGENTS.md`, `manifest-structure.rule.md`, and `outputs/review/` |
 | `code` | `source/**` (or the target's code folder), `.agents/plans/**` (including `backlog.plan.md`), `.agents/skills/sdd-*` (current and future), `.agents/skills/debug-agent/**`, `.agents/skills/review-changes/**`, `.agents/personas/reviewer.agent.md`, `.agents/reference/sdd-flow.ref.md` | Code-folder mention and backlog/plans bullets in `AGENTS.md`; `source/` and `plans/` sections and placement rules in `manifest-structure.rule.md`; `Plans` section and routing rows for the covered skills, persona, and reference; `task` and `epic` terms in `terms.rule.md`; code-only setup boilerplate |
 | `learning` | `.agents/learning/**` | Learning row in `routing.rule.md`; `learning/` section and placement rule in `manifest-structure.rule.md` |
 | `findings` | `.agents/findings/**` | Findings row in `routing.rule.md`; `findings/` section and placement rule in `manifest-structure.rule.md` |

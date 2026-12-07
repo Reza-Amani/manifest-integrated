@@ -33,7 +33,15 @@ Read any `*.ref.md` row whose topic relates to the current session before explor
 ## Task → Skills
 
 - What a skill is, how it is discovered, and how it differs from a flow → [`skills/README.md`](../skills/README.md)
-- Brainstorm an early idea off-leash with web/scientific research and critical sparring into `<stem>.initial.md` → [`skills/sdd-explore`](../skills/sdd-explore/SKILL.md)
+- Brainstorm a coding idea, refactoring direction, or flaw repair off-leash with codebase reconnaissance, web/scientific research, and critical sparring into `<stem>.initial.md` → [`skills/sdd-explore`](../skills/sdd-explore/SKILL.md)
+- Grill a large coding task or `<epic>.initial.md` into a high-level phased roadmap (`<epic>.master.md`) → [`skills/sdd-epic`](../skills/sdd-epic/SKILL.md)
+- Grill a task, `<stem>.initial.md`, or epic phase into a plain-language behavioral spec (`<stem>.spec.md`) → [`skills/sdd-spec`](../skills/sdd-spec/SKILL.md)
+- Turn a spec, verbal prompt, or single epic phase into a Cursor Plan Mode implementation plan (`<stem>.planning.md`) → [`skills/sdd-plan`](../skills/sdd-plan/SKILL.md)
+- Turn a plan, spec, verbal prompt, or single epic phase into acceptance criteria (`<stem>.criteria.md`) and pre-implementation red tests → [`skills/sdd-criteria`](../skills/sdd-criteria/SKILL.md)
+- Build and verify a planned coding task or single epic phase from `<stem>.planning.md`, `<stem>.criteria.md`, and/or `<stem>.spec.md` → [`skills/sdd-implement`](../skills/sdd-implement/SKILL.md)
+- Close out a completed coding task, epic phase, or epic: update `reference/*.ref.md` and affected flows, tick checkboxes, clean `scratch/`, and archive → [`skills/sdd-wrapup`](../skills/sdd-wrapup/SKILL.md)
+- Orchestrate one coding task or single epic phase end to end (inline grilling, user-selected optional stages, `delegator` subagents, `<stem>.auto.md` checkpoint, wrap-up) → [`skills/sdd-auto`](../skills/sdd-auto/SKILL.md)
+- Brainstorm an operational idea, new flow concept, existing-flow rethink, or tool comparison off-leash into `findings/YYYY-MM-DD-<topic>.md` (flows-only / non-coding exploration) → [`skills/explore`](../skills/explore/SKILL.md)
 - Diagnose and fix a specific bug or performance regression using runtime evidence → [`skills/debug-agent`](../skills/debug-agent/SKILL.md)
 - Review staged, unstaged, and untracked changes without editing files → [`skills/review-changes`](../skills/review-changes/SKILL.md)
 - Run, resume, or test a flow with status checks, gates, and a run record → [`skills/flow-run`](../skills/flow-run/SKILL.md)

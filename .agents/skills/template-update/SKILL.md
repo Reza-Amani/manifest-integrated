@@ -90,7 +90,7 @@ Inspect and compare these counterparts between source and target, skipping any f
 - `.agents/reference/setup.ref.md` — sync only the shared Claude Code skills-link snippet (unless `claude-link` is exempted) and generic setup guidance; leave the target's real prerequisites, connectors, credentials, and verify checks untouched.
 - `.agents/reference/sdd-flow.ref.md` — sync SDD workflow updates unless `code` is exempted.
 - `.agents/personas/` — `manifester.agent.md`, `plain-speaker.agent.md`, `delegator.agent.md`, `reviewer.agent.md` (unless `code` is exempted), and any other non-exempt shared personas.
-- `.agents/skills/` — non-exempt target-usable skills, including `flow-*` unless `flows` is exempted and `sdd-*`, `debug-agent`, and `review-changes` unless `code` is exempted.
+- `.agents/skills/` — non-exempt target-usable skills, including `flow-*` and `explore` unless `flows` is exempted and `sdd-*`, `debug-agent`, and `review-changes` unless `code` is exempted.
 - `.agents/plans/backlog.plan.md` — header/rule wording updates only if `code` is not exempted; never touch real backlog items.
 - `THIRD_PARTY_NOTICES.md` — add or update attribution only if syncing an adapted third-party skill that requires it.
 
