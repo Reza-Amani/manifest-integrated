@@ -88,6 +88,7 @@ Inspect and compare these counterparts between source and target, skipping any f
 - `.agents/rules/template-sync.rule.md` — target-owned policy and sync state (create if missing; update `last_synced_commit`, `last_synced_date`, and any user-approved exemption/protection changes in Step 6).
 - Manifest folder READMEs (`rules/README.md`, `adr/README.md`, `reference/README.md`, `flows/README.md`, `skills/README.md`, `personas/README.md`, `plans/README.md`, `findings/README.md`, `learning/README.md`), skipping any exempted folder.
 - `.agents/reference/setup.ref.md` — sync only the shared Claude Code skills-link snippet (unless `claude-link` is exempted) and generic setup guidance; leave the target's real prerequisites, connectors, credentials, and verify checks untouched.
+- `.agents/reference/sdd-flow.ref.md` — sync SDD workflow updates unless `code` or `plans` is exempted.
 - `.agents/personas/` — `manifester.agent.md`, `plain-speaker.agent.md`, `delegator.agent.md`, and any newly added shared personas not listed in `exempt_paths`.
 - `.agents/skills/` — target-usable skills (such as `flow-*` unless `flows` is exempted, `sdd-*` unless `code` is exempted, `manifest-capture`, `re-pitch`, `sanitise-manifest`, `sanitise-adr`, `sanitise-ref`, and any newly added target-usable skills not covered by `exempt_capabilities` or `exempt_paths`).
 - `.agents/plans/backlog.plan.md` — header/rule wording updates only if `plans` is not exempted; never touch real backlog items.

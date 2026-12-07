@@ -20,6 +20,7 @@ Single discovery map for the whole repository. Scan the sections below for the r
 
 - What belongs in a reference doc, and what does not → [`reference/README.md`](../reference/README.md)
 - Set up the repo on a new PC, including the `.claude/skills` link → [`reference/setup.ref.md`](../reference/setup.ref.md)
+- Spec-driven development (SDD) stages, optional artifacts, and `sdd-*` workflow → [`reference/sdd-flow.ref.md`](../reference/sdd-flow.ref.md)
 - _(add `commands.ref.md` and subsystem, system, connector, and lifecycle docs under `reference/*.ref.md`)_
 
 ## Task → Flows
@@ -52,6 +53,7 @@ Single discovery map for the whole repository. Scan the sections below for the r
 ## Task → Plans
 
 - Where specs, plans, criteria, and epics go → [`plans/README.md`](../plans/README.md)
+- Spec-driven development (SDD) flow and stage rules → [`reference/sdd-flow.ref.md`](../reference/sdd-flow.ref.md)
 - Backlog: work not yet in an active plan → [`plans/backlog.plan.md`](../plans/backlog.plan.md)
 - _(add active coding epics and plans here)_
 

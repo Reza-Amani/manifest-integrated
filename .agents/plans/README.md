@@ -18,36 +18,28 @@ plans/
 └── archive/             # completed work (on demand)
 ```
 
-### Small tasks (`plans/<task>/`)
+### Planned tasks (`plans/<task>/`)
 
-For coding tasks that are not worth a full spec-driven process and fit in one session. All of these files are optional; the user decides which ones to create. Creating any of them makes the task a planned task, so the file goes in `plans/<task>/`:
+For single-feature or day-scale coding tasks. All pre-implementation files are optional; you choose which stages to run (or let `sdd-auto` recommend them). Creating any of these files makes the work a planned task, so its files go in `plans/<task>/` — see [`../reference/sdd-flow.ref.md`](../reference/sdd-flow.ref.md) for full stage and input rules:
 
-- `<task>.spec.md` — intended behavior and scenarios in plain language.
-- `<task>.planning.md` — detailed implementation plan.
-- `<task>.criteria.md` — high-level behavioral and verification criteria.
+- `<task>.spec.md` — intended behavior and scenarios in plain language (from `sdd-spec`). When skipped, `sdd-plan` or `sdd-criteria` embeds a brief `## Spec` section instead.
+- `<task>.planning.md` — detailed implementation plan (from `sdd-plan`).
+- `<task>.criteria.md` — behavioral and narrative criteria plus red tests when supported (from `sdd-criteria`).
+- `<task>.auto.md` — orchestration checkpoint when run end to end through `sdd-auto`.
 
-When to add each file:
+When to add each stage:
 
-- **Spec:** when the task is complicated or some details are not fully thought through. The grilling process that writes it surfaces the gaps.
-- **Plan:** when the change is large and the session risks token bloat. Once the plan exists, a new session (or the same session after compacting) can implement it with a smaller model.
-- **Criteria:** when the task needs extra assurance on quality, either sound design or freedom from bugs. Write the criteria (in words, or as unit or integration tests) before implementation.
-
-### Midsize tasks (`plans/<task>/`)
-
-For coding tasks that should finish within a day:
-
-- `<task>.spec.md` — intended behavior and scenarios in plain language.
-- `<task>.planning.md` — detailed implementation plan.
-- `<task>.criteria.md` — high-level behavioral and verification criteria (recommended, optional).
-- `<task>.manager.md` — stage checkpoint when managed end to end.
+- **Spec (`sdd-spec`):** when requirements are ambiguous or edge cases are not thought through yet. Grilling surfaces the gaps.
+- **Plan (`sdd-plan`):** when architecture is non-trivial, boundaries are tricky, or change volume is large enough that a separate session or smaller model benefits from a file-by-file blueprint.
+- **Criteria (`sdd-criteria`):** when the feature is risk-sensitive or testable and needs explicit behavioral proof and red tests before coding.
 
 ### Epics and large tasks (`plans/<epic>/`)
 
 For multi-day coding tasks that need to be broken down into independent phases:
 
 - `<epic>-initial.md` — the human-written starting idea (source of truth for initial intent).
-- `<epic>.master.md` — high-level roadmap with architecture and independently plannable numbered phases (such as `01-<phase-slug>`).
-- `<01-phase-slug>.spec.md`, `<01-phase-slug>.planning.md`, `<01-phase-slug>.criteria.md`, `<01-phase-slug>.manager.md` — per-phase artifacts.
+- `<epic>.master.md` — high-level roadmap with architecture and independently plannable numbered phases (such as `01-<phase-slug>`), produced by `sdd-epic`.
+- `<01-phase-slug>.spec.md`, `<01-phase-slug>.planning.md`, `<01-phase-slug>.criteria.md`, `<01-phase-slug>.auto.md` — optional per-phase artifacts following the same flexible SDD stages.
 
 ### Backlog and daily continuity
 
