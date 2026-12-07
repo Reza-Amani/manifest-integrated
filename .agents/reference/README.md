@@ -1,6 +1,6 @@
 # Reference
 
-**How things actually work right now**, written for agents and humans: codebase subsystems, external systems, data sources, accounts, connectors, people, commands, and machine setup. Agents read these files to understand mechanics before acting.
+**How things actually work right now**, written for agents and humans: codebase subsystems, external systems, data sources, accounts, connectors, people, commands, and machine setup. Check [`routing.rule.md`](../rules/routing.rule.md) and read relevant `*.ref.md` files first whenever a session touches their topic — use them alongside the codebase rather than bypassing them and re-deriving mechanics from raw code alone.
 
 ## What belongs here
 
@@ -27,4 +27,6 @@ Name files `<topic>.ref.md` (for example `setup.ref.md`, `commands.ref.md`, `mai
 
 ## Keep it true
 
-A reference describes how things are now. When code, commands, or an external system changes, update the reference in the same change. If a reference disagrees with an accepted ADR in [`adr/`](../adr/), the ADR wins and the reference must be fixed.
+A reference describes how things are now, and agents can only rely on references when they stay continuously up to date. Proactively update affected `*.ref.md` files during implementation, debugging, wrap-up, or manifest capture whenever code, commands, subsystems, interfaces, caveats, or external systems change — or whenever inspecting code reveals a stale or missing mechanic that matters to future sessions. When a lasting new subsystem, integration, or command surface has no owner yet, create a focused `<topic>.ref.md` and add it to [`routing.rule.md`](../rules/routing.rule.md) (prefer updating an existing owner over splitting a topic).
+
+If a reference disagrees with an accepted ADR in [`adr/`](../adr/), the ADR wins and the reference must be fixed. If code or runtime evidence shows a reference has drifted, verify against current code and update the reference (or flag the gap to the user if code diverged from an accepted ADR).

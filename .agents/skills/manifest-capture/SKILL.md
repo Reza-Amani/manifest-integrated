@@ -35,7 +35,7 @@ Task progress:
 Read only what this task needs:
 
 - Root [`AGENTS.md`](../../../AGENTS.md), [`routing.rule.md`](../../rules/routing.rule.md), [`manifest-structure.rule.md`](../../rules/manifest-structure.rule.md), [`terms.rule.md`](../../rules/terms.rule.md), [`plain-speaker.agent.md`](../../personas/plain-speaker.agent.md), and [`manifester.agent.md`](../../personas/manifester.agent.md), plus `authority.rule.md`, `data-handling.rule.md`, and `template-sync.rule.md` under `.agents/rules/` when present.
-- Open folder guides ([`reference/README.md`](../../reference/README.md), [`adr/README.md`](../../adr/README.md), [`findings/README.md`](../../findings/README.md), [`flows/README.md`](../../flows/README.md)) and existing domain files **only** for the targets and topics touched in this turn.
+- Open folder guides ([`reference/README.md`](../../reference/README.md), [`adr/README.md`](../../adr/README.md), [`findings/README.md`](../../findings/README.md), [`flows/README.md`](../../flows/README.md)) and existing domain files — especially every `reference/*.ref.md` file whose topic relates to this session — for the targets and topics touched in this turn.
 
 Gather candidate material using one or more source lenses (a single request often combines them):
 
@@ -64,6 +64,7 @@ Split mixed material by role so each fact lands in one canonical home per [`mani
 ### 3. Match Existing Files (Update vs Create) and Check Gaps
 
 - **Prefer updating an existing owner over creating a new file:** Check `routing.rule.md` and relevant `.agents/` folders. When an existing `*.ref.md`, `*.rule.md`, finding, or backlog entry already covers the topic, plan the smallest surgical edit to that file instead of splitting one topic across files.
+- **Proactively refresh related `reference/*.ref.md` files:** Whenever the session changed code, commands, subsystems, or systems — or revealed stale or missing mechanics in a related `*.ref.md` — include those reference updates proactively (even if the user's request focused on another manifest file, such as a finding or ADR), verifying mechanical claims against code or evidence so `reference/` stays continuously up to date.
 - **Check against `Accepted` ADRs:** Read any `.agents/adr/*.adr.md` in the same domain. If new material contradicts or alters an `Accepted` ADR, stop on that item and prepare options for the user to choose from: supersede with a new `NNNN-*.adr.md` (`Superseded by NNNN`), fix the conflicting claim, or skip.
 - **Spot real gaps without inventing:** Separate benign wording polish (do silently) from missing operational facts — such as an unstated threshold, missing owner/access level, unclear scope (one flow vs whole repo), or missing *Context / Consequences* for an ADR. Prepare missing items clearly as proposals or questions for Step 4.
 
@@ -92,7 +93,7 @@ Use `AskQuestion` for discrete choices (putting your recommended option first wi
 
 Write only approved (or clear prompt-requested) material, following [`manifester`](../../personas/manifester.agent.md) and each folder's guide:
 
-- **`reference/<topic>.ref.md`:** Plain mechanics for agents; env-var names only for credentials; link back to `library/<file>` whenever facts came from `library/`; label any user-insisted routine as a reference/non-automated routine.
+- **`reference/<topic>.ref.md`:** Plain, high-signal mechanics for agents (wiring, interfaces, commands, caveats, access levels) written so future sessions can work from the reference first instead of re-reading raw code alone; env-var names only for credentials; link back to `library/<file>` whenever facts came from `library/`; label any user-insisted routine as a reference/non-automated routine. When editing an existing `*.ref.md`, also refresh any adjacent stale claims you verified against current code or evidence.
 - **`rules/<category>.rule.md`:** Concise, unambiguous mandates (or 1–2 line term definitions in `terms.rule.md`), linking to any backing ADR.
 - **`adr/NNNN-short-title.adr.md`:** Next sequential `NNNN` from `0001`; include `Status` (`Accepted` when confirmed as in force, `Proposed` when still open), `Context`, `Decision`, `Consequences`, and optional `References`. When superseding an `Accepted` ADR, set the old file's `Status` to `Superseded by NNNN` without rewriting its history.
 - **`findings/YYYY-MM-DD-<topic>.md`:** Dated filename; record the question/discovery, sources and parameters (enough to reproduce), method, result, and caveats without copying sensitive records.

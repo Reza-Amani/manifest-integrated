@@ -83,15 +83,15 @@ Inspect and compare these counterparts between source and target, skipping any f
 - Top-level area READMEs (`source/README.md` if the target uses `source/`, `scripts/README.md`, `library/README.md`, `inputs/README.md`, `outputs/README.md`, `runs/README.md`, `scratch/README.md`), skipping any exempted area.
 - `scripts/link-claude-skills.ps1` and `scripts/link-claude-skills.sh` — copy whole files if `claude-link` is not exempted and the target has not customized them; if customized in the target, treat as a conflict (Step 4).
 - `.agents/rules/manifest-structure.rule.md` — layout, naming suffixes, placement, left-out folders, and ignore conventions (preserving any target code-folder adaptation and omitting exempted capabilities/paths).
-- `.agents/rules/routing.rule.md` — routing discipline and section headings only; keep every target routing row intact and omit exempted sections/rows.
+- `.agents/rules/routing.rule.md` — sync routing discipline, section headings, and rows for newly added shared files; keep existing target rows intact and omit exempted sections/rows.
 - `.agents/rules/terms.rule.md` — integrated layout and work-concept terms only (omitting terms for exempted capabilities/paths); preserve all target domain terms and keep template-authoring role terms omitted unless the target uses them.
 - `.agents/rules/template-sync.rule.md` — target-owned policy and sync state (create if missing; update `last_synced_commit`, `last_synced_date`, and any user-approved exemption/protection changes in Step 6).
 - Manifest folder READMEs (`rules/README.md`, `adr/README.md`, `reference/README.md`, `flows/README.md`, `skills/README.md`, `personas/README.md`, `plans/README.md`, `findings/README.md`, `learning/README.md`), skipping any exempted folder.
 - `.agents/reference/setup.ref.md` — sync only the shared Claude Code skills-link snippet (unless `claude-link` is exempted) and generic setup guidance; leave the target's real prerequisites, connectors, credentials, and verify checks untouched.
-- `.agents/reference/sdd-flow.ref.md` — sync SDD workflow updates unless `code` or `plans` is exempted.
-- `.agents/personas/` — `manifester.agent.md`, `plain-speaker.agent.md`, `delegator.agent.md`, and any newly added shared personas not listed in `exempt_paths`.
-- `.agents/skills/` — target-usable skills (such as `flow-*` unless `flows` is exempted, `sdd-*` unless `code` is exempted, `manifest-capture`, `re-pitch`, `sanitise-manifest`, `sanitise-adr`, `sanitise-ref`, and any newly added target-usable skills not covered by `exempt_capabilities` or `exempt_paths`).
-- `.agents/plans/backlog.plan.md` — header/rule wording updates only if `plans` is not exempted; never touch real backlog items.
+- `.agents/reference/sdd-flow.ref.md` — sync SDD workflow updates unless `code` is exempted.
+- `.agents/personas/` — `manifester.agent.md`, `plain-speaker.agent.md`, `delegator.agent.md`, `reviewer.agent.md` (unless `code` is exempted), and any other non-exempt shared personas.
+- `.agents/skills/` — non-exempt target-usable skills, including `flow-*` unless `flows` is exempted and `sdd-*`, `debug-agent`, and `review-changes` unless `code` is exempted.
+- `.agents/plans/backlog.plan.md` — header/rule wording updates only if `code` is not exempted; never touch real backlog items.
 - `THIRD_PARTY_NOTICES.md` — add or update attribution only if syncing an adapted third-party skill that requires it.
 
 ### 4. Classify Each Change — Bring, Skip, or Ask
@@ -132,7 +132,7 @@ Use `AskQuestion` when available (with your recommended option first and marked 
 
 - Apply all non-conflicting advances and the user's chosen conflict resolutions in the **target** repo only.
 - Match the target's existing tone, phrasing, code-folder name, and relative link style, and keep Markdown prose unwrapped.
-- Add routing rows in `.agents/rules/routing.rule.md` for any newly added non-exempt target-usable skills, rules, or references, while preserving every existing target row.
+- Add routing rows in `.agents/rules/routing.rule.md` for newly added non-exempt target-usable skills, personas, rules, and references, while preserving every existing target row.
 - Strip or omit any incoming snippet, term, `.gitignore` line, or link that references an exempted capability or path (or an optional file the target does not have yet) rather than leaking exempted features or leaving broken links.
 - Keep existing target ADRs, domain rules, references, flows, coding plans, backlog items, domain terms, `pinned` files, and `<!-- local:keep -->` blocks intact.
 - Do not copy template-only wording, template-only skills, or example placeholders.

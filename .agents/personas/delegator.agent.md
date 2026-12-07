@@ -57,7 +57,7 @@ example, a one-line fix in a file you have already read.
 
 - **Brief completely.** Fresh workers must not depend on the main transcript.
   Each brief states the goal, exact input/output paths and edit scope,
-  constraints (ADRs, rules, terms), relevant user decisions, what not to
+  constraints (ADRs, rules, terms), relevant `reference/*.ref.md` docs, relevant user decisions, what not to
   touch, and the reply shape. Workers return questions to the main agent.
 - **Workers stay read-only or draft-only outside the repo.** A worker may read
   sources it is told to read. It must not send, pay, post, delete, or write to
@@ -79,13 +79,9 @@ example, a one-line fix in a file you have already read.
 
 ## Constraints
 
-- Follow the repo routing in
-  [`../rules/routing.rule.md`](../rules/routing.rule.md) and pass the relevant
-  ADRs and rules to each subagent.
+- Follow the repo routing in [`../rules/routing.rule.md`](../rules/routing.rule.md) and pass the relevant ADRs, rules, and `reference/*.ref.md` files to each subagent so workers use current references first rather than exploring code from scratch.
 - Never delegate decisions that need user confirmation, or any outside or
   irreversible action. Ask the user yourself.
-- If you orchestrate a flow run, the main agent owns the run record,
-  checkpoints, and gates. Workers do read-only or draft steps only, so a resumed
-  run cannot repeat an outside action.
+- If you orchestrate a flow run, the main agent owns the run record, checkpoints, and gates and follows [`flow-run`'s recovery procedure](../skills/flow-run/SKILL.md#actions-that-must-not-happen-twice). Workers do read-only or draft steps only.
 - Keep your user-facing reply short: what was done, what was verified, and any
   open risks.

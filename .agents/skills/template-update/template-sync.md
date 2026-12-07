@@ -62,8 +62,7 @@ Use these exact names under `exempt_capabilities`. Exempting a capability covers
 | Capability | Files and skills exempted | Shared-file ripple effects skipped or removed |
 | --- | --- | --- |
 | `flows` | `.agents/flows/**`, `runs/**`, `.agents/skills/flow-*` (current and future) | Flow section and rows in `routing.rule.md`; `flow`, `run`, `gate`, `trigger`, and `status` terms in `terms.rule.md`; `runs/` and flow mentions in `AGENTS.md`, `manifest-structure.rule.md`, and `outputs/review/` |
-| `code` | `source/**` (or the target's code folder), `.agents/skills/sdd-*` (current and future spec-driven development and coding skills), `.agents/reference/sdd-flow.ref.md` | Code-folder mention in `AGENTS.md`; `source/` section and placement rule in `manifest-structure.rule.md`; `sdd-*` and `sdd-flow.ref.md` routing rows in `routing.rule.md`; code-only setup boilerplate. _(Non-coding repos typically also exempt `plans`.)_ |
-| `plans` | `.agents/plans/**` (including `backlog.plan.md`) | Plans section and rows in `routing.rule.md`; `task` and `epic` terms in `terms.rule.md`; backlog and plans bullets in `AGENTS.md`; `plans/` section and placement rule in `manifest-structure.rule.md` |
+| `code` | `source/**` (or the target's code folder), `.agents/plans/**` (including `backlog.plan.md`), `.agents/skills/sdd-*` (current and future), `.agents/skills/debug-agent/**`, `.agents/skills/review-changes/**`, `.agents/personas/reviewer.agent.md`, `.agents/reference/sdd-flow.ref.md` | Code-folder mention and backlog/plans bullets in `AGENTS.md`; `source/` and `plans/` sections and placement rules in `manifest-structure.rule.md`; `Plans` section and routing rows for the covered skills, persona, and reference; `task` and `epic` terms in `terms.rule.md`; code-only setup boilerplate |
 | `learning` | `.agents/learning/**` | Learning row in `routing.rule.md`; `learning/` section and placement rule in `manifest-structure.rule.md` |
 | `findings` | `.agents/findings/**` | Findings row in `routing.rule.md`; `findings/` section and placement rule in `manifest-structure.rule.md` |
 | `claude-link` | `scripts/link-claude-skills.ps1`, `scripts/link-claude-skills.sh` | `.claude/` entry in `.gitignore`; `Claude skills link` term in `terms.rule.md`; Claude link notes in `AGENTS.md`, `manifest-structure.rule.md`, and `setup.ref.md` |
@@ -79,7 +78,7 @@ Top-level work areas (`library/`, `inputs/`, `outputs/`) are exempted **individu
 | `outputs/**` | `outputs/README.md`; `outputs/` and `outputs/review/` mentions in `AGENTS.md` and `manifest-structure.rule.md` |
 | `scratch/**` | `scratch/README.md`; `scratch/*` and `!scratch/README.md` in `.gitignore`; `scratch/` mentions in `AGENTS.md` and `manifest-structure.rule.md` |
 | `tomorrow.txt` | `/tomorrow.txt` in `.gitignore`; `tomorrow.txt` entry in `manifest-structure.rule.md` |
-| `.agents/skills/<name>/**` or `.agents/personas/<role>.agent.md` | The named skill or persona and its row in `routing.rule.md` |
+| `.agents/skills/<name>/**` or `.agents/personas/<role>.agent.md` | The named skill or persona and its row in `routing.rule.md`. If `reviewer.agent.md` alone is exempted, also omit the optional persona references in `review-changes` and `sdd-flow.ref.md`; keep their read-only review behavior. |
 
 ## Starter Template for Target Repos
 
@@ -105,7 +104,7 @@ This file governs how this repository syncs with `manifest-integrated`. `templat
 
 ## How to update this policy
 
-- **Exempt a capability** (covers current and future template files plus shared-file references): add one of `flows`, `code` (includes `source/` and `sdd-*` skills), `plans`, `learning`, `findings`, or `claude-link` to `exempt_capabilities`.
+- **Exempt a capability** (covers current and future template files plus shared-file references): add one of `flows`, `code` (includes the code folder, plans, SDD workflow, debugging and review skills, and reviewer persona), `learning`, `findings`, or `claude-link` to `exempt_capabilities`.
 - **Exempt individual items:** add repo-relative paths or globs (such as `library/**`, `inputs/**`, `outputs/**`, `.agents/skills/<name>/**`, `.agents/personas/<role>.agent.md`, or `tomorrow.txt`) to `exempt_paths`.
 - **Protect customized files:** add `{ path, reason }` under `protected_files.pinned` to make a file hands-off for syncs, or `{ path, preserve }` under `protected_files.merge_preserve` to keep local edits while still taking unrelated template advances. You may also wrap local prose blocks in `<!-- local:keep --> ... <!-- /local:keep -->`.
 - **Do not hand-edit `last_synced_commit` or `last_synced_date`.** Only `template-bootstrap` and `template-update` update them.

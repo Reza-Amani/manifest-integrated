@@ -87,10 +87,10 @@ Project-wide rules and the routing map (`<category>.rule.md`).
 Durable choices and why they were made: architecture, layering, policies, vendor or tool choices, thresholds, and cadence (`NNNN-short-title.adr.md`). ADRs override generic conventions. What belongs in an ADR, and what does not, is set by [`adr/README.md`](../adr/README.md).
 
 ### `reference/`
-Descriptive mechanics written for agents (`*.ref.md`): code subsystems, external systems, data sources, read/write access, env-var names for credentials (never secret values), accounts, people, and lifecycle references.
+Descriptive mechanics written for agents (`*.ref.md`): code subsystems, external systems, data sources, read/write access, env-var names for credentials (never secret values), accounts, people, and lifecycle references. Agents should read relevant `*.ref.md` files first when a session touches their topic — instead of relying on raw code reading alone — and proactively keep them up to date whenever code, commands, or systems change.
 
 - [`setup.ref.md`](../reference/setup.ref.md) — setting up the repo and tools on a new PC.
-- [`sdd-flow.ref.md`](../reference/sdd-flow.ref.md) — spec-driven development stages, optional artifacts, and `sdd-*` workflow (unless `code` or `plans` is exempted).
+- [`sdd-flow.ref.md`](../reference/sdd-flow.ref.md) — spec-driven development stages, optional artifacts, and `sdd-*` workflow (unless `code` is exempted).
 - `commands.ref.md` — build, test, run, and maintenance commands (when needed).
 
 ### `flows/`
@@ -187,6 +187,6 @@ Every folder also keeps its `README.md`.
 ## Discovery Flow
 
 1. Start from root [`AGENTS.md`](../../AGENTS.md).
-2. Read [`routing.rule.md`](routing.rule.md) and open only the files matching the current task.
+2. Read [`routing.rule.md`](routing.rule.md) and open the ADRs, rules, and `reference/*.ref.md` files relevant to the current task before diving into code alone.
 3. Read [`terms.rule.md`](terms.rule.md) when terminology matters, and this file when editing or reorganizing manifest content.
 4. For new-PC setup, read [`../reference/setup.ref.md`](../reference/setup.ref.md).

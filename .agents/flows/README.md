@@ -29,7 +29,7 @@ Human confirmations happen in chat: quick confirmations use a structured prompt,
 - **Metadata** — `status`, `trigger` (`on-demand`, `schedule`, or `event`), and optional `state` (stateless by default).
 - **Purpose and manifest sources** — what outcome the flow produces, linking to processed docs in [`reference/`](../reference/) and [`adr/`](../adr/).
 - **Inputs and preconditions** — per-run parameters, task data placed in [`inputs/`](../../inputs/) (or a subfolder inside `inputs/`), external sources, quick pre-flight checks, and the exact schedule or event when `trigger` is `schedule` or `event`.
-- **Steps and gates** — ordered steps with inline `gate` stops before external or irreversible actions, inline failure rules on risky steps (skip item and log vs stop the run), and pitfalls learned during exploration.
+- **Steps and gates** — ordered steps with inline `gate` stops before external or irreversible actions, inline failure rules on risky steps (skip item and log vs stop the run), pitfalls learned during exploration, and **Resume** notes for actions that must not happen twice.
 - **Outputs** — where deliverables land (usually [`outputs/`](../../outputs/) or an external system) and how they are named.
 - **Checks** — verifiable checks confirming the run succeeded.
 - **Optional carry-over state** — only when a run spans multiple days, breaks large volume into chunks, or pauses to resume later. Even when the state data live in an external system, the pointer to them sits in [`runs/`](../../runs/) (`runs/<flow>/`) and is treated the same way.
@@ -69,6 +69,7 @@ Short summary of the outcome this flow produces.
 2. **<Step with outside or irreversible action>.** Prepare the draft or payload first.
    - **Gate (`quick confirm` | `stop and review`):** what to show in chat and confirm before acting.
    - **On failure:** stop the run and report _(or: skip the item, record it in the run log, and continue)_.
+   - **Resume:** _(only when the action must not happen twice)_ what safe reference identifies the action, where to check it, and what proves it happened or did not happen.
    - **Pitfall:** known edge case or guardrail to watch for.
 
 ## Outputs
@@ -92,6 +93,7 @@ _Optional — include only when the flow carries state across runs, chunks large
 
 - **One file per flow by default:** `<flow>.flow.md`. Add a companion folder `<flow>/` next to it only when the flow genuinely needs helper scripts, templates, or extra files.
 - **Run flows through `flow-run`.** Never place flows in [`skills/`](../skills/) or run them raw without safety checks.
+- **Describe recovery only where duplication matters.** For each action that must not happen twice, specify the receipt or external ID and the read-only destination check (including how to match the exact action and tell a pending request from a failed one). If the destination cannot reliably answer, say so. [`flow-run`](../skills/flow-run/SKILL.md#actions-that-must-not-happen-twice) saves the intent before acting and pauses for input only if it cannot resolve the outcome. A **Resume** note is not a new `gate` or a requirement for carry-over state.
 - **Do not change a flow during a run.** Log deviations in the run record under [`runs/`](../../runs/) and update the flow afterwards with `flow-capture`.
 - **Process `library/` files into `.agents/` first.** Raw SOPs and reference files in [`library/`](../../library/) should be extracted into [`reference/`](../reference/) (or [`adr/`](../adr/)) before a flow uses them, so flows link to processed manifest docs rather than raw source files whenever possible.
 - **Keep task data and secrets out of flows.** Per-run files belong in [`inputs/`](../../inputs/) and are never copied into `.agents/`. Never store secret values or live personal/financial data in a flow.

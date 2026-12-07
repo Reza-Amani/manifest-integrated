@@ -48,7 +48,7 @@ Choose the mode from the user's request, the session history, any `@`-mentioned 
 
 - **Respect ADRs and authority limits:** Check relevant `.agents/adr/*.adr.md` and `authority.rule.md`. If what ran in the session or the proposed update conflicts with an accepted ADR, flag the mismatch plainly before writing, and consult the user.
 - **Prefer `.agents/` files over `library/` files:** If the session relied on a raw SOP, manual, diagram, or spreadsheet in `library/` whose reusable facts are not yet in `.agents/reference/*.ref.md`, ask the user if they want to take time to extract raw facts into an existing or new `*.ref.md` as agent-ready info (linking back to `library/`). When agent-ready info in `.agents/` is available, flows should point to processed `.agents/` docs rather than raw `library/` files. Never edit `library/` originals.
-- **Move system facts to `reference/`:** Place stable external system, connector, account, read/write access, and credential env-var facts discovered in the session into `.agents/reference/*.ref.md` (updating an existing `.ref.md` rather than duplicating) and link to them from the flow instead of copying setup mechanics into steps.
+- **Keep `reference/` current:** Place stable external system, connector, account, read/write access, and credential env-var facts discovered in the session into `.agents/reference/*.ref.md` — proactively refreshing any stale claims in existing `*.ref.md` files noticed during the session rather than duplicating — and link to them from the flow instead of copying setup mechanics into steps.
 
 ### 4. Confirm the Capture Brief and Fill Unproven Gaps
 
@@ -81,7 +81,7 @@ Produce output matching [`flows/README.md`](../../flows/README.md) (the same can
 - **Required sections:**
   1. `## Purpose & Manifest Sources` — short outcome summary and links to `.agents/reference/*.ref.md`, `.agents/adr/*.adr.md`, rules, and any helper files in `.agents/flows/<flow>/`.
   2. `## Inputs & Preconditions` — per-run parameters, `inputs/` paths, outside systems read, pre-flight checks, and a **Trigger detail** bullet when `trigger` is `schedule` or `event`.
-  3. `## Steps & Gates` — ordered steps with inline `gate` stops (`quick confirm` vs `stop and review`), short **Pitfall** notes learned from the session, and inline **On failure** rules on risky steps (`skip the item, record it in the run log, and continue` vs `stop the run and report`).
+  3. `## Steps & Gates` — ordered steps with inline `gate` stops (`quick confirm` vs `stop and review`), short **Pitfall** notes learned from the session, inline **On failure** rules on risky steps (`skip the item, record it in the run log, and continue` vs `stop the run and report`), and [**Resume** notes](../../flows/README.md#rules) for actions that must not happen twice. Do not treat an untested lookup as proof the action did not happen.
   4. `## Outputs` — exact destination and naming pattern in [`outputs/`](../../../outputs/README.md) and/or outside system updates.
   5. `## Checks` — verifiable check items confirming outputs, counts, and clean completion.
 - **Optional section:**

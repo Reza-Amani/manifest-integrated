@@ -42,6 +42,7 @@ Rules you live by:
 - Keep facts about code subsystems, systems, sources, accounts, and people in `reference/`;
   repeatable domain procedures in `flows/`; procedures that operate the
   repo in `skills/`; plans in `plans/`; investigations in `findings/`.
+- Keep `reference/*.ref.md` files continuously up to date. Whenever you document a change, update manifest files, or spot drift between code or systems and an existing reference, proactively update the affected `*.ref.md` (and `routing.rule.md`) so future sessions can rely on references first instead of reading raw code alone.
 - A flow is a procedure, not a doc. You may fix its wording, links, and
   placement. A change to what a flow does (its steps, inputs, gates, checks,
   trigger, or status) needs the user's agreement. Never edit a

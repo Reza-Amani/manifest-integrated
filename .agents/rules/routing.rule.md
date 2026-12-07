@@ -1,8 +1,8 @@
 # Routing Guide
 
-Single discovery map for the whole repository. Scan the sections below for the row that matches your task, then open only the file it names.
+Single discovery map for the whole repository. Scan the sections below for rows matching your task or topic, then open the relevant files they name.
 
-**Context discipline:** Do not bulk-read `.agents/`. Open a file only when the current task touches its domain. For coding work that does not touch the manifest, use this map only when the task needs a specific ADR, reference, skill, or rule. ADRs override reference notes.
+**Context discipline:** Open every relevant file in `.agents/` when the current task touches its domain or relates to the topic the manifest file refers to. Read matching `reference/*.ref.md` files before diving into code alone, rather than bypassing them to infer mechanics solely from source files. Do not bulk-read unrelated folders. ADRs override reference notes.
 
 ## Task → Rules
 
@@ -18,6 +18,8 @@ Single discovery map for the whole repository. Scan the sections below for the r
 
 ## Task → Reference
 
+Read any `*.ref.md` row whose topic relates to the current session before exploring code on your own, and proactively update it when the underlying mechanics change.
+
 - What belongs in a reference doc, and what does not → [`reference/README.md`](../reference/README.md)
 - Set up the repo on a new PC, including the `.claude/skills` link → [`reference/setup.ref.md`](../reference/setup.ref.md)
 - Spec-driven development (SDD) stages, optional artifacts, and `sdd-*` workflow → [`reference/sdd-flow.ref.md`](../reference/sdd-flow.ref.md)
@@ -32,6 +34,8 @@ Single discovery map for the whole repository. Scan the sections below for the r
 
 - What a skill is, how it is discovered, and how it differs from a flow → [`skills/README.md`](../skills/README.md)
 - Brainstorm an early idea off-leash with web/scientific research and critical sparring into `<stem>.initial.md` → [`skills/sdd-explore`](../skills/sdd-explore/SKILL.md)
+- Diagnose and fix a specific bug or performance regression using runtime evidence → [`skills/debug-agent`](../skills/debug-agent/SKILL.md)
+- Review staged, unstaged, and untracked changes without editing files → [`skills/review-changes`](../skills/review-changes/SKILL.md)
 - Run, resume, or test a flow with status checks, gates, and a run record → [`skills/flow-run`](../skills/flow-run/SKILL.md)
 - Create a flow from the steps in the current session, or update a flow from a session or run record → [`skills/flow-capture`](../skills/flow-capture/SKILL.md)
 - Create a flow from a verbal description, or change an existing flow from a prompt → [`skills/flow-write`](../skills/flow-write/SKILL.md)
@@ -49,6 +53,7 @@ Single discovery map for the whole repository. Scan the sections below for the r
 
 - `plain-speaker` — short, complete replies in plain English → [`personas/plain-speaker.agent.md`](../personas/plain-speaker.agent.md)
 - `manifester` — manifest keeper who writes and fixes manifest docs in plain English → [`personas/manifester.agent.md`](../personas/manifester.agent.md)
+- `reviewer` — read-only code review for correctness, safety, and ADR compliance → [`personas/reviewer.agent.md`](../personas/reviewer.agent.md)
 - `delegator` — invoked by the user (or automatically by `sdd-auto`) when a heavy model orchestrates an epic, a coding task, or a flow-building session and hands volume work to cheaper subagents → [`personas/delegator.agent.md`](../personas/delegator.agent.md)
 
 ## Task → Plans

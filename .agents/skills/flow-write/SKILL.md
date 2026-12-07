@@ -38,7 +38,7 @@ Choose the mode from the user's prompt and `.agents/flows/*.flow.md`:
 
 - **Respect ADRs and authority limits:** Check relevant `.agents/adr/*.adr.md` and `authority.rule.md`. If the requested flow or change conflicts with an accepted ADR, flag the mismatch plainly before writing, and consult the user.
 - **Prefer `.agents/` files over `library/` files:** If the procedure relies on a raw SOP, manual, diagram, or spreadsheet in `library/` whose reusable facts are not yet in `.agents/reference/*.ref.md`, ask the user if they want to take time to extract raw facts into an existing or new `*.ref.md` as agent-ready info. When agent-ready info in `.agents/` is available, flows should point to processed `.agents/` docs rather than raw `library/` files. Never edit `library/` originals.
-- **Reuse existing references:** Link to system mechanics, accounts, connectors, and credential env-var names in `.agents/reference/*.ref.md` instead of copying setup instructions into the flow.
+- **Reuse and refresh references:** Read existing `.agents/reference/*.ref.md` files for every system or subsystem touched, link to them instead of copying setup instructions into the flow, and proactively update any stale or missing system mechanics in those `*.ref.md` files alongside the flow change.
 
 ### 3. Fill Gaps Briefly Before Writing
 
@@ -69,7 +69,7 @@ Follow the canonical markdown template and rules in [`flows/README.md`](../../fl
 - **Required sections:**
   1. `## Purpose & Manifest Sources` — short outcome summary and links to `.agents/reference/*.ref.md`, `.agents/adr/*.adr.md`, rules, and any helper files in `.agents/flows/<flow>/`.
   2. `## Inputs & Preconditions` — per-run parameters, `inputs/` paths, outside systems read, pre-flight checks, and a **Trigger detail** bullet when `trigger` is `schedule` or `event`.
-  3. `## Steps & Gates` — ordered steps with inline `gate` stops (`quick confirm` vs `stop and review`), short pitfalls, and inline **On failure** rules on risky steps (`skip the item, record it in the run log, and continue` vs `stop the run and report`).
+  3. `## Steps & Gates` — ordered steps with inline `gate` stops (`quick confirm` vs `stop and review`), short pitfalls, inline **On failure** rules on risky steps (`skip the item, record it in the run log, and continue` vs `stop the run and report`), and [**Resume** notes](../../flows/README.md#rules) for actions that must not happen twice.
   4. `## Outputs` — exact destination and naming pattern in `outputs/` and/or outside system updates.
   5. `## Checks` — verifiable check items confirming outputs, counts, and clean completion.
 - **Optional section:**
