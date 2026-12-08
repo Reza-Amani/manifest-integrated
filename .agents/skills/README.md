@@ -1,6 +1,6 @@
 # Skills
 
-**Reusable agent workflows and meta-tools** that operate this repository and its manifest, such as planning skills, manifest hygiene skills, and the `flow-*` skills (`flow-run`, `flow-capture`, `flow-write`).
+**Reusable agent workflows and meta-tools** that operate this repository and its manifest, such as planning skills, manifest hygiene skills, and the `flow-*` skills (`flow-run`, `flow-capture`, `flow-write`, `flow-review`).
 
 ## Discovery
 

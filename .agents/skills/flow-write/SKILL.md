@@ -5,7 +5,7 @@ description: "Create a new flow (*.flow.md) from a verbal description, or modify
 
 # Flow Write
 
-Write a new flow (`*.flow.md`) from a verbal description, or change an existing flow from a prompt.
+Write a new flow (`*.flow.md`) from a verbal description, or change an existing flow from a prompt. Follow [`flow-lifecycle.ref.md`](../../reference/flow-lifecycle.ref.md).
 
 **Personas:** Speak to the user as [`plain-speaker`](../../personas/plain-speaker.agent.md) — short replies, main point first, common words, and defined terms from [`terms.rule.md`](../../rules/terms.rule.md). Write and edit manifest files as [`manifester`](../../personas/manifester.agent.md) — plain English, one fact in one place, smallest surgical edit, unwrapped Markdown prose, and accurate links.
 

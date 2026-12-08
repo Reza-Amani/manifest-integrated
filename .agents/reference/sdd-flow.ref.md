@@ -111,7 +111,7 @@ Across all depths: look up facts in relevant `reference/*.ref.md` docs, ADRs, an
 
 ## Orchestrated Delivery (`sdd-auto`)
 
-`sdd-auto` is the adaptive counterpart of `manager`: it takes **one task** or **one named epic phase** from grilling through archive with minimal user involvement, tracking state in `<stem>.auto.md`. It never runs a whole multi-phase epic at once.
+`sdd-auto` takes **one task** or **one named epic phase** from grilling through archive with minimal user involvement, tracking state in `<stem>.auto.md`. It never runs a whole multi-phase epic at once.
 
 When `sdd-auto` starts, the main agent **automatically adopts the [`delegator`](../personas/delegator.agent.md) persona** (even if the user did not invoke `@delegator` explicitly), following its model table, harness announcement, and subagent briefing rules — with `sdd-auto`'s stage table below overriding generic task tiers where noted (such as keeping `sdd-plan` on the main model). Subagent workers do not inherit the `delegator` role.
 

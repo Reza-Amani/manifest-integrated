@@ -10,11 +10,13 @@ Examples: "process this morning's supplier invoices", "send the weekly status re
 
 ## How flows are created and run
 
-Flows are operated through the `flow-*` skills in [`skills/`](../skills/):
+Flows are operated through the `flow-*` skills (and [`explore`](../skills/explore/SKILL.md) for off-leash discovery) in [`skills/`](../skills/) — see [`../reference/flow-lifecycle.ref.md`](../reference/flow-lifecycle.ref.md) for the full end-to-end lifecycle, composable paths, safety modes, recovery protocol, and change boundaries:
 
 - **`flow-run`** — executes a flow with status checks, in-chat confirmations, verification checks, live resumable run records, and optional carry-over state.
 - **`flow-capture`** — creates a flow from the steps followed in the current session, or updates an existing flow with lessons learned (winning steps, parameterized inputs, helpers graduated from [`scratch/`](../../scratch/), system facts placed in [`reference/`](../reference/)).
 - **`flow-write`** — creates a flow from a verbal description, or modifies an existing flow from a prompt.
+- **`flow-review`** — performs a read-only audit of uncommitted flow changes or a written flow for safety, gates, duplicate-action recovery, authority and ADR compliance, leaked data, and fresh-session executability.
+- **`flow-review`** — read-only review of uncommitted flow changes or a specific written flow for safety, gates, duplicate-action recovery, leaked live data or secrets, and fresh-session executability.
 
 Flows stay in `.agents/flows/` and are **not** placed in [`skills/`](../skills/). Running them through `flow-run` keeps the `/` skill menu focused on reusable agent tools and prevents a `draft` or `retired` flow from running by accident.
 

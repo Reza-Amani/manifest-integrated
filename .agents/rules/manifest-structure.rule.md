@@ -91,16 +91,17 @@ Descriptive mechanics written for agents (`*.ref.md`): code subsystems, external
 
 - [`setup.ref.md`](../reference/setup.ref.md) — setting up the repo and tools on a new PC.
 - [`sdd-flow.ref.md`](../reference/sdd-flow.ref.md) — spec-driven development stages, optional artifacts, and `sdd-*` workflow (unless `code` is exempted).
+- [`flow-lifecycle.ref.md`](../reference/flow-lifecycle.ref.md) — flow lifecycle, authoring, execution, recovery, and `flow-*` / `explore` workflow (unless `flows` is exempted).
 - `commands.ref.md` — build, test, run, and maintenance commands (when needed).
 
 ### `flows/`
-Repeatable domain procedures named `.agents/flows/<flow>.flow.md`.
+Repeatable domain procedures named `.agents/flows/<flow>.flow.md`. How flows are explored, authored, executed, and recovered is set by [`flows/README.md`](../flows/README.md) and [`reference/flow-lifecycle.ref.md`](../reference/flow-lifecycle.ref.md).
 
 - Keep each flow as a single `<flow>.flow.md` file by default. Add a companion folder `.agents/flows/<flow>/` only when that flow needs extra files (templates, helper scripts, or separate checks).
 - Flows stay separate from `skills/`. A **flow** is the domain work the repo performs (run through `flow-run`); a **skill** is how the agent operates the repo.
 
 ### `skills/`
-Reusable agent workflows (`<skill-name>/SKILL.md`), such as coding and planning workflows, manifest upkeep, and the `flow-*` skills. `.agents/skills/` is the real skill directory, so adding, renaming, or removing a skill needs no rebuild step.
+Reusable agent workflows (`<skill-name>/SKILL.md`), such as coding and planning workflows, PR workflows, manifest upkeep, and the `flow-*` skills. `.agents/skills/` is the real skill directory, so adding, renaming, or removing a skill needs no rebuild step.
 
 ### `personas/`
 Role-specific agent focus and constraints (`<role>.agent.md`), with `name` and `description` YAML frontmatter.

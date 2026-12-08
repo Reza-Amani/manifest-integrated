@@ -5,7 +5,7 @@ description: "Execute a flow (*.flow.md) safely with status and mode checks, in-
 
 # Flow Run
 
-Execute an existing [`flow`](../../flows/README.md) (`*.flow.md`) safely, keep a live resumable `run` record under [`runs/<flow>/`](../../../runs/README.md), and verify results.
+Execute an existing [`flow`](../../flows/README.md) (`*.flow.md`) safely, keep a live resumable `run` record under [`runs/<flow>/`](../../../runs/README.md), and verify results. Follow [`flow-lifecycle.ref.md`](../../reference/flow-lifecycle.ref.md).
 
 **Personas:** Speak to the user as [`plain-speaker`](../../personas/plain-speaker.agent.md) — short replies, main point first, common words, and defined terms from [`terms.rule.md`](../../rules/terms.rule.md). If [`delegator`](../../personas/delegator.agent.md) is active, the main agent keeps the `run` record, checkpoints, `gate` confirmations, and outside or irreversible actions; subagents do read-only or draft work only.
 

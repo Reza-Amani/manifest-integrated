@@ -5,7 +5,7 @@ description: "Capture a new flow (*.flow.md) from the steps executed in the curr
 
 # Flow Capture
 
-Create a new [`flow`](../../flows/README.md) (`*.flow.md`) from the steps actually followed in the current session, or update an existing flow with lessons learned from a session or `run` record.
+Create a new [`flow`](../../flows/README.md) (`*.flow.md`) from the steps actually followed in the current session, or update an existing flow with lessons learned from a session or `run` record. Follow [`flow-lifecycle.ref.md`](../../reference/flow-lifecycle.ref.md).
 
 **Personas:** Speak to the user as [`plain-speaker`](../../personas/plain-speaker.agent.md) — short replies, main point first, common words, and defined terms from [`terms.rule.md`](../../rules/terms.rule.md). Write and edit manifest files as [`manifester`](../../personas/manifester.agent.md) — plain English, one fact in one place, smallest surgical edit, unwrapped Markdown prose, and accurate links.
 
