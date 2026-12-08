@@ -88,7 +88,7 @@ Inspect and compare these counterparts between source and target, skipping any f
 - `.agents/rules/template-sync.rule.md` — target-owned policy and sync state (create if missing; update `last_synced_commit`, `last_synced_date`, and any user-approved exemption/protection changes in Step 6).
 - Manifest folder READMEs (`rules/README.md`, `adr/README.md`, `reference/README.md`, `flows/README.md`, `skills/README.md`, `personas/README.md`, `plans/README.md`, `findings/README.md`, `learning/README.md`), skipping any exempted folder.
 - `.agents/reference/setup.ref.md` — sync only the shared Claude Code skills-link snippet (unless `claude-link` is exempted) and generic setup guidance; leave the target's real prerequisites, connectors, credentials, and verify checks untouched.
-- `.agents/reference/sdd-flow.ref.md` — sync SDD workflow updates unless `code` is exempted.
+- `.agents/reference/sdd-lifecycle.ref.md` — sync SDD workflow updates unless `code` is exempted.
 - `.agents/reference/flow-lifecycle.ref.md` — sync flow lifecycle updates unless `flows` is exempted.
 - `.agents/personas/` — `manifester.agent.md`, `plain-speaker.agent.md`, `delegator.agent.md`, `reviewer.agent.md` (unless `code` is exempted), and any other non-exempt shared personas.
 - `.agents/skills/` — non-exempt target-usable skills, including `flow-*` and `explore` unless `flows` is exempted, `sdd-*`, `debug-agent`, `review-changes`, and `sanitise-code-refs` unless `code` is exempted, and `pr-*` (`pr-ready`, `pr-create`, `pr-review`) unless `pr` is exempted.

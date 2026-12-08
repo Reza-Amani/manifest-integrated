@@ -13,7 +13,7 @@ This architecture helps you mange your documentation, too. It is basically, a sh
 
 ## Two workflows under one roof
 
-- **Coding (Spec-Driven Development):** quick fixes create nothing in `.agents/plans/`. Larger tasks compose only the stages they need — `sdd-explore`, `sdd-epic`, `sdd-spec`, `sdd-plan`, `sdd-criteria`, `sdd-implement`, and `sdd-wrapup` — or run end to end with `sdd-auto`, alongside `debug-agent`, `review-changes`, `sanitise-code-refs`, and optional `pr-`* skills. See [`.agents/reference/sdd-flow.ref.md`](.agents/reference/sdd-flow.ref.md).
+- **Coding (Spec-Driven Development):** quick fixes create nothing in `.agents/plans/`. Larger tasks compose only the stages they need — `sdd-explore`, `sdd-epic`, `sdd-spec`, `sdd-plan`, `sdd-criteria`, `sdd-implement`, and `sdd-wrapup` — or run end to end with `sdd-auto`, alongside `debug-agent`, `review-changes`, `sanitise-code-refs`, and optional `pr-`* skills. See [`.agents/reference/sdd-lifecycle.ref.md`](.agents/reference/sdd-lifecycle.ref.md).
 - **Operational flows:** repeatable domain procedures live in `.agents/flows/<flow>.flow.md` with explicit lifecycle statuses (`draft` → `trial` → `production` → `retired`), in-chat approval gates, idempotent resume recovery, and run records under `runs/<flow>/`. Author, audit, and execute them with `explore`, `flow-write`, `flow-capture`, `flow-review`, `flow-run`, and `manifest-capture`. See [`.agents/reference/flow-lifecycle.ref.md`](.agents/reference/flow-lifecycle.ref.md).
 
 ## Repository layout

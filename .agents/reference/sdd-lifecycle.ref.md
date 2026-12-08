@@ -1,4 +1,4 @@
-# Spec-Driven Development (SDD) Flow
+# Spec-Driven Development (SDD) Lifecycle
 
 This reference defines how coding work moves from user intent to shipped, documented code in an integrated repository. Every pre-implementation artifact is optional, so you run only the stages a task actually warrants while keeping clear boundaries between stages.
 

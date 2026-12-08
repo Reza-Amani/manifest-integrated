@@ -5,7 +5,7 @@ description: "Build and verify a planned coding task or single epic phase from <
 
 # SDD Implement
 
-Build and verify one coding task or single epic phase from its `.agents/plans/` artifacts, honoring repo ADRs, production integrity, and protected test contracts. Follow [`sdd-flow.ref.md`](../../reference/sdd-flow.ref.md).
+Build and verify one coding task or single epic phase from its `.agents/plans/` artifacts, honoring repo ADRs, production integrity, and protected test contracts. Follow [`sdd-lifecycle.ref.md`](../../reference/sdd-lifecycle.ref.md).
 
 ## 1. Resolve Target Repo and Inputs
 

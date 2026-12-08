@@ -90,7 +90,7 @@ Durable choices and why they were made: architecture, layering, policies, vendor
 Descriptive mechanics written for agents (`*.ref.md`): code subsystems, external systems, data sources, read/write access, env-var names for credentials (never secret values), accounts, people, and lifecycle references. Agents should read relevant `*.ref.md` files first when a session touches their topic — instead of relying on raw code reading alone — and proactively keep them up to date whenever code, commands, or systems change.
 
 - [`setup.ref.md`](../reference/setup.ref.md) — setting up the repo and tools on a new PC.
-- [`sdd-flow.ref.md`](../reference/sdd-flow.ref.md) — spec-driven development stages, optional artifacts, and `sdd-*` workflow (unless `code` is exempted).
+- [`sdd-lifecycle.ref.md`](../reference/sdd-lifecycle.ref.md) — spec-driven development stages, optional artifacts, and `sdd-*` workflow (unless `code` is exempted).
 - [`flow-lifecycle.ref.md`](../reference/flow-lifecycle.ref.md) — flow lifecycle, authoring, execution, recovery, and `flow-*` / `explore` workflow (unless `flows` is exempted).
 - `commands.ref.md` — build, test, run, and maintenance commands (when needed).
 
@@ -107,7 +107,7 @@ Reusable agent workflows (`<skill-name>/SKILL.md`), such as coding and planning 
 Role-specific agent focus and constraints (`<role>.agent.md`), with `name` and `description` YAML frontmatter.
 
 ### `plans/`
-Coding specs, implementation plans, criteria, initial explorations, epics, and the backlog (`backlog.plan.md`). Flows and operational work do not go here. A quick coding task with no planning files creates nothing in `plans/`. When an initial exploration, spec, plan, or criteria file is created, that task gets its own folder under `plans/`; only `backlog.plan.md` and `archive/` sit directly in `plans/`. An agent creates a task folder only when the user asks. Which files each task keeps and how stages connect are set by [`plans/README.md`](../plans/README.md) and [`reference/sdd-flow.ref.md`](../reference/sdd-flow.ref.md). Suffixes: `*.initial.md`, `*.master.md`, `*.spec.md`, `*.planning.md`, `*.criteria.md`, `*.auto.md`. Completed work archives under `plans/archive/`. Human intent controls initial ideas and specs; link between stages instead of copying them.
+Coding specs, implementation plans, criteria, initial explorations, epics, and the backlog (`backlog.plan.md`). Flows and operational work do not go here. A quick coding task with no planning files creates nothing in `plans/`. When an initial exploration, spec, plan, or criteria file is created, that task gets its own folder under `plans/`; only `backlog.plan.md` and `archive/` sit directly in `plans/`. An agent creates a task folder only when the user asks. Which files each task keeps and how stages connect are set by [`plans/README.md`](../plans/README.md) and [`reference/sdd-lifecycle.ref.md`](../reference/sdd-lifecycle.ref.md). Suffixes: `*.initial.md`, `*.master.md`, `*.spec.md`, `*.planning.md`, `*.criteria.md`, `*.auto.md`. Completed work archives under `plans/archive/`. Human intent controls initial ideas and specs; link between stages instead of copying them.
 
 ### `findings/`
 Dated records of point-in-time investigations, discrepancies, or root-cause analyses (`YYYY-MM-DD-topic.md`). Durable choices that follow go in `adr/`; durable system facts go in `reference/`.

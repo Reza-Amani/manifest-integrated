@@ -62,7 +62,7 @@ Use these exact names under `exempt_capabilities`. Exempting a capability covers
 | Capability | Files and skills exempted | Shared-file ripple effects skipped or removed |
 | --- | --- | --- |
 | `flows` | `.agents/flows/**`, `runs/**`, `.agents/skills/flow-*` (current and future), `.agents/skills/explore/**`, `.agents/reference/flow-lifecycle.ref.md` | Flow section and rows in `routing.rule.md` (including `explore` and `flow-lifecycle.ref.md`); `flow`, `run`, `gate`, `trigger`, and `status` terms in `terms.rule.md`; `runs/` and flow mentions in `AGENTS.md`, `manifest-structure.rule.md`, and `outputs/review/` |
-| `code` | `source/**` (or the target's code folder), `.agents/plans/**` (including `backlog.plan.md`), `.agents/skills/sdd-*` (current and future), `.agents/skills/debug-agent/**`, `.agents/skills/review-changes/**`, `.agents/skills/sanitise-code-refs/**`, `.agents/personas/reviewer.agent.md`, `.agents/reference/sdd-flow.ref.md` | Code-folder mention and backlog/plans bullets in `AGENTS.md`; `source/` and `plans/` sections and placement rules in `manifest-structure.rule.md`; `Plans` section and routing rows for the covered skills, persona, and reference; `task` and `epic` terms in `terms.rule.md`; code-only setup boilerplate |
+| `code` | `source/**` (or the target's code folder), `.agents/plans/**` (including `backlog.plan.md`), `.agents/skills/sdd-*` (current and future), `.agents/skills/debug-agent/**`, `.agents/skills/review-changes/**`, `.agents/skills/sanitise-code-refs/**`, `.agents/personas/reviewer.agent.md`, `.agents/reference/sdd-lifecycle.ref.md` | Code-folder mention and backlog/plans bullets in `AGENTS.md`; `source/` and `plans/` sections and placement rules in `manifest-structure.rule.md`; `Plans` section and routing rows for the covered skills, persona, and reference; `task` and `epic` terms in `terms.rule.md`; code-only setup boilerplate |
 | `pr` | `.agents/skills/pr-*` (currently `pr-ready`, `pr-create`, `pr-review`, and future `pr-*` skills) | `pr-*` skill rows in `routing.rule.md` |
 | `learning` | `.agents/learning/**` | Learning row in `routing.rule.md`; `learning/` section and placement rule in `manifest-structure.rule.md` |
 | `findings` | `.agents/findings/**` | Findings row in `routing.rule.md`; `findings/` section and placement rule in `manifest-structure.rule.md` |
@@ -79,7 +79,7 @@ Top-level work areas (`library/`, `inputs/`, `outputs/`) are exempted **individu
 | `outputs/**` | `outputs/README.md`; `outputs/` and `outputs/review/` mentions in `AGENTS.md` and `manifest-structure.rule.md` |
 | `scratch/**` | `scratch/README.md`; `scratch/*` and `!scratch/README.md` in `.gitignore`; `scratch/` mentions in `AGENTS.md` and `manifest-structure.rule.md` |
 | `tomorrow.txt` | `/tomorrow.txt` in `.gitignore`; `tomorrow.txt` entry in `manifest-structure.rule.md` |
-| `.agents/skills/<name>/**` or `.agents/personas/<role>.agent.md` | The named skill or persona and its row in `routing.rule.md`. If `reviewer.agent.md` alone is exempted, also omit the optional persona references in `review-changes` and `sdd-flow.ref.md`; keep their read-only review behavior. |
+| `.agents/skills/<name>/**` or `.agents/personas/<role>.agent.md` | The named skill or persona and its row in `routing.rule.md`. If `reviewer.agent.md` alone is exempted, also omit the optional persona references in `review-changes` and `sdd-lifecycle.ref.md`; keep their read-only review behavior. |
 
 ## Starter Template for Target Repos
 

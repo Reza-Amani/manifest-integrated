@@ -7,7 +7,7 @@ Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) — see [
 
 # SDD Epic
 
-Turn a large, multi-day coding idea — from a verbal explanation or an existing `.agents/plans/<epic>/<epic>.initial.md` — into a high-level master roadmap in `.agents/plans/<epic>/<epic>.master.md` with clear architecture, boundaries, and independently plannable numbered phases. Follow the canonical [SDD flow](../../reference/sdd-flow.ref.md) and [plans layout](../../plans/README.md).
+Turn a large, multi-day coding idea — from a verbal explanation or an existing `.agents/plans/<epic>/<epic>.initial.md` — into a high-level master roadmap in `.agents/plans/<epic>/<epic>.master.md` with clear architecture, boundaries, and independently plannable numbered phases. Follow the canonical [SDD flow](../../reference/sdd-lifecycle.ref.md) and [plans layout](../../plans/README.md).
 
 Do not write phase specs, file-level implementation plans, acceptance criteria, tests, or production code. `sdd-epic` is for **coding work only** — if the user is describing a repeatable operational procedure rather than a coding epic, say so early and offer `flow-write` instead of opening `.agents/plans/`.
 

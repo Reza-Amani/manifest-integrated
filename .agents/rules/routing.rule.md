@@ -22,7 +22,7 @@ Read any `*.ref.md` row whose topic relates to the current session before explor
 
 - What belongs in a reference doc, and what does not → [`reference/README.md`](../reference/README.md)
 - Set up the repo on a new PC, including the `.claude/skills` link → [`reference/setup.ref.md`](../reference/setup.ref.md)
-- Spec-driven development (SDD) stages, optional artifacts, and `sdd-*` workflow → [`reference/sdd-flow.ref.md`](../reference/sdd-flow.ref.md)
+- Spec-driven development (SDD) stages, optional artifacts, and `sdd-*` workflow → [`reference/sdd-lifecycle.ref.md`](../reference/sdd-lifecycle.ref.md)
 - Flow lifecycle, authoring, execution, recovery, and `flow-*` / `explore` workflow → [`reference/flow-lifecycle.ref.md`](../reference/flow-lifecycle.ref.md)
 - _(add `commands.ref.md` and subsystem, system, connector, and lifecycle docs under `reference/*.ref.md`)_
 
@@ -74,7 +74,7 @@ Read any `*.ref.md` row whose topic relates to the current session before explor
 ## Task → Plans
 
 - Where specs, plans, criteria, and epics go → [`plans/README.md`](../plans/README.md)
-- Spec-driven development (SDD) flow and stage rules → [`reference/sdd-flow.ref.md`](../reference/sdd-flow.ref.md)
+- Spec-driven development (SDD) flow and stage rules → [`reference/sdd-lifecycle.ref.md`](../reference/sdd-lifecycle.ref.md)
 - Backlog: work not yet in an active plan → [`plans/backlog.plan.md`](../plans/backlog.plan.md)
 - _(add active coding epics and plans here)_
 

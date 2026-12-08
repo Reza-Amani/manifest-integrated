@@ -21,7 +21,7 @@ This skill belongs to **coding projects only** (the `code` capability). Fixing a
   - **Never edit or create ADRs** (`.agents/adr/`), **flows** (`.agents/flows/`), **rules** (other than broken ref rows in `routing.rule.md`), **skills** (`.agents/skills/`), **personas**, **plans**, **findings**, or **learning** records.
   - **Never edit protected areas:** `library/`, `inputs/`, `outputs/`, `runs/`, or `.claude/skills`.
 - **Follow writing standards:** Apply [`manifester.agent.md`](../../personas/manifester.agent.md) style when editing references — plain English, one fact in one place, smallest surgical edit, no hard-wrapped Markdown prose, no revision history, and no secret values or copied personal/financial data (record credential env-var names only).
-- **Non-code workflow references:** If `.agents/reference/` contains workflow lifecycle docs (such as `sdd-flow.ref.md` or `flow-lifecycle.ref.md`), verify their links, filenames, duplications, and placement, without flagging them as mismatched against application code.
+- **Non-code workflow references:** If `.agents/reference/` contains workflow lifecycle docs (such as `sdd-lifecycle.ref.md` or `flow-lifecycle.ref.md`), verify their links, filenames, duplications, and placement, without flagging them as mismatched against application code.
 
 ## 2. Automatic Delegator Persona and Split of Work
 
@@ -71,7 +71,7 @@ Process each file in `.agents/reference/` sequentially so the main agent updates
 
 1. **Read the ref file** in the main agent and extract its concrete claims (paths, filenames, symbols, CLI/build/test commands, flags, config keys, env-var names, wiring, behavior, caveats, links, and section structure).
 2. **Delegate verification** for this ref file to read-only subagent(s):
-   - **Codebase fact-check & summarisation:** search and read the referenced code modules, configs, scripts, and tests; return a concise summary of how the code actually works today plus claim-by-claim verification with `path:line` evidence (skip application-code checks for pure template workflow refs like `sdd-flow.ref.md`).
+   - **Codebase fact-check & summarisation:** search and read the referenced code modules, configs, scripts, and tests; return a concise summary of how the code actually works today plus claim-by-claim verification with `path:line` evidence (skip application-code checks for pure template workflow refs like `sdd-lifecycle.ref.md`).
    - **Link & filename check:** verify every relative link, section anchor, and cited code/manifest filename or path resolves on disk.
 3. **Compare and diagnose (main agent):** Compare the ref file against the subagent code summaries and the Step 2 manifest ownership map. Check all five defect classes:
    - **Code–ref mismatch:** stale paths, renamed or removed symbols, wrong commands/flags/defaults, outdated wiring or behavior, wrong env-var names, or missing critical caveats revealed by the code summary.

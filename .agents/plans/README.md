@@ -20,7 +20,7 @@ plans/
 
 ### Planned tasks (`plans/<task>/`)
 
-For single-feature or day-scale coding tasks. All pre-implementation files are optional; you choose which stages to run (or let `sdd-auto` recommend them). Creating any of these files makes the work a planned task, so its files go in `plans/<task>/` — see [`../reference/sdd-flow.ref.md`](../reference/sdd-flow.ref.md) for full stage and input rules:
+For single-feature or day-scale coding tasks. All pre-implementation files are optional; you choose which stages to run (or let `sdd-auto` recommend them). Creating any of these files makes the work a planned task, so its files go in `plans/<task>/` — see [`../reference/sdd-lifecycle.ref.md`](../reference/sdd-lifecycle.ref.md) for full stage and input rules:
 
 - `<task>.initial.md` — pre-spec coding exploration notes, observed codebase reality/flaws, highlighted ideas, ruled-out options, and technical/scientific findings (from [`sdd-explore`](../skills/sdd-explore/SKILL.md)), before a clear spec or epic exists.
 - `<task>.spec.md` — intended behavior and scenarios in plain language (from [`sdd-spec`](../skills/sdd-spec/SKILL.md)). When skipped, `sdd-plan` or `sdd-criteria` embeds a brief `## Spec` section instead.

@@ -5,7 +5,7 @@ description: "Orchestrate one coding task or one named epic phase end to end —
 
 # SDD Auto
 
-Orchestrate **one standalone coding task** or **one named epic phase** from grilling through wrap-up with minimal user interruptions. Follow [`sdd-flow.ref.md`](../../reference/sdd-flow.ref.md), execute target repo stage skills (`.agents/skills/<skill>/SKILL.md`, falling back to `sdd-flow.ref.md` if absent) instead of duplicating their rules, and track state in `<stem>.auto.md`. Coding work only; for repeatable operational procedures, offer `flow-write` instead.
+Orchestrate **one standalone coding task** or **one named epic phase** from grilling through wrap-up with minimal user interruptions. Follow [`sdd-lifecycle.ref.md`](../../reference/sdd-lifecycle.ref.md), execute target repo stage skills (`.agents/skills/<skill>/SKILL.md`, falling back to `sdd-lifecycle.ref.md` if absent) instead of duplicating their rules, and track state in `<stem>.auto.md`. Coding work only; for repeatable operational procedures, offer `flow-write` instead.
 
 ## 1. Scope, Target Repo, and Authority
 
