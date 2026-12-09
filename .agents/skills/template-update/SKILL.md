@@ -91,7 +91,7 @@ Inspect and compare these counterparts between source and target, skipping any f
 - `.agents/reference/sdd-lifecycle.ref.md` — sync SDD workflow updates unless `code` is exempted.
 - `.agents/reference/flow-lifecycle.ref.md` — sync flow lifecycle updates unless `flows` is exempted.
 - `.agents/personas/` — `manifester.agent.md`, `plain-speaker.agent.md`, `delegator.agent.md`, `reviewer.agent.md` (unless `code` is exempted), and any other non-exempt shared personas.
-- `.agents/skills/` — non-exempt target-usable skills, including `flow-*` and `explore` unless `flows` is exempted, `sdd-*`, `debug-agent`, `review-changes`, and `sanitise-code-refs` unless `code` is exempted, and `pr-*` (`pr-ready`, `pr-create`, `pr-review`) unless `pr` is exempted.
+- `.agents/skills/` — non-exempt target-usable skills, including `flow-*` and `explore` unless `flows` is exempted, `sdd-*`, `debug-code`, `review-changes`, and `sanitise-code-refs` unless `code` is exempted, and `pr-*` (`pr-ready`, `pr-create`, `pr-review`) unless `pr` is exempted.
 - `.agents/plans/backlog.plan.md` — header/rule wording updates only if `code` is not exempted; never touch real backlog items.
 - `THIRD_PARTY_NOTICES.md` — add or update attribution only if syncing an adapted third-party skill that requires it.
 

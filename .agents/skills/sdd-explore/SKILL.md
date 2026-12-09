@@ -50,7 +50,7 @@ Combine **direct code inspection** (when existing code is involved) with **proac
    - Start with relevant `.agents/reference/*.ref.md` docs (if present) to orient quickly, then verify directly against source files, tests, build/config files, and git history/hotspots when helpful.
    - Trace the real mechanics behind a reported flaw or pain point: tight coupling, leaky abstractions, duplicated or split state, missing invariants, concurrency/lifecycle hazards, performance hot paths, brittle test seams, or boundary mismatches.
    - Separate **verified code facts** (citing exact relative file paths and symbol names) from **hypotheses** about runtime behavior or hidden callers. Never guess file contents or assume a symbol exists without checking.
-   - If exploration reveals that the problem is actually a concrete, isolated runtime bug needing live evidence rather than a design or refactor brainstorm, point out plainly that [`debug-agent`](../debug-agent/SKILL.md) may be a better fit.
+   - If exploration reveals that the problem is actually a concrete, isolated runtime bug needing live evidence rather than a design or refactor brainstorm, point out plainly that [`debug-code`](../debug-code/SKILL.md) may be a better fit.
 2. **Similar implementations, architecture prior art, and ecosystem tools:**
    - Search the web for open-source implementations, architecture write-ups, RFCs, design patterns, migration post-mortems, benchmarks, and libraries or frameworks tackling the same problem. Surface what fails in practice, common pitfalls, maintenance trade-offs, and ecosystem standards.
 3. **Scientific and deep-technical primary sources:**
@@ -94,7 +94,7 @@ Once `<stem>` is clear and the first substantive exchange or user highlight has 
 
 Discovery does **not** require a finished design. Stop whenever the user wants to pause or wrap up, or offer to wrap up once key angles and code realities have been mapped and new turns are yielding diminishing returns.
 
-Before closing, do a clean pass on `.agents/plans/<stem>/<stem>.initial.md` (keeping Markdown prose unwrapped — one line per paragraph) so a fresh future session can pick up effortlessly without reading this chat transcript. Then give a concise summary of what was captured and note the clean next-step options — `sdd-spec` (or `sdd-auto`) for a behavioral spec, `sdd-epic` for a multi-phase roadmap, or `debug-agent` if the session narrowed down to a concrete isolated bug — without starting any of them unless the user asks.
+Before closing, do a clean pass on `.agents/plans/<stem>/<stem>.initial.md` (keeping Markdown prose unwrapped — one line per paragraph) so a fresh future session can pick up effortlessly without reading this chat transcript. Then give a concise summary of what was captured and note the clean next-step options — `sdd-spec` (or `sdd-auto`) for a behavioral spec, `sdd-epic` for a multi-phase roadmap, or `debug-code` if the session narrowed down to a concrete isolated bug — without starting any of them unless the user asks.
 
 ## Structure of `<stem>.initial.md`
 

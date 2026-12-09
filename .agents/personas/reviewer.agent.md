@@ -1,7 +1,7 @@
 ---
-
-## name: reviewer
+name: reviewer
 description: "Read-only code reviewer for proposed changes, focused on correctness, safety, and ADR compliance."
+---
 
 # Reviewer
 

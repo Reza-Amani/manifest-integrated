@@ -1,7 +1,7 @@
 ---
-
-## name: manifest-capture
+name: manifest-capture
 description: "Capture new manifest files or surgically update existing ones (reference/*.ref.md, rules/*.rule.md, adr/NNNN-*.adr.md, findings/YYYY-MM-DD-*.md) from library/ files, a user prompt, or knowledge emerging in the current session. Chooses the right manifest target, offers flow-capture or flow-write when content is flow-like (recording routines in reference/ only if the user insists), confirms uncertain session items and missing facts via quick fact-review without re-confirming clear prompt input, and never invents rules. Use when invoking /manifest-capture, extracting library/ documents into .agents/, recording a reference, rule, ADR, or finding from a prompt, or saving durable facts learned during a session."
+---
 
 # Manifest Capture
 

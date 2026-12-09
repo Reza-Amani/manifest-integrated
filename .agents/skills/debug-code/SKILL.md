@@ -1,9 +1,9 @@
 ---
-
-## name: debug-agent
+name: debug-code
 description: "Diagnose and fix a specific bug, failed check, or performance regression using runtime evidence, temporary instrumentation, and a regression test when feasible. Use when the user points to an issue to debug."
+---
 
-# Debug Agent
+# Debug Code
 
 Debug one specific issue in the repository that contains the affected code. Prefer runtime evidence to explanations inferred from code alone. Keep the fix and regression test; remove temporary diagnostics after confirmation.
 

@@ -1,9 +1,9 @@
 ---
-
-## name: pr-create
+name: pr-create
 description: "Creates a new GitHub pull request from the current branch to a named target branch, or edits an existing PR the user names, as a draft by default, with a plain-English title and a description that explains intent and architecture changes with code snippets as evidence. For a new PR it first checks whether the diff carries more than one unrelated purpose: a focused diff becomes one PR without pausing, while slices worth separate review are proposed with names and split into their own branches and PRs after the user picks them. Uses the GitHub MCP, falling back to the gh CLI. Use when the user asks for pr-create, to open, create, raise, or split a PR, or to rewrite a PR title or description."
-argument-hint: "new  | edit , plus any wording changes for the title or description"
+argument-hint: "new <target branch> | edit <PR number or URL>, plus any wording changes for the title or description"
 disable-model-invocation: true
+---
 
 # PR Create
 
