@@ -1,7 +1,7 @@
 ---
-name: sdd-criteria
-description: "Turn a plan, behavioral spec, verbal prompt, or single epic phase into behavioral and narrative acceptance criteria at .agents/plans/<stem>/<stem>.criteria.md (or <epic>/<01-phase-slug>.criteria.md) plus verified pre-implementation red tests using existing test infrastructure, without editing specs, plans, or production code. Use when the user asks for acceptance criteria, pre-implementation red tests, verifiable completion checks, or invokes /sdd-criteria."
----
+
+## name: sdd-criteria
+description: "Turn a plan, behavioral spec, verbal prompt, or single epic phase into behavioral and narrative acceptance criteria at .agents/plans//.criteria.md (or /<01-phase-slug>.criteria.md) plus verified pre-implementation red tests using existing test infrastructure, without editing specs, plans, or production code. Use when the user asks for acceptance criteria, pre-implementation red tests, verifiable completion checks, or invokes /sdd-criteria."
 
 # SDD Criteria
 
@@ -9,12 +9,10 @@ Turn intended behavior (and optional plan scope) into a plain-language acceptanc
 
 ## 1. Resolve Target Repo, Inputs, and Spec Source
 
-- **Target repo:** Single open repo → that repo. Two open folders (`manifest-integrated` + another repo) → the other repo. Ambiguous multi-root workspace → ask before writing. Never write another project's criteria or tests inside `manifest-integrated` or a hub/template repo.
-- **Coding only:** For repeatable operational procedures, suggest `flow-write` instead of `.agents/plans/`.
 - **Inputs:** `<stem>.planning.md`, `<stem>.spec.md`, a verbal prompt, or one named phase from `<epic>.master.md`. Reject a whole `<epic>.master.md` — ask the user to pick one numbered phase first. When both `sdd-plan` and `sdd-criteria` are used, `sdd-plan` runs first.
 - **Spec resolution (single source of truth):**
-  - **`<stem>.spec.md` exists** (direct or linked from `<stem>.planning.md`): sole behavioral authority. Link to it relatively (and to `<stem>.planning.md` when present); never copy or edit either file. Report blocking contradictions and pause (under `sdd-auto`, escalate to the main agent).
-  - **`<stem>.planning.md` exists, no `<stem>.spec.md`:** Build criteria from the plan's embedded `## Spec` section and link to `<stem>.planning.md`; do not write a second spec.
+  - `<stem>.spec.md` **exists** (direct or linked from `<stem>.planning.md`): sole behavioral authority. Link to it relatively (and to `<stem>.planning.md` when present); never copy or edit either file. Report blocking contradictions and pause (under `sdd-auto`, escalate to the main agent).
+  - `<stem>.planning.md` **exists, no** `<stem>.spec.md`**:** Build criteria from the plan's embedded `## Spec` section and link to `<stem>.planning.md`; do not write a second spec.
   - **Neither exists (verbal prompt or direct phase):** Ask brief clarifying questions only if too vague to verify safely (reuse settled answers from chat or `<stem>.initial.md` when present), then write a concise plain-language `## Spec` near the top of `<stem>.criteria.md` and build criteria from it.
 
 ## 2. Study Manifest and Test Infrastructure
@@ -31,13 +29,14 @@ Turn intended behavior (and optional plan scope) into a plain-language acceptanc
 
 Apply strictly by classification and whether `<stem>.planning.md` exists:
 
-- **Normal change WITH `<stem>.planning.md`:** Prefer **integration or high-level tests** through stable public boundaries first. Add a focused **unit test** only for an important remaining behavioral proof gap where planned boundaries and signatures are clear (state the gap it closes; never duplicate integration proof or write one test per function/branch/step).
+- **Normal change WITH** `<stem>.planning.md`**:** Prefer **integration or high-level tests** through stable public boundaries first. Add a focused **unit test** only for an important remaining behavioral proof gap where planned boundaries and signatures are clear (state the gap it closes; never duplicate integration proof or write one test per function/branch/step).
   - **Per-behavior deferral:** When a needed unit test is premature (internal interface/signature/boundary not yet settled, or testing requires test-only production changes), keep the normal-change classification, do not guess signatures, and add an `Implement-time unit-test note` specifying: deferral reason, required cases and observable outcomes, likely boundary/file if known, unresolved interface decision, interim proof (integration/command/inspection/manual check), and residual coverage gap. If a mandatory coverage gate conflicts, report the blocker rather than weakening the gate.
-- **Normal change WITHOUT `<stem>.planning.md` (spec or prompt only):** Write **high-level red tests** (integration, E2E, API, or CLI) if suitable infrastructure exists. **Never write unit tests without a plan**, so `sdd-implement` stays free to design internal module boundaries.
+- **Normal change WITHOUT** `<stem>.planning.md` **(spec or prompt only):** Write **high-level red tests** (integration, E2E, API, or CLI) if suitable infrastructure exists. **Never write unit tests without a plan**, so `sdd-implement` stays free to design internal module boundaries.
 - **Test-invalidating redesign:** Skip pre-implementation test authoring. Name the invalidated suite and reason; keep all behavioral, narrative, build/lint, regression, and manual checks in `<stem>.criteria.md`.
 - **No suitable test infrastructure:** Skip test authoring; write precise command-based or manual checks instead.
 
 When authoring tests:
+
 - Derive every assertion from intended post-change behavior; do not add characterization tests freezing old code. Keep preserve-current-behavior in narrative criteria or existing regression commands unless inseparable from the new behavior.
 - Cover key normal, boundary, error, permission, and retry/idempotency outcomes concisely using existing fixtures and patterns.
 - Run the narrow test command and confirm new tests fail for the expected missing behavior (compile failure on a not-yet-built planned API counts as red). Record exact test paths, command, intended behavior, and red output.
@@ -89,5 +88,5 @@ _(Omit whichever source does not exist. Link `<epic>.master.md` or `<stem>.initi
 ## 5. Handoff and Guardrails
 
 - **Standalone:** Report `<stem>.criteria.md` path, classification, authored test paths + narrow red command/result (or skip reason), any `Implement-time unit-test note` entries, and blockers. Suggest `sdd-implement` next without starting implementation.
-- **Under `sdd-auto`:** Return the criteria path, classification, authored test paths/commands/red results, deferred notes, human-required checks, and blockers to the main agent without asking for document approval or starting implementation.
+- **Under** `sdd-auto`**:** Return the criteria path, classification, authored test paths/commands/red results, deferred notes, human-required checks, and blockers to the main agent without asking for document approval or starting implementation.
 - **Strict boundary:** Edit only `<stem>.criteria.md` and new/extended pre-implementation test files. Leave `<stem>.spec.md`, `<stem>.planning.md`, `<stem>.initial.md`, `<epic>.master.md`, production code, flows, and manifest docs byte-for-byte unchanged.
