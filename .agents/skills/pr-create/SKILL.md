@@ -1,9 +1,9 @@
 ---
-name: pr-create
+
+## name: pr-create
 description: "Creates a new GitHub pull request from the current branch to a named target branch, or edits an existing PR the user names, as a draft by default, with a plain-English title and a description that explains intent and architecture changes with code snippets as evidence. For a new PR it first checks whether the diff carries more than one unrelated purpose: a focused diff becomes one PR without pausing, while slices worth separate review are proposed with names and split into their own branches and PRs after the user picks them. Uses the GitHub MCP, falling back to the gh CLI. Use when the user asks for pr-create, to open, create, raise, or split a PR, or to rewrite a PR title or description."
-argument-hint: "new <target branch> | edit <PR number or URL>, plus any wording changes for the title or description"
+argument-hint: "new  | edit , plus any wording changes for the title or description"
 disable-model-invocation: true
----
 
 # PR Create
 
@@ -87,9 +87,10 @@ Then run sections 4 and 5 once per PR, foundations first, so stacked PRs can lin
 
 Write the body to `scratch/pr-create/<branch-slug>.md` (replacing `/` in the head branch name with `-`) so later edits start from it.
 
-## 5. Publish
+## 5. Publish and submit
 
 - **GitHub MCP:** `create_pull_request` (`draft: true`) or `update_pull_request`.
 - **Fallback:** `gh pr create --draft --base <target> --head <branch> --title "<title>" --body-file <file>`, or `gh pr edit <number> --title "<title>" --body-file <file>`.
+- Make sure the PR is actually submitted
 
 Report each PR link, whether it was created or edited, its draft state, its base, and its architecture headings. After a split, also report the backup ref, that the original branch is unchanged, and anything not placed in any PR. Say that `pr-create edit <PR>` with new wording edits a PR.
