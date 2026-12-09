@@ -1,13 +1,13 @@
 ---
-name: flow-review
+
+## name: flow-review
 description: "Read-only review of written flows (*.flow.md) and their companion helpers — either uncommitted flow changes or a specific flow — for safety, gates, duplicate-action recovery, authority and ADR compliance, leaked live data or secrets, and fresh-session executability. Use for a pre-commit review of flow edits, a pre-promotion check, or an independent audit of a written flow (not a review of a run)."
----
 
 # Flow Review
 
 Review written flows and their companion helpers. This is read-only: do not edit files, apply fixes, run the flow, write to outside systems, stage changes, or create commits.
 
-**Persona:** Speak to the user as [`plain-speaker`](../../personas/plain-speaker.agent.md) — short replies, main point first, common words, and defined terms from [`terms.rule.md`](../../rules/terms.rule.md).
+**Persona:** Speak to the user as [`plain-speaker`](../../personas/plain-speaker.agent.md) .
 
 > **Scope:** `flow-review` audits written flow definitions (`.agents/flows/<flow>.flow.md` and companion files in `.agents/flows/<flow>/`). It does **not** review or grade individual runs in `runs/<flow>/`. To run a flow, use [`flow-run`](../flow-run/SKILL.md); to create or change a flow, use [`flow-write`](../flow-write/SKILL.md) or [`flow-capture`](../flow-capture/SKILL.md).
 
@@ -15,7 +15,7 @@ Review written flows and their companion helpers. This is read-only: do not edit
 
 1. **Read narrow context:** Read root [`AGENTS.md`](../../../AGENTS.md), [`routing.rule.md`](../../rules/routing.rule.md), [`flows/README.md`](../../flows/README.md), [`manifest-structure.rule.md`](../../rules/manifest-structure.rule.md), [`terms.rule.md`](../../rules/terms.rule.md), and [`plain-speaker.agent.md`](../../personas/plain-speaker.agent.md). Also read `.agents/rules/authority.rule.md` and `.agents/rules/data-handling.rule.md` when present, plus only the `.agents/adr/*.adr.md` and `.agents/reference/*.ref.md` files relevant to the target flow(s). Do not bulk-read unrelated folders.
 2. **Choose the mode and load the target:**
-   - **Diff mode (uncommitted flow changes):** Use when the user asks to review uncommitted flow changes, or invokes `/flow-review` without naming a flow while uncommitted changes exist under `.agents/flows/` (or `.agents/skills/` if a flow was placed there by mistake). Run `git status --short --untracked-files=all`, `git diff --cached`, and `git diff` scoped to `.agents/flows/` and related manifest files (`routing.rule.md`, linked `reference/*.ref.md`). Read untracked flow files and companion helpers directly because normal diffs omit them, and check how staged and unstaged edits interact when both touch the same file. Read the full modified `<flow>.flow.md` so you judge the diff in full context.
+   - **Diff mode (uncommitted flow changes):** Use when the user asks to review uncommitted flow changes, or invokes `/flow-review` without naming a flow while uncommitted changes exist under `.agents/flows/` (or `.agents/skills/` if a flow was placed there by mistake). Run `git status --short --untracked-files=all`, `git diff --cached`, and `git diff` scoped to `.agents/flows/` and related manifest files (`routing.rule.md`, linked `reference/*.ref.md`). Read untracked flow files and companion helpers directly because normal diffs omit them, and check how staged and unstaged edits interact when both touch the same file. Read the full modified `<flow>.flow.md` so you judge the diff in full context. Pay especial attention to the logical correctness of the diff and its compliance with the business logic.
    - **Full-flow mode (named or selected flow):** Use when the user names or `@`-mentions a `.agents/flows/<flow>.flow.md` (for example after `/flow-write` or `/flow-capture`, or before promoting `draft` → `trial` → `production`), or when no uncommitted flow changes exist. If no flow was named and no uncommitted flow changes exist, scan `.agents/flows/*.flow.md`: if none exist yet, say so plainly; otherwise present available flows with their `[status]` and `description` via `AskQuestion` (or a numbered list in tools without `AskQuestion`). Read the full `<flow>.flow.md`, every file in `.agents/flows/<flow>/` (when present), and its linked `reference/` and `adr/` docs.
    - **Fresh-eyes discipline:** Treat the written flow and its linked `.agents/` docs as the only context an executing session has. Do not fill in missing details from chat memory. When reviewing a complex flow right after authoring it and subagents are available, prefer running the review in a read-only subagent given only the flow, its helpers, and linked `.agents/` files.
 3. **Review in this order:**

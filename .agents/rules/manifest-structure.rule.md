@@ -104,6 +104,7 @@ Descriptive mechanics written for agents (`*.ref.md`): code subsystems, external
 - [`sdd-lifecycle.ref.md`](../reference/sdd-lifecycle.ref.md) — spec-driven development stages, optional artifacts, and `sdd-*` workflow (unless `code` is exempted).
 - [`flow-lifecycle.ref.md`](../reference/flow-lifecycle.ref.md) — flow lifecycle, authoring, execution, recovery, and `flow-*` / `explore` workflow (unless `flows` is exempted).
 - `commands.ref.md` — build, test, run, and maintenance commands (when needed).
+- `legacy-docs/<legacy-repo>/<topic>.md` — self-contained findings on how a legacy codebase behaves, written by the [`study-legacy`](../skills/study-legacy/SKILL.md) skill (on demand). They describe the legacy code only, not this repo, so they use plain `.md` rather than `*.ref.md`.
 
 ### `flows/`
 
@@ -191,7 +192,7 @@ do noy ignore `.agents/`, unless for any team-related reason, manifest is not to
 | --- | --- |
 | `rules/` | `<category>.rule.md` |
 | `adr/` | `NNNN-short-title.adr.md`, numbered from `0001` |
-| `reference/` | `*.ref.md` (including `setup.ref.md` and `commands.ref.md`) |
+| `reference/` | `*.ref.md` (including `setup.ref.md` and `commands.ref.md`); legacy findings as `legacy-docs/<legacy-repo>/<topic>.md` |
 | `flows/` | `<flow>.flow.md` (optional `<flow>/` folder only when needed) |
 | `skills/` | `<skill>/SKILL.md` |
 | `personas/` | `<role>.agent.md` |

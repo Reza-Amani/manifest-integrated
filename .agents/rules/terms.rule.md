@@ -10,6 +10,7 @@ Canonical vocabulary for this template and for target repos built from it. Use o
 - **coding template** (or **coding**) — the sibling template (`manifest-template`) for software repositories.
 - **workbench template** (or **workbench**) — the sibling template (`manifest-template-workbench`) for operational, non-coding repositories.
 - **target repo** — any repository that applies the integrated template for its own real work and domain rules.
+- **legacy repo** — an older codebase opened read-only in the same workspace as a target repo so agents can learn its behaviour. Findings about it go in `.agents/reference/legacy-docs/<legacy-repo>/` through `study-legacy`.
 
 ## Manifest layout
 

@@ -41,6 +41,7 @@ Read any `*.ref.md` row whose topic relates to the current session before explor
 - Setting up the repo on a new PC, including the `.claude/skills` link → [`reference/setup.ref.md`](../reference/setup.ref.md)
 - Spec-driven development (SDD) stages, optional artifacts, and `sdd-*` workflow → [`reference/sdd-lifecycle.ref.md`](../reference/sdd-lifecycle.ref.md)
 - Flow lifecycle, authoring, execution, recovery, and `flow-*` / `explore` workflow → [`reference/flow-lifecycle.ref.md`](../reference/flow-lifecycle.ref.md)
+- How a legacy codebase behaved around a topic (legacy behaviour only, not this repo's intended behaviour; written by the `study-legacy` skill) → `reference/legacy-docs/<legacy-repo>/<topic>.md`, when present
 - _(add other technical reference docs like_ `commands.ref.md` _and subsystem, system, connector, and lifecycle docs under_ `reference/*.ref.md` _here. Any new document needs a trigger context here)_
 
 ## Other Manifest Areas (Not Individually Listed)

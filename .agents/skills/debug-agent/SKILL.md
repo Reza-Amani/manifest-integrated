@@ -1,7 +1,7 @@
 ---
-name: debug-agent
+
+## name: debug-agent
 description: "Diagnose and fix a specific bug, failed check, or performance regression using runtime evidence, temporary instrumentation, and a regression test when feasible. Use when the user points to an issue to debug."
----
 
 # Debug Agent
 
@@ -11,13 +11,10 @@ Debug one specific issue in the repository that contains the affected code. Pref
 
 - **Issue:** Start with something concrete: an issue link, failing test, error, reproduction steps, screenshot, log, or affected file or symbol. If no specific issue is identified, ask for one and for the intended behavior.
 - **Intended behavior:** Look for the relevant `*.spec.md` or another authoritative description. A `*.planning.md` or `*.criteria.md` may link to the spec or contain it under `## Spec`. Ask only if the expected behavior is still unclear and the answer would change the fix.
-- **Repository:** When several repos are open, identify the one containing the affected code. A template or coordination hub is not the target unless the issue is in that repo.
 
 ## 1. Load relevant context
 
-1. Read the repo's root [`AGENTS.md`](../../../AGENTS.md) and [routing rule](../../rules/routing.rule.md). Open the ADRs, rules, `reference/*.ref.md` files (such as subsystem mechanics and `commands.ref.md`), and vocabulary relevant to the affected behavior before digging through code alone. ADRs override references.
-2. Read the issue and the authoritative behavior description. If the issue, spec, plan, or code disagrees in a way that changes the scope or intended behavior, show the conflict and resolve it with the user before editing.
-3. Check Git status and relevant diffs before editing. Preserve all pre-existing work, including any diagnostics the user added.
+Read the issue and the authoritative behavior description. Read all relevant reference files for intended documented behaviour. If the issue, spec, plan, or code disagrees in a way that changes the scope or intended behavior, show the conflict and resolve it with the user before editing.
 
 ## 2. Establish a red-to-green check
 

@@ -12,6 +12,7 @@
 - **Accounts and people** — which account is used for what, and who to contact.
 - **Lifecycle references** — how plans, flows, and runs move from one stage to the next.
 - **Facts extracted from [`library/`](../../library/)** — the agent-ready working copy of facts from raw source files, with a link back to the original.
+- **Legacy behaviour** — `legacy-docs/<legacy-repo>/<topic>.md`: self-contained findings on how a legacy codebase behaves, written by the [`study-legacy`](../skills/study-legacy/SKILL.md) skill. They describe the legacy code only and never name its files or symbols; they are not this repo's intended behaviour and are not listed one by one in routing.
 
 Name files `<topic>.ref.md` (for example `setup.ref.md`, `commands.ref.md`, `mailbox.ref.md`, or `billing-pipeline.ref.md`). Add a line for each file in `routing.rule.md` under [`rules/`](../rules/).
 
