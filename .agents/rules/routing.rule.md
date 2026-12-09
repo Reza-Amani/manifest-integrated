@@ -2,19 +2,19 @@
 
 Single discovery map for the whole repository. Scan the sections below for rows matching your task or topic, then open the relevant files they name.
 
-**Context discipline:** Open every relevant file in `.agents/` when the current task touches its domain or relates to the topic the manifest file refers to. Read matching `reference/*.ref.md` files before diving into code alone, rather than bypassing them to infer mechanics solely from source files. Do not bulk-read unrelated folders. ADRs override reference notes.
+**Context discipline:** Open every relevant file in `.agents/` when the current task touches its domain or relates to the topic the manifest file refers to. Read matching `reference/*.ref.md` files before diving into code; it gives you a hig-level view and may save you from having to infer mechanics solely from source files. Do not bulk-read unrelated folders. 
 
 ## Task → Rules
 
 - Project vocabulary and template terms → [`terms.rule.md`](terms.rule.md)
 - Folder layout, naming suffixes, and placement rules (including `library/` vs `inputs/` for files people bring in) → [`manifest-structure.rule.md`](manifest-structure.rule.md)
 - What belongs in a rule, and what does not → [`rules/README.md`](README.md)
-- _(add domain rules such as `authority.rule.md` and `data-handling.rule.md`, here)_
+- _(add domain rules such as_ `authority.rule.md` _and_ `data-handling.rule.md`_, here)_
 
 ## Task → ADRs
 
 - How ADRs are recorded, and what belongs in one → [`adr/README.md`](../adr/README.md)
-- _(add durable architecture, policy, vendor, and threshold choices under `adr/NNNN-short-title.adr.md`)_
+- _(add durable architecture, policy, vendor, and threshold choices under_ `adr/NNNN-short-title.adr.md`_)_
 
 ## Task → Reference
 
@@ -24,13 +24,13 @@ Read any `*.ref.md` row whose topic relates to the current session before explor
 - Set up the repo on a new PC, including the `.claude/skills` link → [`reference/setup.ref.md`](../reference/setup.ref.md)
 - Spec-driven development (SDD) stages, optional artifacts, and `sdd-*` workflow → [`reference/sdd-lifecycle.ref.md`](../reference/sdd-lifecycle.ref.md)
 - Flow lifecycle, authoring, execution, recovery, and `flow-*` / `explore` workflow → [`reference/flow-lifecycle.ref.md`](../reference/flow-lifecycle.ref.md)
-- _(add `commands.ref.md` and subsystem, system, connector, and lifecycle docs under `reference/*.ref.md`)_
+- _(add_ `commands.ref.md` _and subsystem, system, connector, and lifecycle docs under_ `reference/*.ref.md`_)_
 
 ## Task → Flows
 
 - What a flow is, its lifecycle, and the rules for writing one → [`flows/README.md`](../flows/README.md)
 - Flow lifecycle, authoring, execution, and safety rules → [`reference/flow-lifecycle.ref.md`](../reference/flow-lifecycle.ref.md)
-- _(list repeatable procedures under `flows/<flow>.flow.md` here)_
+- _(list repeatable procedures under_ `flows/<flow>.flow.md` _here)_
 
 ## Task → Skills
 
@@ -62,7 +62,7 @@ Read any `*.ref.md` row whose topic relates to the current session before explor
 - Create a new private GitHub repo, optionally using this integrated template → [`skills/create-github-repo`](../skills/create-github-repo/SKILL.md)
 - Bootstrap or upgrade an integrated manifest in another solo repo using this template (see [`coding-migration.md`](../skills/template-bootstrap/coding-migration.md) when migrating a coding-template target) → [`skills/template-bootstrap`](../skills/template-bootstrap/SKILL.md)
 - Update an existing target repo with recent structural, convention, script, persona, and skill changes from this template (see [`template-sync.md`](../skills/template-update/template-sync.md) for the target sync-policy schema and capability catalog) → [`skills/template-update`](../skills/template-update/SKILL.md)
-- _(add more skills under `skills/<skill>/SKILL.md` here)_
+- _(add more skills under_ `skills/<skill>/SKILL.md` _here)_
 
 ## Task → Personas
 
@@ -82,4 +82,4 @@ Read any `*.ref.md` row whose topic relates to the current session before explor
 
 - What a finding is and how to write one → [`findings/README.md`](../findings/README.md)
 - Records of `teach` skill sessions → [`learning/README.md`](../learning/README.md)
-- _(add dated investigations under `findings/YYYY-MM-DD-topic.md` when created)_
+- _(add dated investigations under_ `findings/YYYY-MM-DD-topic.md` _when created)_
