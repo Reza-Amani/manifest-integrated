@@ -19,7 +19,7 @@ description: "One-line summary of what the skill does and when to use it."
 ---
 ```
 
-- List each skill in `routing.rule.md` under [`rules/`](../rules/).
+- Rely on native auto-discovery via YAML frontmatter; do not list individual skills in `routing.rule.md`.
 
 ## Skills vs flows
 

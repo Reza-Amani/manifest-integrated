@@ -16,7 +16,7 @@ description: "One-line summary of when and how to use this persona."
 ---
 ```
 
-- List each persona in `routing.rule.md` under [`rules/`](../rules/).
+- Personas are invoked explicitly rather than listed individually in `routing.rule.md`.
 
 ## What belongs here
 

@@ -100,7 +100,7 @@ _Optional — include only when the flow carries state across runs, chunks large
 - **Process `library/` files into `.agents/` first.** Raw SOPs and reference files in [`library/`](../../library/) should be extracted into [`reference/`](../reference/) (or [`adr/`](../adr/)) before a flow uses them, so flows link to processed manifest docs rather than raw source files whenever possible.
 - **Keep task data and secrets out of flows.** Per-run files belong in [`inputs/`](../../inputs/) and are never copied into `.agents/`. Never store secret values or live personal/financial data in a flow.
 - **Keep `adr/` clean.** Put rules specific to one flow inside the flow itself; only add an ADR in [`adr/`](../adr/) for durable, hard-to-reverse repo-level trade-offs.
-- **List each flow** in `routing.rule.md` under [`rules/`](../rules/).
+- **Discover flows on demand.** Flows live in `.agents/flows/` and are picked up by `flow-run` and the `flow-*` skills; do not list individual flows in `routing.rule.md`.
 
 ## What does not belong here
 
