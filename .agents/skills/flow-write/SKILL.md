@@ -5,11 +5,11 @@ description: "Create a new flow (*.flow.md) from a verbal description, or modify
 
 # Flow Write
 
-Write a new flow (`*.flow.md`) from a verbal description, or change an existing flow from a prompt. Follow [`flow-lifecycle.ref.md`](../../reference/flow-lifecycle.ref.md).
+Write a new [`flow`](../../flows/README.md) (`*.flow.md`) from a verbal description, or change an existing flow from a prompt. Follow [`flow-lifecycle.ref.md`](../../reference/flow-lifecycle.ref.md) and [`flows/README.md`](../../flows/README.md).
 
-**Personas:** Speak to the user as [`plain-speaker`](../../personas/plain-speaker.agent.md) — short replies, main point first, common words, and defined terms from [`terms.rule.md`](../../rules/terms.rule.md). Write and edit manifest files as [`manifester`](../../personas/manifester.agent.md) — plain English, one fact in one place, smallest surgical edit, unwrapped Markdown prose, and accurate links.
+**Personas:** Speak to the user as [`plain-speaker`](../../personas/plain-speaker.agent.md). Write and edit manifest files as [`manifester`](../../personas/manifester.agent.md).
 
-> **Scope:** `flow-write` works from a verbal prompt. When capturing or updating a flow from the steps actually executed in the current exploratory session, use [`flow-capture`](../flow-capture/SKILL.md) instead.
+> **Scope:** `flow-write` works from a verbal prompt. When capturing or updating a flow from steps executed in the current exploratory session or a `run` record, use [`flow-capture`](../flow-capture/SKILL.md) instead.
 
 ## Procedure
 
@@ -17,17 +17,17 @@ Write a new flow (`*.flow.md`) from a verbal description, or change an existing 
 Task progress:
 - [ ] 1. Read narrow manifest context and choose Create vs Change mode
 - [ ] 2. Check ADRs, references, and any raw library/ files
-- [ ] 3. Ask one short batch of gap-filling questions (only if needed)
-- [ ] 4. Write or update the flow (and any needed reference/ or routing entries)
-- [ ] 5. Verify links, boundaries, and safety, then give a plain-English summary
+- [ ] 3. Ask short gap-filling questions (only if genuinely needed)
+- [ ] 4. Write or update the flow (and any affected reference/ or routing entries)
+- [ ] 5. Verify links, boundaries, and readability, then give a plain-English summary
 ```
 
 ### 1. Read Narrow Context and Choose the Mode
 
-Read only what the task needs:
+Read only what this task needs:
 
-- Root [`AGENTS.md`](../../../AGENTS.md), [`routing.rule.md`](../../rules/routing.rule.md), [`flows/README.md`](../../flows/README.md) (canonical flow template and rules), [`manifest-structure.rule.md`](../../rules/manifest-structure.rule.md), [`plain-speaker.agent.md`](../../personas/plain-speaker.agent.md), and [`manifester.agent.md`](../../personas/manifester.agent.md).
-- `authority.rule.md` and `data-handling.rule.md` under `.agents/rules/` when the repo has them, plus only the ADRs and references matching this domain.
+- Root [`AGENTS.md`](../../../AGENTS.md), [`routing.rule.md`](../../rules/routing.rule.md), [`flows/README.md`](../../flows/README.md) (canonical template and rules), [`manifest-structure.rule.md`](../../rules/manifest-structure.rule.md), [`plain-speaker.agent.md`](../../personas/plain-speaker.agent.md), and [`manifester.agent.md`](../../personas/manifester.agent.md).
+- `authority.rule.md` and `data-handling.rule.md` under `.agents/rules/` when present, plus only the ADRs and references matching this domain.
 
 Choose the mode from the user's prompt and `.agents/flows/*.flow.md`:
 
@@ -36,69 +36,53 @@ Choose the mode from the user's prompt and `.agents/flows/*.flow.md`:
 
 ### 2. Check ADRs, References, and `library/`
 
-- **Respect ADRs and authority limits:** Check relevant `.agents/adr/*.adr.md` and `authority.rule.md`. If the requested flow or change conflicts with an accepted ADR, flag the mismatch plainly before writing, and consult the user.
-- **Prefer `.agents/` files over `library/` files:** If the procedure relies on a raw SOP, manual, diagram, or spreadsheet in `library/` whose reusable facts are not yet in `.agents/reference/*.ref.md`, ask the user if they want to take time to extract raw facts into an existing or new `*.ref.md` as agent-ready info. When agent-ready info in `.agents/` is available, flows should point to processed `.agents/` docs rather than raw `library/` files. Never edit `library/` originals.
-- **Reuse and refresh references:** Read existing `.agents/reference/*.ref.md` files for every system or subsystem touched, link to them instead of copying setup instructions into the flow, and proactively update any stale or missing system mechanics in those `*.ref.md` files alongside the flow change.
+- **Respect ADRs and authority limits:** Check relevant `.agents/adr/*.adr.md` and `authority.rule.md`. If the requested flow or change conflicts with an accepted ADR, flag the mismatch plainly before writing and consult the user.
+- **Prefer `.agents/` docs over raw `library/` files:** If the procedure relies on a raw SOP, manual, diagram, or spreadsheet in `library/` whose reusable facts are not yet in `.agents/reference/*.ref.md`, ask whether to extract those facts into an existing or new `*.ref.md` first (linking back to `library/`). Never edit `library/` originals.
+- **Reuse and refresh references:** Read existing `.agents/reference/*.ref.md` files for every system touched, link to them instead of copying setup details into the flow, and proactively update any stale or missing system mechanics in those `*.ref.md` files alongside the flow change.
 
 ### 3. Fill Gaps Briefly Before Writing
 
-State what you understood first so the user confirms rather than repeats themselves. Ask **one short batch of questions** (using `AskQuestion` for discrete choices, or 2–5 short questions in chat) **only** for details missing from the prompt and repo.
+State what you understood first so the user confirms rather than repeats themselves. Ask **one short batch of questions** (using `AskQuestion` for discrete choices, or 2–5 short questions in chat) **only** for details genuinely missing from the prompt and repo.
 
-**In Create mode, check any missing essentials:**
+Do **not** ask about or invent details for sections this flow does not genuinely need (for example, do not force preconditions, carry-over state, extra gates, or `On failure` rules where `flow-run`'s built-in "stop and report" default already fits).
 
-1. **Inputs & Preconditions:** per-run parameters, files expected in `inputs/` (or `inputs/<flow>/`), outside systems read, and pre-flight checks.
-2. **Gates & Failure Rules:** which outside or irreversible actions need a `gate` (`quick confirm` via `AskQuestion` vs `stop and review` in chat), and when a risky step fails on an item whether to **skip the item and log it** or **stop the run**.
-3. **Outputs & Checks:** where results land (`outputs/` naming pattern and/or outside system) and what verifiable check proves the `run` succeeded.
-4. **Trigger & State:** `trigger` when the prompt implies `schedule` or `event` (plus the exact schedule or event — defaults to `on-demand` without asking otherwise), and whether carry-over state in `runs/<flow>/` is truly needed (stateless by default). Do not ask for starting `status` — default to `draft` unless the user already stated another status.
+**In Create mode, check only missing essentials:**
+
+1. **Inputs & Preconditions:** per-run parameters, files expected in `inputs/` (or `inputs/<flow>/`), outside systems read, and any flow-specific pre-flight checks.
+2. **Gates & Non-default Failure Rules:** which outside or irreversible actions need a flow `gate` (`quick confirm` vs `stop and review`), and any batch or risky step that should **skip and log** (or handle errors differently) instead of stopping the run.
+3. **Outputs & Checks:** where deliverables land (`outputs/` naming pattern and/or outside system) and what verifiable checks are genuinely needed.
+4. **Trigger & State:** `trigger` only when the prompt implies `schedule` or `event` (plus the exact schedule or event — otherwise default to `on-demand` without asking), and carry-over state in `runs/<flow>/` only if the work spans runs. Do not ask for starting `status` — default to `draft` unless the user already stated another status.
 
 **In Change mode, keep questions surgical:**
 
-- If the prompt leaves any ambiguity about steps, inputs, `gate` stops, failure handling, or checks, ask only about that gap. Remember that changing what a flow does needs the user's agreement; if the user's prompt already specifies the exact change unambiguously, apply it directly without extra back-and-forth.
-- **Preserve `status` and `trigger`:** Keep the flow's existing `status` and `trigger` unchanged unless the user asks to change them.
+- Ask only about real ambiguities in the requested change. Changing what a flow does needs the user's agreement; if the prompt already specifies the exact change unambiguously, apply it directly.
+- Preserve existing `status` and `trigger` unless the user asks to change them.
 
 ### 4. Write or Update the Flow
 
-Follow the canonical markdown template and rules in [`flows/README.md`](../../flows/README.md):
+Follow the canonical template and rules in [`flows/README.md`](../../flows/README.md#template) and [`flows/README.md#rules`](../../flows/README.md#rules) (do not duplicate them here):
 
-- **YAML frontmatter:**
-  - `name`: `<flow>` (lowercase letters, numbers, and hyphens, matching `<flow>.flow.md`).
-  - `description`: one-line plain-English summary for discovery and the `flow-run` picker.
-  - `status`: `draft` | `trial` | `production` | `retired`. In Create mode, default to `draft` unless the user stated otherwise (user intention wins). In Change mode, keep the existing `status` unless the user asks to change it.
-  - `trigger`: `on-demand` | `schedule` | `event`. By default, it is `on-demand`, unless the briefing from the user implies otherwise; in that case, confirm with the user.
-  - `state`: optional. Defaults to `none`; include only when the flow carries state across runs. Do not distinguish internal vs external state — even when state data live in an outside system, `runs/<flow>/` holds the pointer to them and is treated as internal state.
-- **Required sections:**
-  1. `## Purpose & Manifest Sources` — short outcome summary and links to `.agents/reference/*.ref.md`, `.agents/adr/*.adr.md`, rules, and any helper files in `.agents/flows/<flow>/`.
-  2. `## Inputs & Preconditions` — per-run parameters, `inputs/` paths, outside systems read, pre-flight checks, and a **Trigger detail** bullet when `trigger` is `schedule` or `event`.
-  3. `## Steps & Gates` — ordered steps with inline `gate` stops (`quick confirm` vs `stop and review`), short pitfalls, inline **On failure** rules on risky steps (`skip the item, record it in the run log, and continue` vs `stop the run and report`), and [**Resume** notes](../../flows/README.md#rules) for actions that must not happen twice.
-  4. `## Outputs` — exact destination and naming pattern in `outputs/` and/or outside system updates.
-  5. `## Checks` — verifiable check items confirming outputs, counts, and clean completion.
-- **Optional section:**
-  6. `## Carry-over State` — exact state file (or pointer file) under `runs/<flow>/` and fields read/written. Include only when the flow carries state across runs.
-
-**Pass the fresh-session test:** Write enough concrete detail that a lighter model in a brand-new chat can execute the flow via `flow-run` without guessing — exact tool/connector names, filters, `inputs/` paths, helper paths in `.agents/flows/<flow>/`, `gate` stops, failure rules, and checks. Create a companion folder `.agents/flows/<flow>/` **only** when the flow genuinely needs helper scripts, templates, or queries.
-
-**Keep manifest boundaries clean:**
-
-- Never write secret values (record env-var names only) or copy personal/financial data into `.agents/`.
-- Keep rules specific to one procedure inside the flow; only propose `.agents/adr/NNNN-*.adr.md` (with user approval) when all three criteria in [`adr/README.md`](../../adr/README.md) hold.
-- Do not hard-wrap Markdown prose, and do not add changelog or revision-history blocks inside manifest files.
-- **Never place flows in `.agents/skills/`.** Flows stay in `.agents/flows/` and run through `flow-run`.
+- **Easy for a human to read and review:** Write short, plain-English bullet points — no jargon, filler, or long sentences.
+- **Unique to this flow only:** Include only the steps, inputs, gates, pitfalls, `Resume` notes, and non-default `On failure` rules specific to this flow. Never copy repo-wide rules (`authority.rule.md`, `data-handling.rule.md`, ADRs), `flow-run` runtime mechanics (status modes, saving intents, default "stop and report" on failure, not editing flows during a run), or system setup that lives in `reference/*.ref.md`.
+- **Leave unused sections completely blank:** Keep all six `##` headings from the template and leave any section that is not genuinely required empty (nothing underneath). Omit optional sub-bullets (`Trigger detail`, `Parameters`, `Gate`, `Resume`, `On failure`, `Pitfall`) and frontmatter `state` when they do not apply.
+- **Status and trigger:** Create mode defaults to `status: draft` and `trigger: on-demand` unless the user stated otherwise. Change mode preserves existing `status` and `trigger` unless asked.
+- **Fresh-session test:** Keep each step brief yet concrete enough (exact tool or connector, filters, commands, `inputs/` paths, helper paths) that a lighter model in a new chat can run the flow via `flow-run` without guessing. Create `.agents/flows/<flow>/` only if helpers are genuinely needed.
 
 **Apply by mode:**
 
-- **Create:** Write `.agents/flows/<flow>.flow.md` (plus `.agents/flows/<flow>/` only if helpers are needed). Add one discovery row under `## Task → Flows` in `.agents/rules/routing.rule.md`, plus rows for any new `reference/*.ref.md` created.
-- **Change:** Make the smallest surgical edit to `.agents/flows/<flow>.flow.md`, leaving unrelated steps, `status`, and `trigger` untouched. Update linked `reference/*.ref.md`, companion helpers in `.agents/flows/<flow>/`, or the `routing.rule.md` row description only if affected (never add a duplicate routing row).
+- **Create:** Write `.agents/flows/<flow>.flow.md` (plus `.agents/flows/<flow>/` only if helpers are needed). Update `.agents/rules/routing.rule.md` **only** if a new `reference/*.ref.md` was created — never list individual flows in `routing.rule.md`.
+- **Change:** Make the smallest surgical edit to `.agents/flows/<flow>.flow.md`, leaving unrelated steps, `status`, and `trigger` untouched. Update linked `reference/*.ref.md`, companion helpers in `.agents/flows/<flow>/`, or `routing.rule.md` (for reference docs only) if affected.
 
 ### 5. Verify and Hand Off
 
 Verify before replying:
 
-- Frontmatter `name` matches `<flow>` in `<flow>.flow.md`, and all required sections from [`flows/README.md`](../../flows/README.md) are present.
-- Every relative link in the flow, any updated `reference/*.ref.md`, and `routing.rule.md` resolves cleanly.
-- No `library/` originals, `runs/` records, or `outputs/` were edited, no secrets or live personal/financial data were written into `.agents/`, and no flow was placed in `.agents/skills/`.
+- Frontmatter `name` matches `<flow>` in `<flow>.flow.md`, and the file follows [`flows/README.md`](../../flows/README.md): short plain bullet points, flow-unique details only, all six `##` headings present with unused ones left completely blank, and no repeated repo or `flow-run` rules.
+- Every relative link resolves cleanly, and no individual flow was added to `routing.rule.md`.
+- No `library/`, `runs/`, `inputs/`, or `outputs/` files were edited, no secrets or live personal/financial data were written into `.agents/`, and no flow was placed in `.agents/skills/`.
 
 Reply in [`plain-speaker`](../../personas/plain-speaker.agent.md) style:
 
 - **Create:** state the new flow path, `status`, `trigger`, inputs, `gate` stops, checks, any new or updated `reference/` files, and any open assumptions.
 - **Change:** summarise what changed in `<flow>.flow.md` (plus any `reference/` or helper updates) and confirm what stayed as written.
-- **Clean-room check:** for a new flow, or for a change that touches steps, `gate` stops, or checks, recommend running the flow once via `/flow-run` in supervised/`trial` mode inside a **fresh chat** to catch missing inputs or hidden assumptions.
+- **Clean-room check:** for a new flow, or for a change that touches steps, `gate` stops, or checks, recommend running the flow once via `/flow-run` in supervised mode inside a **fresh chat** to catch missing inputs or hidden assumptions.

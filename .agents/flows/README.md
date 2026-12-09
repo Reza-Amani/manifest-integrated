@@ -1,48 +1,36 @@
 # Flows
 
-**Repeatable domain procedures the agent can run.** In flow work, flows are the source code and the agent is what runs them.
+**Repeatable domain procedures the agent can run.** In flow work, flows are the source code and the agent runs them.
 
 ## Intention
 
-Instead of re-explaining the same operational task in every chat, you can explore a task once with an agent (or describe it in plain language) and turn the winning procedure into a durable flow. Once captured, any fresh session can run that flow reliably, safely, and with a lighter model. Later sessions can update a flow from steps just followed (`flow-capture`) or from a prompt (`flow-write`).
+Instead of re-explaining the same operational task in every chat, explore it once (or describe it in plain English) and save the working procedure as a flow. Any fresh session can then run it safely and reliably, even with a lighter model.
 
 Examples: "process this morning's supplier invoices", "send the weekly status report", "reconcile the bank statement each month".
 
 ## How flows are created and run
 
-Flows are operated through the `flow-*` skills (and [`explore`](../skills/explore/SKILL.md) for off-leash discovery) in [`skills/`](../skills/) — see [`../reference/flow-lifecycle.ref.md`](../reference/flow-lifecycle.ref.md) for the full end-to-end lifecycle, composable paths, safety modes, recovery protocol, and change boundaries:
+Flows are operated through the `flow-*` skills (and [`explore`](../skills/explore/SKILL.md) for off-leash discovery) in [`skills/`](../skills/). See [`flow-lifecycle.ref.md`](../reference/flow-lifecycle.ref.md) for the full lifecycle, safety modes, recovery model, and change boundaries:
 
-- **`flow-run`** — executes a flow with status checks, in-chat confirmations, verification checks, live resumable run records, and optional carry-over state.
-- **`flow-capture`** — creates a flow from the steps followed in the current session, or updates an existing flow with lessons learned (winning steps, parameterized inputs, helpers graduated from [`scratch/`](../../scratch/), system facts placed in [`reference/`](../reference/)).
-- **`flow-write`** — creates a flow from a verbal description, or modifies an existing flow from a prompt.
-- **`flow-review`** — performs a read-only audit of a target flow (explicit input, git-modified flow and its diff, or the flow run in the current session) for logical and business-logic correctness, safety, gates, duplicate-action recovery, authority and ADR compliance, leaked live data or secrets, and fresh-session executability.
+- **`flow-run`** — runs a flow with status checks, in-chat confirmations, verification checks, live resumable run records, and optional carry-over state.
+- **`flow-capture`** — creates a flow from steps just run in a session, or updates an existing flow with proven lessons and helpers graduated from [`scratch/`](../../scratch/).
+- **`flow-write`** — creates a flow from a verbal description, or updates an existing flow from a prompt.
+- **`flow-review`** — read-only audit of a written flow (and its git diff, if modified) for safety, logic and business correctness, recovery, leaked data, readability, and fresh-session executability.
 
-Flows stay in `.agents/flows/` and are **not** placed in [`skills/`](../skills/). Running them through `flow-run` keeps the `/` skill menu focused on reusable agent tools and prevents a `draft` or `retired` flow from running by accident.
+Flows stay in `.agents/flows/` and are **not** placed in [`skills/`](../skills/). Running them through `flow-run` keeps the `/` skill menu focused on reusable agent tools and protects `draft`, `trial`, and `retired` flows with status checks.
 
 ## Lifecycle
 
-Each flow has a single **`status`** (`draft` → `trial` → `production` → `retired`) that sets how safely `flow-run` executes it: `draft` while authoring (warns and asks permission first), `trial` while practising (confirms every outside or state-changing action, and requires an extra explicit confirmation after showing drafts or dry-run outputs before any irreversible real-world change), `production` once trusted (supervised by default, or autonomous when explicitly permitted), and `retired` when archived.
-
-Human confirmations happen in chat: quick confirmations use a structured prompt, while proposed actions that need time to review stop and report the proposed action so you can continue, revise, or cancel in the next message.
-
-## What a flow holds
-
-- **Metadata** — `status`, `trigger` (`on-demand`, `schedule`, or `event`), and optional `state` (stateless by default).
-- **Purpose and manifest sources** — what outcome the flow produces, linking to processed docs in [`reference/`](../reference/) and [`adr/`](../adr/).
-- **Inputs and preconditions** — per-run parameters, task data placed in [`inputs/`](../../inputs/) (or a subfolder inside `inputs/`), external sources, quick pre-flight checks, and the exact schedule or event when `trigger` is `schedule` or `event`.
-- **Steps and gates** — ordered steps with inline `gate` stops before external or irreversible actions, inline failure rules on risky steps (skip item and log vs stop the run), pitfalls learned during exploration, and **Resume** notes for actions that must not happen twice.
-- **Outputs** — where deliverables land (usually [`outputs/`](../../outputs/) or an external system) and how they are named.
-- **Checks** — verifiable checks confirming the run succeeded.
-- **Optional carry-over state** — only when a run spans multiple days, breaks large volume into chunks, or pauses to resume later. Even when the state data live in an external system, the pointer to them sits in [`runs/`](../../runs/) (`runs/<flow>/`) and is treated the same way.
+Each flow declares one **`status`** (`draft` → `trial` → `production` → `retired`) that controls how `flow-run` runs it: `draft`, `trial`, and `retired` start **supervised**; `production` starts **autonomous** by default (and the user can switch modes at invocation or in-session). See [`flow-lifecycle.ref.md`](../reference/flow-lifecycle.ref.md#status-lifecycle-execution-modes-and-gates) for the full mode and gate rules.
 
 ## Template
 
-Name the file `<flow>.flow.md` using lowercase letters, numbers, and hyphens. Include optional `state` in frontmatter and `## Carry-over State` only when the flow carries state across runs.
+Name the file `<flow>.flow.md` using lowercase letters, numbers, and hyphens. Keep all six `##` headings below so every flow has the same scannable layout, and **leave any section that is not genuinely needed completely blank** (nothing underneath). Add `state: runs/<flow>/<state-file>` in frontmatter only when the flow carries state across runs (omit it when stateless). Omit any template sub-bullet that does not apply.
 
 ```markdown
 ---
 name: <flow>
-description: "One-line summary in plain English for discovery and the flow-run picker."
+description: "One-line plain-English summary for the flow-run picker."
 status: draft
 trigger: on-demand
 ---
@@ -51,27 +39,28 @@ trigger: on-demand
 
 ## Purpose & Manifest Sources
 
-Short summary of the outcome this flow produces.
-
+- One-line summary of the outcome this flow produces.
 - Reference: [`../reference/<topic>.ref.md`](../reference/<topic>.ref.md)
-- Decisions: [`../adr/NNNN-short-title.adr.md`](../adr/NNNN-short-title.adr.md) _(omit when none apply)_
+- Decisions: [`../adr/NNNN-short-title.adr.md`](../adr/NNNN-short-title.adr.md)
+- Helpers: [`<flow>/<helper>`](<flow>/<helper>)
 
 ## Inputs & Preconditions
 
-- **Trigger detail:** _(include only when `trigger` is `schedule` or `event` — state the exact schedule or event)_
-- **Parameters:** per-run values provided at invocation (for example, target period or recipient).
-- **Task files & external sources:** expected path in `inputs/` (or `inputs/<flow>/`), and outside systems read.
-- **Preconditions:** quick pre-flight checks before starting (access, required files present, no conflicting state).
+- **Trigger detail:** exact schedule or event _(only when `trigger` is `schedule` or `event`)_.
+- **Parameters:** per-run values provided when starting the run.
+- **Inputs & sources:** path in `inputs/` (or `inputs/<flow>/`), and outside systems read.
+- **Preconditions:** flow-specific pre-flight checks before step 1.
 
 ## Steps & Gates
 
-1. **<Step name>.** Exact action, tool or connector, filters, and paths.
-   - **On failure:** stop the run and report _(or: skip the item, record it in the run log, and continue)_.
-2. **<Step with outside or irreversible action>.** Prepare the draft or payload first.
-   - **Gate (`quick confirm` | `stop and review`):** what to show in chat and confirm before acting.
-   - **On failure:** stop the run and report _(or: skip the item, record it in the run log, and continue)_.
-   - **Resume:** _(only when the action must not happen twice)_ what safe reference identifies the action, where to check it, and what proves it happened or did not happen.
-   - **Pitfall:** known edge case or guardrail to watch for.
+1. **<Step name>**
+   - Short action bullets: exact tool or connector, filter, command, or path.
+2. **<Step with outside or irreversible action>**
+   - Prepare the draft or payload first.
+   - **Gate (`quick confirm` | `stop and review`):** what to show and confirm in chat.
+   - **Resume:** _(only if repeating this action would cause a duplicate)_ safe reference, where to check read-only, and what proves done vs not done.
+   - **On failure:** _(only when different from `flow-run`'s default "stop and report")_ e.g. skip the item, log it, and continue.
+   - **Pitfall:** _(only for a known flow-specific edge case)_.
 
 ## Outputs
 
@@ -79,27 +68,28 @@ Short summary of the outcome this flow produces.
 
 ## Checks
 
-- [ ] Verifiable check confirming expected outputs exist and match inputs.
-- [ ] Verifiable check confirming counts, totals, or external updates succeeded without duplicate actions.
+- [ ] Verifiable check proving expected outputs, counts, or updates succeeded.
 
 ## Carry-over State
 
-_Optional — include only when the flow carries state across runs, chunks large volume, or supports pause-and-resume._
-
-- **Location:** `runs/<flow>/<state-file>` (holds the state directly, or a pointer to external state data, treated the same way).
-- **Fields read and updated:** exact cursor, processed IDs, or pending items.
+- **Location:** `runs/<flow>/<state-file>` (or a pointer file to external state).
+- **Fields:** exact cursor, processed IDs, or pending items read and updated.
 ```
 
 ## Rules
 
-- **One file per flow by default:** `<flow>.flow.md`. Add a companion folder `<flow>/` next to it only when the flow genuinely needs helper scripts, templates, or extra files.
-- **Run flows through `flow-run`.** Never place flows in [`skills/`](../skills/) or run them raw without safety checks.
-- **Describe recovery only where duplication matters.** For each action that must not happen twice, specify the receipt or external ID and the read-only destination check (including how to match the exact action and tell a pending request from a failed one). If the destination cannot reliably answer, say so. [`flow-run`](../skills/flow-run/SKILL.md#actions-that-must-not-happen-twice) saves the intent before acting and pauses for input only if it cannot resolve the outcome. A **Resume** note is not a new `gate` or a requirement for carry-over state.
-- **Do not change a flow during a run.** Log deviations in the run record under [`runs/`](../../runs/) and update the flow afterwards with `flow-capture`.
-- **Process `library/` files into `.agents/` first.** Raw SOPs and reference files in [`library/`](../../library/) should be extracted into [`reference/`](../reference/) (or [`adr/`](../adr/)) before a flow uses them, so flows link to processed manifest docs rather than raw source files whenever possible.
-- **Keep task data and secrets out of flows.** Per-run files belong in [`inputs/`](../../inputs/) and are never copied into `.agents/`. Never store secret values or live personal/financial data in a flow.
+- **Write for easy human review.** Use short bullet points, plain English, and common words. Avoid jargon, filler, and long sentences.
+- **Keep only what is unique to this flow.** Do not repeat repo-wide rules (`authority.rule.md`, `data-handling.rule.md`, ADRs), `flow-run` runtime rules (status modes, saving intents before acting, not editing flows during a run, default "stop and report" on unexpected failure), or system setup already in [`reference/`](../reference/). Link only to flow-specific `reference/`, `adr/`, or helper files.
+- **Leave unused sections empty.** Keep all six `##` headings from the template, and leave any section that is not genuinely required completely blank. Never invent filler, fake preconditions, redundant `On failure: stop and report` bullets, or artificial checks just to fill space. Omit any optional sub-bullet (`Trigger detail`, `Parameters`, `Gate`, `Resume`, `On failure`, `Pitfall`) that does not apply.
+- **Pass the fresh-session test.** Keep steps brief yet concrete enough (exact tool or connector, filters, commands, paths, helper paths) that a lighter model in a new chat can run the flow via `flow-run` without guessing.
+- **One file per flow by default:** `<flow>.flow.md`. Add a companion folder `<flow>/` next to it only when the flow genuinely needs helper scripts, templates, or queries.
+- **Run flows through `flow-run`.** Never place flows in [`skills/`](../skills/) or run them raw without safety checks. If the user wants to promote a flow to a standalone skill, they do that themselves.
+- **Add `Resume` notes only where duplication matters.** For actions that must not happen twice, name the safe reference or external ID, where to check read-only in the destination, and how to tell done, pending, and not done apart (or say if the destination cannot reliably answer). Do not copy [`flow-run`'s recovery steps](../skills/flow-run/SKILL.md#actions-that-must-not-happen-twice) into the flow.
+- **Do not change a flow during a run.** Log deviations in [`runs/`](../../runs/) and update the flow afterwards with `flow-capture` or `flow-write`.
+- **Process `library/` files into `.agents/` first.** Extract reusable facts from raw [`library/`](../../library/) SOPs and manuals into [`reference/`](../reference/) (or [`adr/`](../adr/)) so flows link to processed manifest docs whenever available.
+- **Keep task data and secrets out of flows.** Per-run files stay in [`inputs/`](../../inputs/) and are never copied into `.agents/`. Never store secret values (record env-var names only) or live personal/financial data in a flow or helper.
 - **Keep `adr/` clean.** Put rules specific to one flow inside the flow itself; only add an ADR in [`adr/`](../adr/) for durable, hard-to-reverse repo-level trade-offs.
-- **Discover flows on demand.** Flows live in `.agents/flows/` and are picked up by `flow-run` and the `flow-*` skills; do not list individual flows in `routing.rule.md`.
+- **Discover flows on demand.** Flows live in `.agents/flows/` and are picked up by `flow-run` and the `flow-*` skills; do not list individual flows in [`routing.rule.md`](../rules/routing.rule.md).
 
 ## What does not belong here
 
@@ -108,6 +98,6 @@ _Optional — include only when the flow carries state across runs, chunks large
 - Raw lasting source documents and SOPs → [`library/`](../../library/) (extract into [`reference/`](../reference/) first)
 - How a system, connector, or account works → [`reference/`](../reference/)
 - Repo-wide durable decisions and trade-offs → [`adr/`](../adr/)
-- Reusable agent tools (`flow-run`, `flow-capture`, `flow-write`, planning skills, etc.) → [`skills/`](../skills/)
+- Reusable agent tools (`flow-run`, `flow-capture`, `flow-write`, `flow-review`, etc.) → [`skills/`](../skills/)
 - Disposable temporary work → [`scratch/`](../../scratch/) (graduate reusable flow helpers into `.agents/flows/<flow>/` when capturing a flow)
-- A one-time coding change → [`source/`](../../source/), and [`plans/`](../plans/) only when the user asks for a coding plan. Operational work is not filed under `plans/` either; that process comes later.
+- Coding work and plans → [`source/`](../../source/) and [`plans/`](../plans/) (never put flows or operational work in `plans/`).
