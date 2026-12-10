@@ -1,15 +1,14 @@
 ---
-name: sdd-wrapup
-description: "Close out a completed coding task, named epic phase, or finished epic in .agents/plans/: proactively update or create .agents/reference/*.ref.md docs, fix affected .agents/flows/*.flow.md procedures, tick plan/criteria/master/backlog checkboxes truthfully, clean scratch/<stem>/, and archive finished folders to .agents/plans/archive/ without running tests or flows. Use when wrapping up finished coding work, archiving a completed task or epic, or invoking /sdd-wrapup."
----
+
+## name: sdd-wrapup
+description: "Close out a completed coding task, named epic phase, or finished epic in .agents/plans/: proactively update or create .agents/reference/*.ref.md docs, fix affected .agents/flows/*.flow.md procedures, tick plan/criteria/master/backlog checkboxes truthfully, clean scratch//, and archive finished folders to .agents/plans/archive/ without running tests or flows. Use when wrapping up finished coding work, archiving a completed task or epic, or invoking /sdd-wrapup."
 
 # SDD Wrap-Up
 
 Close out completed coding work: sync references and affected flows with shipped changes, tick checkboxes truthfully, remove disposable `scratch/<stem>/`, and archive finished folders. Invoking `sdd-wrapup` is user sign-off — **never run tests or flows, and never prompt the user to run them.**
 
-## 1. Resolve Target Repo and Mode
+## 1. Resolve The Mode
 
-- **Target repo:** Single open repo → that repo. Two open folders (`manifest-integrated` + another repo) → the other repo. Ambiguous multi-root workspace → ask before writing. Never write or archive another project's files inside `manifest-integrated` or a hub/template repo.
 - **Mode (one per invocation):**
   - **Task:** One active folder `.agents/plans/<task>/` (holds any subset of `.initial.md`, `.spec.md`, `.planning.md`, `.criteria.md`, `.auto.md`).
   - **Epic phase:** One named phase `<01-phase-slug>` inside `.agents/plans/<epic>/`. Under `sdd-auto`, always use **Epic phase** for a phase run (even on the last phase), leaving `<epic>.master.md` and `<epic>.initial.md` active.
@@ -39,12 +38,13 @@ If `.agents/flows/` contains flows, search `*.flow.md` (and any companion folder
 ## 5. Archive, Repair Links, and Report
 
 - **Task:** Move `.agents/plans/<task>/` as a whole into `.agents/plans/archive/<task>/` (create `archive/` on demand).
-- **Epic phase:** Keep phase files in `.agents/plans/<epic>/` while other phases remain. Move a single phase's files (`<01-phase-slug>.*`) into `.agents/plans/archive/<epic>/` only if the user explicitly asks to archive that phase early; never move `<epic>.master.md`, `<epic>.initial.md`, or other phases.
+- **Epic phase:** Keep phase files in `.agents/plans/<epic>/` while other phases remain. Move a single phase's files (`<01-phase-slug>.`*) into `.agents/plans/archive/<epic>/` only if the user explicitly asks to archive that phase early; never move `<epic>.master.md`, `<epic>.initial.md`, or other phases.
 - **Epic:** Move `.agents/plans/<epic>/` as a whole into `.agents/plans/archive/<epic>/` (honoring any previously archived phases and recorded exceptions without converting them to passing evidence).
 - Never overwrite existing archive destinations, and never move `backlog.plan.md`, unrelated plans, code, tests, or other manifest docs.
 - Repair any broken relative links caused by the move (in moved files, `<epic>.master.md`, or active docs) and verify no active plan still points to archived source paths.
 
 Report concisely:
+
 - Reference docs updated/created (or why skipped) plus any `routing.rule.md`, `terms.rule.md`, or ADR candidate notes;
 - Updated `.agents/flows/` files and what changed (or `None`);
 - Checkboxes updated plus any retained pending-human checks, exceptions, or minor review notes (never report them as passed or fixed);

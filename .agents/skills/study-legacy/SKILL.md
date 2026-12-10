@@ -1,8 +1,8 @@
 ---
-name: study-legacy
+
+## name: study-legacy
 description: "Discover how a legacy codebase behaves around one topic and record it as a self-contained finding under `.agents/reference/legacy-docs/<legacy-repo>/<topic>.md`, compared against this repo's ADRs and reference docs. Use only when this repo and the legacy repo are both open in the same workspace and the user asks how the legacy code behaves, what it did around a topic, or how it differs from this repo."
 argument-hint: "Ask how the legacy code behaves around a topic, optionally naming the legacy repo"
----
 
 # Study Legacy
 
@@ -23,7 +23,7 @@ Name it `<legacy-repo>`: the legacy repo's folder name in kebab-case. Reuse the 
 
 1. **Pin the topic** from the question. Ask one question only if the scope is genuinely ambiguous.
 2. **Check for an existing finding** in `.agents/reference/legacy-docs/<legacy-repo>/` on the same topic. Update it rather than creating a duplicate. If a neighbouring finding already covers part of the topic, link to it instead of repeating it.
-3. **Read the legacy code** needed to answer. Trace behaviour: inputs, outputs, units, limits, timing, equations, state transitions, protocol and data formats, persistence, configuration defaults, and error handling. Differences between products, variants, builds, or customers are not important unless they are relevant to the question. Do not build, run, or execute anything from the legacy repo.
+3. **Read the legacy code** needed to answer. Trace behaviour: inputs, outputs, units, limits, timing, equations, state transitions, protocol and data formats, persistence, configuration defaults, and error handling. Differences between products, variants, builds, or customers are not important unless they are relevant to the question. Do not build, run, or execute anything from the legacy repo. If the legacy repo is bulky, use subagents to go through it and make a summary for you on the specific topic.
 4. **Compare with the target repo.** Find the matching ADR or reference doc through [`routing.rule.md`](../../rules/routing.rule.md). If one exists, compare it with the finding logically. Do not edit the target repo's ADRs or reference docs; record the differences in the finding and report them in chat.
 5. **Write or update** `.agents/reference/legacy-docs/<legacy-repo>/<topic>.md` (kebab-case) using the template below. Create the folders if they do not exist yet.
 6. **Reply in chat** with a short answer, the differences from the target repo (if any), and a link to the finding.
