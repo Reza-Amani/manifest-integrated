@@ -11,22 +11,24 @@ Turn a rough coding spark, architectural hunch, refactoring itch, or suspected d
 
 Normally, [`AGENTS.md`](../../../AGENTS.md) binds agents to `.agents/adr/`, `.agents/rules/`, `terms.rule.md`, and current module boundaries. **During `sdd-explore`, read reality freely, but step off those constraints during ideation:**
 
-- **Never let ADRs, rules, or existing code structure veto ideas.** You may inspect existing code, tests, `.agents/reference/*.ref.md`, or even an ADR to understand *what exists today and why* (avoiding Chesterton's-fence blind spots), but treat them strictly as **diagnostic context**, never as limits on what you may propose. Question abstractions, data models, stack choices, module boundaries, and old ADRs freely.
+- **For this session, do NOT let ADRs, rules, or existing code structure veto ideas.** You may inspect existing code, tests, `.agents/reference/*.ref.md`, or even an ADR to understand *what exists today and why* (avoiding Chesterton's-fence blind spots), but treat them strictly as **diagnostic context**, never as limits on what you may propose. Question abstractions, data models, stack choices, module boundaries, and old ADRs freely.
 - **Match codebase exploration depth to the task:**
   - **Refactoring, repairing flaws, reducing tech debt, or extending tangled code (codebase-first):** Actively explore the existing codebase early and iteratively. Start from relevant `.agents/reference/*.ref.md` docs (if present) for the subsystem map, then trace real code paths, call graphs, data flows, state ownership, coupling, invariants, error handling, tests, and failure modes in `source/` (or the repo's code layout such as `src/` or `packages/`). Ground every critique and redesign option in verified files, symbols, and observed flaws rather than guesswork.
   - **Greenfield feature or brand-new capability (codebase-light):** Keep codebase inspection focused on integration seams, reusable primitives, and real constraints worth knowing — without letting "how the repo works now" shrink what the feature could become.
 - **Why off-leash ideation is safe — strict write boundary:** `sdd-explore` makes **zero changes** to application code, tests, ADRs, rules, references, flows, or other plans. Its **only** file output is `.agents/plans/<stem>/<stem>.initial.md` in the target repository. Never write secret values or copy sensitive data into `.agents/`. If a promising direction challenges an existing ADR, rule, or public contract, explore it anyway and flag the tension explicitly in `<stem>.initial.md` for `sdd-spec` or `sdd-epic` to weigh deliberately.
 
-## Target Repo and Dedicated Feature Folder
 
-1. **Resolve the target repository first:**
-   - Single open repo → that repo is the target.
-   - Two open folders (`manifest-integrated` + another repo) → the other repo is the target.
-   - Multiple open folders (such as alongside `manifests-hub` or sibling templates) where the destination is ambiguous → ask which repo is the target before writing any file. If only template or hub repos are open and the user is not explicitly developing the template itself, ask them to open or confirm the target repo first. Never write exploration files for another project inside `manifest-integrated`.
-2. **Choose the dedicated feature directory:**
-   - Place the output in `.agents/plans/<stem>/<stem>.initial.md`, where `<stem>` is a short dash-case slug for the feature, refactor, or repair (for example, `.agents/plans/storage-layer-refactor/storage-layer-refactor.initial.md`). Because `<stem>.initial.md`, `<stem>.spec.md`, and `<stem>.master.md` share the same `<stem>` and folder, the folder works seamlessly whether a future session turns it into a standalone spec or a multi-phase epic.
-   - Only place `<01-phase-slug>.initial.md` inside an existing `.agents/plans/<epic>/` folder when the user explicitly asks to brainstorm one named epic phase.
-   - If `.agents/plans/<stem>/<stem>.initial.md` already exists, read it first and continue building on it rather than starting from scratch or overwriting prior discoveries.
+
+## Dedicated Feature Folder
+
+
+
+
+<br />
+
+- Place the output in `.agents/plans/<stem>/<stem>.initial.md`, where `<stem>` is a short dash-case slug for the feature, refactor, or repair (for example, `.agents/plans/storage-layer-refactor/storage-layer-refactor.initial.md`). Because `<stem>.initial.md`, `<stem>.spec.md`, and `<stem>.master.md` share the same `<stem>` and folder, the folder works seamlessly whether a future session turns it into a standalone spec or a multi-phase epic.
+- Only place `<01-phase-slug>.initial.md` inside an existing `.agents/plans/<epic>/` folder when the user explicitly asks to brainstorm one named epic phase.
+- If `.agents/plans/<stem>/<stem>.initial.md` already exists, read it first and continue building on it rather than starting from scratch or overwriting prior discoveries.
 
 ## Stance: Technical Sparring Partner and Co-Architect
 
@@ -39,7 +41,7 @@ Left to default habits, AI assistants flatter weak designs, accept the user's fr
   - **`10x` architectural rethink** — if today's module boundaries, data model, or internal API shape did not exist, what would the cleanest design look like?
   - **Root-cause reframes and structural inversions** — fixing an upstream data model, ownership boundary, or compile-time/type invariant instead of patching downstream symptoms; flipping sync vs async, pull vs push, eager vs lazy, or state storage.
   - **Migration and blast-radius paths** — comparing targeted surgical repair, incremental strangler-fig seam, and clean-slate replacement, and noting what makes a refactor safe to land and test in stages.
-  Keep diverging separate from premature pruning so bold or unconventional architectures hit the table before narrowing.
+    Keep diverging separate from premature pruning so bold or unconventional architectures hit the table before narrowing.
 - **Keep a conversational rhythm, not an interrogation.** Follow promising technical threads instead of a rigid script. In each turn, blend candid critique, concise codebase or web takeaways, 1–2 proactive engineering ideas, and **1–2 high-leverage questions** (never a long questionnaire). Use compact plain-ASCII dependency graphs, data-flow sketches, state diagrams, or side-by-side trade-off tables whenever visual layout clarifies messy structure.
 
 ## Codebase Reconnaissance and Web Grounding

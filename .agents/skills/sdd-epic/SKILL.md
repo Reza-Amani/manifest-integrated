@@ -3,21 +3,45 @@ name: sdd-epic
 description: "Interview the user at epic level to turn a large coding task or existing <epic>.initial.md exploration into a high-level phased roadmap (.agents/plans/<epic>/<epic>.master.md) while preserving initial intent in <epic>.initial.md. Re-engages repo ADRs, rules, and reference docs, reconciles off-leash exploration ideas, validates independent phases, and stops before phase specs, implementation plans, criteria, or code. Use when the user asks to grill an epic, create a master plan, break a large coding task into phases, turn an exploration into an epic roadmap, or invokes /sdd-epic."
 ---
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) — see [`THIRD_PARTY_NOTICES.md`](../../../THIRD_PARTY_NOTICES.md).
 
 # SDD Epic
 
 Turn a large, multi-day coding idea — from a verbal explanation or an existing `.agents/plans/<epic>/<epic>.initial.md` — into a high-level master roadmap in `.agents/plans/<epic>/<epic>.master.md` with clear architecture, boundaries, and independently plannable numbered phases. Follow the canonical [SDD flow](../../reference/sdd-lifecycle.ref.md) and [plans layout](../../plans/README.md).
 
-Do not write phase specs, file-level implementation plans, acceptance criteria, tests, or production code. `sdd-epic` is for **coding work only** — if the user is describing a repeatable operational procedure rather than a coding epic, say so early and offer `flow-write` instead of opening `.agents/plans/`.
+Do not write phase specs, file-level implementation plans, acceptance criteria, tests, or production code. 
 
 ## Target Repo and Inputs
 
-1. **Resolve the target repository first:**
-   - Single open repo → that repo is the target.
-   - Two open folders (`manifest-integrated` + another repo) → the other repo is the target.
-   - Multiple open folders (such as alongside `manifests-hub` or sibling templates) where the destination is ambiguous → ask which repo is the target before writing any file. If only template or hub repos are open and the user is not explicitly developing the template itself, ask them to open or confirm the target repo first. Never write epic files for another project inside `manifest-integrated`.
-2. **Identify inputs:**
+
+1. **Identify inputs:**
+
    - **Initial explanation:** either the user's verbal description of the epic or an existing `.agents/plans/<epic>/<epic>.initial.md` (written by the user or produced by `sdd-explore`).
    - **Epic slug (`<epic>`):** a short dash-case name for `.agents/plans/<epic>/`. When continuing from an existing `<stem>.initial.md`, reuse its folder and `<stem>` as `<epic>` unless the user asks to rename it.
    - **Existing roadmap (revision mode):** if `.agents/plans/<epic>/<epic>.master.md` already exists and the user asks to revise it, read both `<epic>.initial.md` and `<epic>.master.md` first and update `<epic>.master.md` without rewriting `<epic>.initial.md`.
@@ -30,7 +54,8 @@ Unlike off-leash `sdd-explore`, `sdd-epic` re-engages the target repository's ma
 2. Read relevant `.agents/adr/*.adr.md`, `.agents/rules/` (including [`terms.rule.md`](../../rules/terms.rule.md) and any domain rules such as `authority.rule.md` or `data-handling.rule.md`), and matching `.agents/reference/*.ref.md` docs (subsystem mechanics, interfaces, external systems) before inspecting raw code. Look up repository facts yourself rather than asking the user.
 3. If `.agents/plans/<epic>/<epic>.initial.md` exists, read it thoroughly. Carry forward user-highlighted points, settled agreements, verified findings, and ruled-out ideas (with their reasons) so you never re-ask settled items or resurrect dead ends. Note any off-leash `sdd-explore` ideas that conflict with accepted ADRs, domain rules, or current boundaries so you can surface them explicitly during grilling.
 4. **Ask the user to choose a grilling depth** (skip only if the user already stated their preferred depth in the prompt; use `AskQuestion` when available):
-   - **`Standard` (Recommended)** — ask one question at a time only about genuine epic-level trade-offs, unclear boundaries, ADR tensions, architectural choices, and phase splits; infer straightforward details and list those assumptions before writing `<epic>.master.md`.
+
+   - **`Standard`** **(Recommended)** — ask one question at a time only about genuine epic-level trade-offs, unclear boundaries, ADR tensions, architectural choices, and phase splits; infer straightforward details and list those assumptions before writing `<epic>.master.md`.
    - **`Deep`** — walk every branch of the epic design tree one question at a time, stress-testing cross-phase risks, migration/recovery boundaries, ADR and rule alignment, and domain terminology against `terms.rule.md`.
    - **`Light`** — ask only blocking essentials where guessing risks the wrong architecture or phase split (zero to a few questions); infer the rest and list assumptions before writing.
 
@@ -38,7 +63,7 @@ Unlike off-leash `sdd-explore`, `sdd-epic` re-engages the target repository's ma
 
 Use `.agents/plans/<epic>/<epic>.initial.md` as the durable record of the epic's starting intent:
 
-- **If `<epic>.initial.md` already exists** (from `sdd-explore` or the user), keep it untouched — never overwrite or rewrite it.
+- **If** **`<epic>.initial.md`** **already exists** (from `sdd-explore` or the user), keep it untouched — never overwrite or rewrite it.
 - **If starting from a verbal prompt** (no `<epic>.initial.md` exists yet), write a short, faithful capture of the user's starting words into `.agents/plans/<epic>/<epic>.initial.md` before writing `<epic>.master.md`. Do not add inferred requirements, architecture, or agent decisions to `<epic>.initial.md`.
 - Show the captured intent to the user during the session and correct `<epic>.initial.md` if they say it does not match what they meant.
 
@@ -121,6 +146,11 @@ System boundaries and major flow. No file-level design.
 Epic-wide non-goals (and key ruled-out directions carried over from `<epic>.initial.md` if applicable).
 ```
 
+
+
+
+
+
 If epic-wide choices or reconciled `sdd-explore` ideas will require new or superseded ADRs, new terms, or cross-cutting reference updates later, add a brief optional `## Potential ADR or manifest impacts` section listing them without editing any ADR or manifest file now.
 
 Do not add acceptance criteria, detailed behavioral scenarios, file paths, function signatures, test cases, or implementation steps. Link to per-phase files only after those files exist.
@@ -132,7 +162,11 @@ Tell the user which phase is ready first (usually `01-<phase-slug>`). Recommend 
 ## Guardrails and Completion Checks
 
 - **Strict write boundary:** `sdd-epic` owns `.agents/plans/<epic>/<epic>.initial.md` (created only when none exists yet) and `.agents/plans/<epic>/<epic>.master.md` only. Never edit `source/`, tests, `.agents/adr/`, `.agents/rules/`, `.agents/reference/`, `.agents/flows/`, `backlog.plan.md`, or any phase artifact, and never write secret values or copy personal/financial data into `.agents/`.
+
 - Existing `<epic>.initial.md` was preserved untouched, or verbal starting intent was captured faithfully without inferred requirements.
+
 - `.agents/plans/<epic>/<epic>.master.md` sits inside the epic's dedicated folder in the target repo (never written to `manifest-integrated` when a separate target repo is open) and links to `<epic>.initial.md`.
+
 - Every phase is independently plannable with a standalone outcome, numbered in both YAML frontmatter `todos` (`01-<phase-slug>`) and matching body checkboxes.
+
 - No phase specs, file-level steps, test cases, or acceptance criteria were added.
