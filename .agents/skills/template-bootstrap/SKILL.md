@@ -1,7 +1,7 @@
 ---
-name: template-bootstrap
-description: "Bootstraps, upgrades, or migrates an integrated agent manifest in a *target* solo repository using this integrated template as the source of truth. Handles new/empty repos, existing repos with code/docs/operational files, and migrations from coding-template (`.team_manifest/` + `.local_manifest/`) targets: studies the target, interviews the user for what files cannot reveal, safely removes legacy skill junctions and un-ignores `.agents/`, moves or maps approved existing files and retires superseded coding skills, and creates or upgrades root AGENTS.md, top-level areas, and `.agents/` with real, repo-specific content. Use when the user opens a target repo alongside this template in one workspace and asks to \"bootstrap the integrated template\", \"template-bootstrap\", \"set up the manifest in my repo\", \"scaffold .agents for this repo\", \"bootstrap an integrated manifest\", or \"migrate from coding template\"."
----
+
+## name: template-bootstrap
+description: "Bootstraps, upgrades, or migrates an integrated agent manifest in a *target* solo repository using this integrated template as the source of truth. Handles new/empty repos, existing repos with code/docs/operational files, and migrations from coding-template (`.team_manifest/` + `.local_manifest/`) targets: studies the target, interviews the user for what files cannot reveal, safely removes legacy skill junctions and un-ignores `.agents/`, moves or maps approved existing files and retires superseded coding skills, and creates or upgrades root AGENTS.md, top-level areas, and `.agents/` with real, repo-specific content. Use when the user opens a target repo alongside this template in one workspace and asks to bootstrap the integrated template, template-bootstrap, set up the manifest in my repo, scaffold .agents for this repo, bootstrap an integrated manifest, or migrate from coding template."
 
 # Template Bootstrap
 
@@ -25,7 +25,7 @@ If the workspace has exactly two folders, the one that is **not** this template 
 
 > **Safety:** Never edit files in this template repo (or any other open template repo). Every create, move, edit, and script run in this skill targets the destination repo.
 
-An integrated repo is a **solo** repo with **one `.agents/` manifest tree** and no `solo` / `team` split. Skills live natively in `.agents/skills/`, so no per-skill junction shim is needed; only Claude Code needs the single optional `.claude/skills` link created once per clone by `scripts/link-claude-skills.ps1` / `.sh`.
+An integrated repo is a **solo** repo with **one** `.agents/` **manifest tree** and no `solo` / `team` split. Skills live natively in `.agents/skills/`, so no per-skill junction shim is needed; only Claude Code needs the single optional `.claude/skills` link created once per clone by `scripts/link-claude-skills.ps1` / `.sh`.
 
 ## Procedure
 
@@ -72,13 +72,13 @@ Scan the target repo's files (excluding `.git/`) and classify it into one of two
 Also check whether the target already has `.agents/` or `AGENTS.md` (or an older manifest layout such as `.manifest/` or `.team_manifest/` + `.local_manifest/`):
 
 - **No manifest yet:** build the integrated scaffolding cleanly.
-- **Partial or existing `.agents/` manifest:** upgrade in place. Keep good content, fill gaps, fix broken links or suffixes, and treat existing accepted ADRs (`*.adr.md`) as authoritative — never silently rewrite a decision; only add or flag it.
-- **Coding-template layout (`.team_manifest/` + `.local_manifest/`):** confirm with the user that they want to migrate the target to the solo integrated `.agents/` layout, and follow [`coding-migration.md`](coding-migration.md) for the solo-vs-team check, safe removal of `.agents/skills/` junctions/symlinks, un-ignoring `.agents/`, mapping `guides/` → `reference/*.ref.md`, `actions/`, `backlog.plan.md`, `plans/`, and `planning-flow.ref.md`, retiring superseded coding skills (`grill-to-*`, `spec-to-plan`, `plan-to-criteria`, `implement-plan`, `wrap-up-plan`, `manager`), rewriting stale paths, and removing old manifest trees.
-- **Other template layout (for example `.manifest/`):** confirm with the user that they want to convert the target to the integrated `.agents/` layout, and carry forward all local decisions, rules, references, flows, skills, personas, plans, findings, and learning records without losing content.
+- **Partial or existing** `.agents/` **manifest:** upgrade in place. Keep good content, fill gaps, fix broken links or suffixes, and treat existing accepted ADRs (`*.adr.md`) as authoritative — never silently rewrite a decision; only add or flag it.
+- **Coding-template layout (**`.team_manifest/` **+** `.local_manifest/`**):** confirm with the user that they want to migrate the target to the solo integrated `.agents/` layout, and follow [`coding-migration.md`](coding-migration.md) for the solo-vs-team check, safe removal of `.agents/skills/` junctions/symlinks, un-ignoring `.agents/`, mapping `guides/` → `reference/*.ref.md`, `actions/`, `backlog.plan.md`, `plans/`, and `planning-flow.ref.md`, retiring superseded coding skills (`grill-to-`*, `spec-to-plan`, `plan-to-criteria`, `implement-plan`, `wrap-up-plan`, `manager`), rewriting stale paths, and removing old manifest trees.
+- **Other template layout (for example** `.manifest/`**):** confirm with the user that they want to convert the target to the integrated `.agents/` layout, and carry forward all local decisions, rules, references, flows, skills, personas, plans, findings, and learning records without losing content.
 
 ### 4. Study an Existing Repo (Path B)
 
-Before asking questions or moving anything, run a read-only survey of the target repo (use a fast exploration subagent if available) to gather:
+Before asking questions or moving anything, run a read-only survey of the target repo manifest (use a fast exploration subagent if available) to gather:
 
 - **Purpose and domain:** READMEs, docs, package metadata, top-level comments, and whether the repo does coding, flows, or both.
 - **Codebase (if present):** language(s), framework(s), build system, package manager, directory structure (`source/` vs an ecosystem layout such as `src/` or `packages/`), module boundaries, entry points, and key abstractions.
@@ -88,27 +88,29 @@ Before asking questions or moving anything, run a read-only survey of the target
 - **Conventions, vocabulary, settled decisions, and repeatable procedures** already written down.
 - **Open coding work:** `TODO`/`FIXME` markers, roadmaps, or task lists that could seed `.agents/plans/backlog.plan.md` (coding work only).
 
+Try to get the info you need fro the target repo manifest, rather than reading massive volume of its code.
+
 Build a **proposed file-disposition plan** for every existing file or folder that sits outside the integrated layout:
 
-| What you found | Default recommendation |
-| --- | --- |
-| Application, library, or tool code | **Keep in place** if it follows its ecosystem's standard layout (`src/`, `packages/`, etc.), or **move to `source/`** if loose |
-| Repo or manifest helper scripts | **Move to `scripts/`** (keep flow-only helper scripts in `.agents/flows/<flow>/`) |
-| Lasting raw source files brought from outside (PDFs, diagrams, SOPs, contracts, manuals, reference spreadsheets) | **Move to `library/`** (keep untouched as source material; extract agent-ready facts into `.agents/reference/*.ref.md` and link back) |
-| Short-lived task data waiting to be processed (exports, customer lists, batches) | **Move to `inputs/`** (warn the user that `inputs/*` is gitignored, so moving drops them from git tracking; confirm first) |
-| Finished deliverables or reports already produced | **Move to `outputs/`** (or keep in place if external tools depend on the path) |
-| Existing execution logs or carry-over state | **Move to `runs/<flow>/`** (or flag for `runs/` placement once flow names are settled) |
-| Existing agent mandates, authority limits, or data-handling rules (in `.cursor/`, `.github/`, `docs/`, or root `*.md`) | **Move or merge into `.agents/rules/<category>.rule.md`** |
-| Settled architecture, layering, policy, vendor/tool, threshold, or cadence choices | **Capture in `.agents/adr/NNNN-short-title.adr.md`** (move mechanics out to `reference/*.ref.md`) |
-| Subsystem mechanics, external systems, connectors, accounts, setup steps, or command lists | **Move or extract into `.agents/reference/*.ref.md`** (`setup.ref.md`, `commands.ref.md`, `<topic>.ref.md`) |
-| Step-by-step repeatable domain procedures written for agents | **Move to `.agents/flows/<flow>.flow.md`** (if derived from a human SOP/PDF, keep the original in `library/` and link back) |
-| Reusable agent workflows or meta-skills | **Move to `.agents/skills/<skill>/SKILL.md`** |
-| Role instructions | **Move to `.agents/personas/<role>.agent.md`** |
-| Open coding work or existing coding specs/plans | **Seed `.agents/plans/backlog.plan.md`** for open coding work; move existing coding specs/plans into `.agents/plans/<task>/` only with user approval. Never put flows or operational work in `plans/` |
-| Dated analyses or investigations | **Move to `.agents/findings/YYYY-MM-DD-topic.md`** |
-| `teach` skill session records | **Move to `.agents/learning/YYYY-MM-DD-topic.md`** |
-| Duplicate documents or prompts | **Merge** unique valid content into the single canonical home and delete the duplicate |
-| Temporary or obsolete files | **Delete** or move to `scratch/` (only with user approval) |
+| What you found                                                                                                         | Default recommendation                                                                                                                                                                                |
+| ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Application, lib, or tool code                                                                                         | **Keep in place** if it follows its ecosystem's standard layout (`src/`, `packages/`, etc.), or **move to** `source/` if loose                                                                        |
+| Repo or manifest helper scripts                                                                                        | **Move to** `scripts/` (keep flow-only helper scripts in `.agents/flows/<flow>/`)                                                                                                                     |
+| Lasting raw source files brought from outside (PDFs, diagrams, SOPs, contracts, manuals, reference spreadsheets)       | **Move to** `library/` (keep untouched as source material; extract agent-ready facts into `.agents/reference/*.ref.md` and link back)                                                                 |
+| Short-lived task data waiting to be processed (exports, customer lists, batches)                                       | **Move to** `inputs/` (warn the user that `inputs/`* is gitignored, so moving drops them from git tracking; confirm first)                                                                            |
+| Finished deliverables or reports already produced                                                                      | **Move to** `outputs/` (or keep in place if external tools depend on the path)                                                                                                                        |
+| Existing execution logs or carry-over state                                                                            | **Move to** `runs/<flow>/` (or flag for `runs/` placement once flow names are settled)                                                                                                                |
+| Existing agent mandates, authority limits, or data-handling rules (in `.cursor/`, `.github/`, `docs/`, or root `*.md`) | **Move or merge into** `.agents/rules/<category>.rule.md`                                                                                                                                             |
+| Settled architecture, layering, policy, vendor/tool, threshold, or cadence choices                                     | **Capture in** `.agents/adr/NNNN-short-title.adr.md` (move mechanics out to `reference/*.ref.md`)                                                                                                     |
+| Subsystem mechanics, external systems, connectors, accounts, setup steps, or command lists                             | **Move or extract into** `.agents/reference/*.ref.md` (`setup.ref.md`, `commands.ref.md`, `<topic>.ref.md`)                                                                                           |
+| Step-by-step repeatable domain procedures written for agents                                                           | **Move to** `.agents/flows/<flow>.flow.md` (if derived from a human SOP/PDF, keep the original in `library/` and link back)                                                                           |
+| Reusable agent workflows or meta-skills                                                                                | **Move to** `.agents/skills/<skill>/SKILL.md`                                                                                                                                                         |
+| Role instructions                                                                                                      | **Move to** `.agents/personas/<role>.agent.md`                                                                                                                                                        |
+| Open coding work or existing coding specs/plans                                                                        | **Seed** `.agents/plans/backlog.plan.md` for open coding work; move existing coding specs/plans into `.agents/plans/<task>/` only with user approval. Never put flows or operational work in `plans/` |
+| Dated analyses or investigations                                                                                       | **Move to** `.agents/findings/YYYY-MM-DD-topic.md`                                                                                                                                                    |
+| `teach` skill session records                                                                                          | **Move to** `.agents/learning/YYYY-MM-DD-topic.md`                                                                                                                                                    |
+| Duplicate documents or prompts                                                                                         | **Merge** unique valid content into the single canonical home and delete the duplicate                                                                                                                |
+| Temporary or obsolete files                                                                                            | **Delete** or move to `scratch/` (only with user approval)                                                                                                                                            |
 
 Never lose content: delete an existing file only after its useful content has been moved or merged into the new scaffolding, or the user explicitly approves deleting it.
 
@@ -120,7 +122,7 @@ Ask concise, focused questions for what the repo cannot tell you. Use a structur
 
 1. **Goal and mix of work:** in one or two sentences, what is this repo for — **coding, operational flows, or both**? Exempt `flows` for coding-only repos and `code` for flows-only repos. Use the [capability catalog](../template-update/template-sync.md#canonical-capability-catalog) for what each choice includes or skips.
 2. **PR skills needed?** Are PR skills (`pr-ready`, `pr-create`, `pr-review`) needed in this repo? Team projects (or repos using GitHub PR review) need them; solo projects probably do not. If not needed, add `pr` to `exempt_capabilities` so they are skipped now and on future syncs.
-3. **Other exemptions (optional):** any other template capabilities (`learning`, `findings`, `claude-link`) or individual paths (`library/**`, `inputs/**`, `outputs/**`, `scratch/**`, `tomorrow.txt`, or specific skills/personas) this repo won't use and should exempt from bootstrap and future syncs? (Do not exempt `.agents/plans/` when coding is included.)
+3. **Other exemptions (optional):** any other template capabilities (`learning`, `findings`, `claude-link`) or individual paths (`library/`**, `inputs/**`, `outputs/**`, `scratch/**`) this repo won't use and should exempt from bootstrap and future syncs? (Do not exempt `.agents/plans/` when coding is included.)
 4. **Coding details (if coding):** language/stack, preferred code layout (`source/` vs an ecosystem layout like `src/`), and any non-negotiable mandates or settled architecture choices.
 5. **Flows and external systems (if flows):** any recurring procedures you expect to build (if known) and which external systems, drives, mailboxes, or tools the repo will touch.
 6. **Authority and sensitive data:** any obvious boundaries right away (what the agent may do alone, what needs approval, what it must never do), sensitive-data rules, and whether `runs/` should be tracked in git or gitignored (when `flows` is not exempted).
@@ -128,10 +130,11 @@ Ask concise, focused questions for what the repo cannot tell you. Use a structur
 
 **For Path B (existing repo with real content), share what you found first, then ask:**
 
-1. **Confirm your inferred goal and mix of work:** offer a one-sentence draft goal and confirm whether the target has **coding, operational flows, or both**, and whether **PR skills (`pr-ready`, `pr-create`, `pr-review`)** are needed (team projects need them; solo projects probably do not).
+1. **Confirm your inferred goal and mix of work:** offer a one-sentence draft goal and confirm whether the target has **coding, operational flows, or both (guess from a brief look at the repo and recommend responce)**, and whether **PR skills (**`pr-ready`**,** `pr-create`**,** `pr-review`**)** are needed (team projects need them; solo projects probably do not).
 2. **Confirm the proposed file-disposition plan** from step 4 — show a clear table of source path → proposed destination and reason. If the user disagrees with moving a file, keep it where it is and flag it for review instead.
-3. **Confirm template exemptions:** derive `code`, `flows`, and `pr` exemptions from the confirmed mix of work and PR workflow as in Path A. Propose any other applicable capability (`learning`, `findings`, `claude-link`) or path (`library/**`, `inputs/**`, `outputs/**`, `scratch/**`, `tomorrow.txt`) exemptions so they are left out now and stay out on future syncs.
+3. **Confirm template exemptions:** derive `code`, `flows`, and `pr` exemptions from the confirmed mix of work and PR workflow as in Path A. Propose any other applicable capability (`learning`, `findings`, `claude-link`) or path (`library/`**, `inputs/**`, `outputs/**`, `scratch/**`, `tomorrow.txt`) exemptions so they are left out now and stay out on future syncs.
 4. **Fill the gaps code and files could not reveal:** unwritten mandates or architecture/DevOps/deployment decisions that belong in `adr/`, planned flows or external systems (env-var names only), authority limits and approval gates, sensitive-data rules and whether `runs/` should be tracked or gitignored, extra personas, unwritten domain terms, and current coding backlog focus.
+5. On any of the Personas, skills, etc that the target repo has a counterpart to the manifest repo, and target repo has some custom stuff in it, you need to create a version of that file that is logically a mix of both and contains both ingredients. Keep the mix logical, smooth and sensible. If there is a conflict, explain the confliect ask the user which one gets priority.
 
 ### 6. Move and Merge Approved Existing Files (Path B)
 
@@ -164,7 +167,7 @@ Write into the **target** repo, following [`manifest-structure.rule.md`](../../r
 - `.agents/reference/sdd-lifecycle.ref.md` — copy from this template whenever coding is included (skip if `code` is exempted), and route to it in `routing.rule.md`.
 - `.agents/reference/flow-lifecycle.ref.md` — copy from this template whenever flows are included (skip if `flows` is exempted), and route to it in `routing.rule.md`.
 - `.agents/personas/` — copy `manifester.agent.md`, `plain-speaker.agent.md`, and `delegator.agent.md`; include `reviewer.agent.md` when coding is included. Respect `exempt_paths` and preserve existing target personas.
-- `.agents/skills/` — copy all non-exempt **target-usable** skills from this template: `flow-*` and `explore` when flows are included, `sdd-*`, `debug-code`, `review-changes`, and `sanitise-code-refs` when coding is included, `pr-ready`, `pr-create`, and `pr-review` when PR skills are needed (`pr` is not exempted), plus general target-usable skills such as `manifest-capture` and `re-pitch`. Preserve custom target skills, but when migrating from a coding-template target follow [`coding-migration.md`](coding-migration.md#4-skill-disposition-retiring-superseded-coding-skills) to **retire** superseded coding-workflow skills (`grill-to-master`, `grill-to-spec`, `spec-to-plan`, `plan-to-criteria`, `implement-plan`, `wrap-up-plan`, `manager`) rather than keeping them alongside `sdd-*`, upgrade shared skills after checking for local edits, and either upgrade `pr-*` skills (if PR skills are needed) or retire them and exempt `pr`. **Never copy template-side workspace tools** (`template-bootstrap`, `template-update`, `create-github-repo`) into the target.
+- `.agents/skills/` — copy all non-exempt **target-usable** skills from this template: `flow-`* and `explore` when flows are included, `sdd-*`, `debug-code`, `review-changes`, and `sanitise-code-refs` when coding is included, `pr-ready`, `pr-create`, and `pr-review` when PR skills are needed (`pr` is not exempted), plus general target-usable skills such as `manifest-capture` and `re-pitch`. Preserve custom target skills, but when migrating from a coding-template target follow [`coding-migration.md`](coding-migration.md#4-skill-disposition-retiring-superseded-coding-skills) to **retire** superseded coding-workflow skills (`grill-to-master`, `grill-to-spec`, `spec-to-plan`, `plan-to-criteria`, `implement-plan`, `wrap-up-plan`, `manager`) rather than keeping them alongside `sdd-`*, upgrade shared skills after checking for local edits, and either upgrade `pr-*` skills (if PR skills are needed) or retire them and exempt `pr`. **Never copy template-side workspace tools** (`template-bootstrap`, `template-update`, `create-github-repo`) into the target.
 - `.agents/plans/backlog.plan.md` — always include whenever coding is included (skip if `code` is exempted), keeping the coding-backlog structure seeded with real open coding work from steps 4–5 if any (never invent fake items, and never list flows or operational work here).
 
 **Produce as the target warrants (real content only, never template examples):**
@@ -182,6 +185,7 @@ Write into the **target** repo, following [`manifest-structure.rule.md`](../../r
 **Upgrade path specifics:** for an existing manifest, make the smallest set of changes that brings it into line with `manifest-structure.rule.md` — add missing core files, fix misplaced docs, repair suffixes and relative links, and fill obvious gaps. If upgrading legacy coding plans, rename former `*-initial.md` files to `*.initial.md`, `*.master.plan` files to `*.master.md`, legacy detailed plans to `*.planning.md`, and `*.manager.md` files to `*.auto.md`, move loose spec/plan/criteria files into `plans/<task>/` only with user confirmation, keep `backlog.plan.md` directly in `.agents/plans/`, and repair all affected links. List anything that needs human judgment instead of guessing.
 
 **Never copy template-only files into the target:**
+
 - `template-bootstrap`, `template-update`, `create-github-repo`
 - This template's `README.md`, `LICENSE` (unless the user explicitly asks for a license), or local `tomorrow.txt`
 
