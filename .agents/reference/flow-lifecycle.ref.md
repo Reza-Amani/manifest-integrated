@@ -29,7 +29,7 @@ Any path below is valid depending on how well understood the procedure already i
 - **Hands-on capture (figure it out live, then codify):** exploratory session (using `inputs/` and `scratch/`) → `flow-capture` (writes `<flow>.flow.md` in `draft`, graduates `scratch/` helpers, updates `reference/`) → optional `flow-review` → clean-room `flow-run` in a fresh chat
 - **Prompt- or SOP-led authoring (known procedure or `library/` SOP):** optional `manifest-capture` (extract system facts from `library/` into `reference/*.ref.md`) → `flow-write` (`<flow>.flow.md` in `draft`) → optional `flow-review` → clean-room `flow-run` in a fresh chat
 - **Pre-commit or pre-promotion audit (`draft` → `trial` → `production`):** `flow-review` (read-only audit in diff mode or full-flow mode) → apply approved fixes via `flow-write` or `flow-capture`
-- **Routine execution and continuous refinement:** `flow-run` (executes `<flow>.flow.md` as written and logs `## Deviations` and `## Retro` in `runs/<flow>/`) → `flow-capture` (folds proven run lessons into `<flow>.flow.md`) or `flow-write` (applies a targeted prompt change) → optional `flow-review`
+- **Routine execution and continuous refinement:** `flow-run` (executes `<flow>.flow.md` as written and logs `## Deviations` and `## Retro` in `runs/<flow>/`) → `flow-capture` (reviews run pitfalls, misunderstandings, and smoothness discoveries with the user and applies approved wording updates to `<flow>.flow.md`) or `flow-write` (applies a targeted prompt change) → optional `flow-review`
 - **Reference-only routine (no automation wanted):** `manifest-capture` offers `flow-write` or `flow-capture` when material is flow-like; only if the user insists does it record a clearly labeled **non-automated / reference routine** inside `.agents/reference/<topic>.ref.md`
 
 ## Status Lifecycle, Execution Modes, and Gates
@@ -76,7 +76,8 @@ Human confirmations happen in chat through two `gate` kinds:
 
 ### 2. [`manifest-capture`](../skills/manifest-capture/SKILL.md) — Supporting Facts, Rules, ADRs, and Flow Handoff
 
-- **Inputs:** `library/` files, a user prompt, or durable discoveries from the current session.
+- **Inputs:** `library/` files, a user prompt, or the current conversation, including knowledge shared entirely in chat. Infers the intent, topic, and source when clear; otherwise stops to ask.
+- **Session capture:** Uses the conversation as the primary source, asks the user to settle corrected or doubtful assumptions, and checks that the result stands on its own in a fresh session.
 - **Behavior:** Routes each fact to its single `.agents/` home (`reference/`, `rules/`, `adr/`, `findings/`), refreshes stale `reference/*.ref.md` mechanics, and runs fact-review only where certainty or authority requires it. Hands flow-like content to `flow-capture` or `flow-write` (recording a non-automated reference routine in `reference/` only if the user insists).
 - **Output:** Surgically created or updated `.agents/` files and synced `routing.rule.md` rows.
 
@@ -86,15 +87,15 @@ Human confirmations happen in chat through two `gate` kinds:
 - **Behavior:** Checks ADRs, `authority.rule.md`, references, and `library/` sources; asks short gap-filling questions only for genuinely needed essentials; writes short, human-readable bullet points following [`flows/README.md`](../flows/README.md) (flow-unique content only, unused sections left completely blank, fresh-session ready). Defaults to `status: draft` and `trigger: on-demand` in Create mode; preserves existing `status` and `trigger` in Change mode unless asked.
 - **Output:** New or surgically updated `.agents/flows/<flow>.flow.md` (plus `.agents/flows/<flow>/` only when helpers are genuinely needed) and refreshed `reference/*.ref.md` docs (updating `routing.rule.md` only for new or changed reference docs, never for flows).
 
-### 4. [`flow-capture`](../skills/flow-capture/SKILL.md) — Create or Update a Flow from Session or Run Evidence
+### 4. [`flow-capture`](../skills/flow-capture/SKILL.md) — Create or Refine a Flow from Session or Run Evidence
 
-- **Inputs:** Proven steps from the current session (**Create mode**), or lessons, workarounds, and `## Deviations` / `## Retro` from a session or `runs/<flow>/*.run.md` record (**Change mode**). Writes a scrubbed brief to `scratch/<flow>-capture.md` if context is too full to finish safely.
-- **Behavior:** Distills winning commands/filters, drops dead ends, tags `[seen]` vs `[assumed]`, scrubs and parameterizes live data, graduates reusable `scratch/` helpers into `.agents/flows/<flow>/` (or `scripts/`), shows a short capture brief, and asks targeted questions only for what evidence cannot prove (including mechanisms when unsure). Follows [`flows/README.md`](../flows/README.md) (plain bullet points, flow-unique content only, unused sections left completely blank).
-- **Output:** New or surgically updated `.agents/flows/<flow>.flow.md`, graduated helpers, refreshed `reference/*.ref.md` docs (updating `routing.rule.md` only for reference docs), and cleaned `scratch/` files.
+- **Inputs:** Proven steps from the current session (**Create mode**), or the chat conversation and `runs/<flow>/*.run.md` record after running an existing flow (**Change mode**). Writes a scrubbed brief to `scratch/<flow>-capture.md` if context is too full to finish safely.
+- **Behavior:** In Create mode, distills winning commands/filters and drops dead ends; in Change mode, compares `<flow>.flow.md` against the session and run record to surface misunderstandings/unclear wording, mistakes/retries, pitfalls, user corrections, and smoothness discoveries (stopping cleanly if nothing needs changing). Tags `[seen]` vs `[assumed]`, scrubs and parameterizes live data, graduates reusable `scratch/` helpers into `.agents/flows/<flow>/` (or `scripts/`), presents proposed updates for the user to approve, correct, or skip before editing, and asks targeted questions only for open gaps or doubtful assumptions. Follows [`flows/README.md`](../flows/README.md) (plain bullet points, flow-unique content only, unused sections left completely blank).
+- **Output:** New or surgically updated `.agents/flows/<flow>.flow.md` (tightening ambiguous wording in place where possible), graduated helpers, refreshed `reference/*.ref.md` docs (updating `routing.rule.md` only for reference docs), and cleaned `scratch/` files.
 
 ### 5. [`flow-review`](../skills/flow-review/SKILL.md) — Read-Only Flow and Diff Audit
 
-- **Inputs:** Always requires a target flow — resolved from an explicit flow input, a git-modified flow and its diff (**Diff mode**), or the flow run in the current session (**Full-flow mode**). Audits written flow definitions and helpers only; never grades runs in `runs/<flow>/`.
+- **Inputs:** Always requires a target flow — resolved from an explicit flow input, a git-modified flow and its diff (**Diff mode**), or the flow run in the current session (**Full-flow mode**). Audits written flow definitions and helpers only; never reviews what happened in a `run` (offers to switch to `flow-capture` if asked to learn from a run).
 - **Behavior:** Fresh-eyes audit (preferring a read-only subagent on complex flows) checking: (1) safety, gates, authority, ADRs, and status/trigger changes; (2) logical and business-logic correctness (primary focus in Diff mode); (3) duplicate-action recovery, non-default failure rules, and carry-over state; (4) secrets, leaked live data, and protected folders; (5) fresh-session executability, helpers, and checks; and (6) readability (plain bullets, no jargon), no duplicated repo/`flow-run`/reference rules, empty-section hygiene (no forced filler), links, and reference drift.
 - **Output:** Read-only `P0`–`P3` report in [`plain-speaker`](../personas/plain-speaker.agent.md) style with exact evidence, impact, and smallest suggested fixes, warning if an active or paused run exists in `runs/<flow>/`.
 
@@ -102,7 +103,7 @@ Human confirmations happen in chat through two `gate` kinds:
 
 - **Inputs:** `@`-mentioned `<flow>.flow.md`, plain name/match, or interactive picker (ordered with `production` and `trial` flows first).
 - **Behavior:** Checks ADR and `authority.rule.md` limits, enforces `status` and `supervised`/`autonomous` rules, checks unfinished runs, carry-over state (when non-blank), inputs, and preconditions (skipping blank sections cleanly), maintains the live run record `runs/<flow>/YYYY-MM-DD-HHmm.run.md`, executes steps with gates, default/inline failure rules, and the 3-step recovery protocol, runs checks, updates state from verified results, closes the run record, cleans disposable `scratch/` files, and offers post-run `inputs/` choices.
-- **Output:** Closed run record, updated carry-over state if applicable, deliverables in `outputs/` (or external systems), and a [`plain-speaker`](../personas/plain-speaker.agent.md) summary suggesting `flow-capture` for standing improvements and offering (with permission) to fix any `reference/*.ref.md` drift.
+- **Output:** Closed run record, updated carry-over state if applicable, deliverables in `outputs/` (or external systems), and a [`plain-speaker`](../personas/plain-speaker.agent.md) summary suggesting `flow-capture` to review run lessons and make future runs smoother, and offering (with permission) to fix any `reference/*.ref.md` drift.
 
 ## Model Routing and Delegation
 

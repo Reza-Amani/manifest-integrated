@@ -13,7 +13,7 @@ Examples: "process this morning's supplier invoices", "send the weekly status re
 Flows are operated through the `flow-*` skills (and [`explore`](../skills/explore/SKILL.md) for off-leash discovery) in [`skills/`](../skills/). See [`flow-lifecycle.ref.md`](../reference/flow-lifecycle.ref.md) for the full lifecycle, safety modes, recovery model, and change boundaries:
 
 - **`flow-run`** — runs a flow with status checks, in-chat confirmations, verification checks, live resumable run records, and optional carry-over state.
-- **`flow-capture`** — creates a flow from steps just run in a session, or updates an existing flow with proven lessons and helpers graduated from [`scratch/`](../../scratch/).
+- **`flow-capture`** — creates a flow from steps just run in a session, or refines an existing flow after a run by reviewing pitfalls, misunderstandings, and smoothness improvements with the user (including graduating helpers from [`scratch/`](../../scratch/)).
 - **`flow-write`** — creates a flow from a verbal description, or updates an existing flow from a prompt.
 - **`flow-review`** — read-only audit of a written flow (and its git diff, if modified) for safety, logic and business correctness, recovery, leaked data, readability, and fresh-session executability.
 

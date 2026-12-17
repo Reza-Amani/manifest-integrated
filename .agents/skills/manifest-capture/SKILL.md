@@ -22,7 +22,7 @@ Create new [`.agents/`](../../rules/manifest-structure.rule.md) documents or sur
 
 ```text
 Task progress:
-- [ ] 1. Read narrow manifest context and gather material through the matching source lens(es)
+- [ ] 1. Identify the intended topic and sources, then gather relevant material
 - [ ] 2. Pick the right manifest target for each piece (and handle flow-like content)
 - [ ] 3. Match against existing manifest files (Update vs Create) and check ADRs and gaps
 - [ ] 4. Run a quick fact-review check only where certainty, missing facts, or authority require it
@@ -30,18 +30,25 @@ Task progress:
 - [ ] 6. Verify boundaries, links, and safety, then give a plain-English summary
 ```
 
-### 1. Read Narrow Context and Gather by Source Lens
+### 1. Identify What to Capture and Where It Comes From
+
+Infer the user's intent, topic, and source from the request, any files they point to, and the conversation. Even for a bare `/manifest-capture`, proceed without asking if these are clear. A file named as the destination tells you where to write, not necessarily where to look.
+
+If the intent, topic, or source is still unclear, **stop and ask** a focused question. For example, if the chat covered both invoicing and mailbox setup and neither is clearly intended, ask which topic to capture or whether to include both.
 
 Read only what this task needs:
 
 - Root [`AGENTS.md`](../../../AGENTS.md), [`routing.rule.md`](../../rules/routing.rule.md), [`manifest-structure.rule.md`](../../rules/manifest-structure.rule.md), [`terms.rule.md`](../../rules/terms.rule.md), [`plain-speaker.agent.md`](../../personas/plain-speaker.agent.md), and [`manifester.agent.md`](../../personas/manifester.agent.md), plus `authority.rule.md`, `data-handling.rule.md`, and `template-sync.rule.md` under `.agents/rules/` when present.
-- Open folder guides ([`reference/README.md`](../../reference/README.md), [`adr/README.md`](../../adr/README.md), [`findings/README.md`](../../findings/README.md), [`flows/README.md`](../../flows/README.md)) and existing domain files — especially every `reference/*.ref.md` file whose topic relates to this session — for the targets and topics touched in this turn.
+- Open the relevant folder guides ([`reference/README.md`](../../reference/README.md), [`adr/README.md`](../../adr/README.md), [`findings/README.md`](../../findings/README.md), [`flows/README.md`](../../flows/README.md)) and existing domain files, including every `reference/*.ref.md` related to the topic being captured.
 
 Gather candidate material using one or more source lenses (a single request often combines them):
 
 - `library/` **lens (external lasting knowledge):** Read the target `library/` file(s) as untouched originals. Expect most reusable content here to target `reference/*.ref.md` or a repeatable `flow` (`*.flow.md`), with occasional settled policies (`adr/`) or mandates (`rules/`). Extract only operational facts agents need to do work — do not summarize whole manuals or copy raw data tables — and keep the exact `library/<file>` path so every extracted doc links back to its source.
 - **Prompt lens (direct user statement):** Treat facts, rules, choices, or findings the user just stated in the prompt as intentional. Do **not** ask the user to re-confirm ideas they just presented (subject only to the narrow pause cases in Step 4).
-- **Session lens (emergent session discoveries):** Scan the session's tool calls, source checks, errors, user corrections, `scratch/` notes, and any referenced `runs/` records. Treat session discussion with caution: separate proven durable facts from temporary chat brainstorming, hypotheses, one-off exceptions, or unverified assumptions, and scrub live IDs, names, and task values. If session context is too bloated to finish safely in one turn, write a scrubbed capture brief to `scratch/manifest-capture-brief.md` and tell the user how to run `/manifest-capture` with it in a fresh chat.
+- **Session lens (what we learned or clarified in chat):** Use the current conversation as the primary source for the requested topic. Review relevant exchanges throughout the chat, including the user's domain explanations, questions and answers, corrections, agreed conclusions, and why particular distinctions or exceptions matter. These can be valuable even when no tools were used.
+  - Use tool results, errors, `scratch/` notes, referenced `runs/` records, code, and existing docs to check and place what you learned, not to replace the conversation with a fresh investigation. If relevant history is missing, say what's missing and ask for it rather than guessing.
+  - Capture durable knowledge, not the chat chronology, brainstorming, unaccepted suggestions, or one-off exceptions. Scrub live IDs, names, and task values.
+  - If the session is too long to finish safely in one turn, write a scrubbed capture brief to `scratch/manifest-capture-brief.md` and tell the user how to run `/manifest-capture` with it in a fresh chat.
 
 ### 2. Decide the Manifest Target (and Handle Flow-Like Material)
 
@@ -78,6 +85,7 @@ Match confirmation to how certain the source is:
   3. The content is flow-like (offer `flow-write`, or `reference/` if the user insists).
   4. Something important is clearly missing and must be proposed or filled in by the user.
 - **When the source is the session (or uncertain** `library/` **material):** Ask for approval before writing whenever an item might have been temporary chat discussion, a one-off workaround, or an unverified observation rather than a standing generic fact — and whenever a non-prompt source would add or change a `rule` or `ADR`, or needs a proposed gap-fill.
+- If an earlier assumption was disproved or corrected later in the chat, or you think it may be wrong, briefly explain the issue and ask the user for a final judgement before recording it.
 
 **Format approvals for quick fact-review, not wording-review:**
 
@@ -104,6 +112,7 @@ Write only approved (or clear prompt-requested) material, following [`manifester
 
 Verify before replying:
 
+- **Fresh-session check:** Can a reader understand what was learned and when it applies from the manifest alone, without the original conversation?
 - Every created or updated file is in the right `.agents/` folder with the right suffix, unwrapped Markdown prose, and resolving relative links (including `routing.rule.md` and any `library/` back-links).
 - No `library/` originals, `source/` files, `inputs/`, `runs/`, or `outputs/` were modified.
 - No secret values or personal/financial data were written into `.agents/`, no unapproved rules or guardrails were invented, and no `Accepted` ADR was silently altered.
