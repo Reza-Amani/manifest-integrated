@@ -4,7 +4,7 @@ Workspaces of the **[`teach-me`](../skills/teach-me/SKILL.md) skill**, one folde
 
 ## The `teach-me` skill
 
-[`teach-me`](../skills/teach-me/SKILL.md) is a stateful, multi-session teaching workflow adapted from Matt Pocock's `teach` skill in [mattpocock/skills](https://github.com/mattpocock/skills) (also on [skills.sh](https://www.skills.sh/mattpocock/skills/teach)). It teaches this repo's code, systems, domain, and tools, or any other topic, and grounds repo topics in the manifest.
+[`teach-me`](../skills/teach-me/SKILL.md) is a stateful, multi-session teaching workflow adapted from Matt Pocock's `teach` skill in [mattpocock/skills](https://github.com/mattpocock/skills) (also on [skills.sh](https://www.skills.sh/mattpocock/skills/teach)). It has two flavours: world topics, taught from trusted outside sources and the manifest, and codebase topics (how a part of this repo works or how its modules are architected), taught only from the repo's code and docs.
 
 Start or continue a topic by invoking the skill yourself with `/teach-me <topic>`; agents do not start it on their own.
 

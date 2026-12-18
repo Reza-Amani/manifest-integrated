@@ -8,6 +8,7 @@
 - **Document usage:** Record common build, test, run, and maintenance commands in `.agents/reference/commands.ref.md` and one-time machine setup in `.agents/reference/setup.ref.md`.
 - **Keep secrets out:** Read credentials from environment variables; never hardcode secret values in scripts.
 - **Keep flow-only helpers with their flow:** If a script only exists to support one flow, put it in that flow's companion folder `.agents/flows/<flow>/` rather than here.
+- **`code-auto` task folders:** In a repo without `.agents/plans/` (such as a flows-only repo), [`code-auto`](../.agents/skills/code-auto/SKILL.md) keeps each small task in its own `scripts/<task>/` folder: the scripts plus `<task>.auto.md`, which holds their spec, how to run them, and the run log. Read it before changing those scripts.
 
 ## What does not belong here
 

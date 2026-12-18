@@ -21,6 +21,7 @@ Only include these when they add genuine value. Most records won't need them.
 - **Status** frontmatter (`active | superseded by LR-NNNN`): useful when an earlier understanding turns out to be wrong and is replaced.
 - **Evidence**: how the user demonstrated the understanding (a question answered, an exercise completed, prior experience cited). Useful when the claim might be revisited.
 - **Implications**: what this unlocks or rules out for future sessions. Worth recording when non-obvious.
+- **Code basis** (codebase topics): the files and short commit hash the understanding rests on, so it can be rechecked when the code changes.
 
 ## Numbering
 

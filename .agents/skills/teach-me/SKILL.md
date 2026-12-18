@@ -1,6 +1,6 @@
 ---
 name: teach-me
-description: "Teach the user a topic over multiple sessions (this repo's code, systems, domain, and tools, or anything else) through short interactive HTML lessons grounded in a mission, trusted sources, and this repo's manifest, keeping one workspace per topic in .agents/learning/<topic>/. Runs only when the user invokes /teach-me."
+description: "Teach the user a topic over multiple sessions through short interactive HTML lessons grounded in a mission, keeping one workspace per topic in .agents/learning/<topic>/. Two flavours: a world topic (a real-world skill or concept, taught from trusted outside sources and this repo's manifest) or a codebase topic (how a part of this repo works or how its modules are architected, taught only from the repo's code and docs). Runs only when the user invokes /teach-me."
 disable-model-invocation: true
 argument-hint: "What would you like to learn about?"
 ---
@@ -21,9 +21,18 @@ Treat `.agents/learning/<topic>/` as the teaching workspace, one dash-case folde
 
 At the start of each session, pick the topic folder as above, then read its `MISSION.md`, `NOTES.md`, `RESOURCES.md`, and `learning-records/` before teaching.
 
+## Flavours
+
+Each topic has one flavour, recorded in `MISSION.md`:
+
+- **World** (the default): a skill or concept from the real world. Sources are high-trust outside resources, plus this repo's docs when the topic touches the repo. The rest of this skill applies as written.
+- **Codebase**: a concept as it exists in this repo's code. It is either knowledge, such as how a filter works, or architecture, such as how the modules are structured and depend on each other. Sources are limited to the repo itself, and [Codebase Flavour](#codebase-flavour) overrides the rest of this skill where they differ.
+
+Pick the flavour from the request, and ask when it is unclear ("how filters work" may mean filters in general or this repo's filter). A topic keeps its flavour for life; a related concept of the other flavour is a separate topic.
+
 ## Learning In This Repo
 
-The workspace lives inside this repo's manifest, and many topics serve work in this repo: its code, systems, domain, flows, or tools. For those topics:
+The workspace lives inside this repo's manifest, and many topics serve work in this repo: its code, systems, domain, flows, or tools. For those topics, in either flavour:
 
 - **The manifest is the first trusted source.** Follow [`routing.rule.md`](../../rules/routing.rule.md) to open the matching ADRs and `reference/*.ref.md` docs, then check them against the code or `library/` originals they describe. List the repo files you taught from in `RESOURCES.md`, and cite them in lessons with relative links, as you would cite a web page.
 - **Use the project's words.** [`terms.rule.md`](../../rules/terms.rule.md) is the glossary for project vocabulary. Lessons use its terms with their defined meaning, and a topic glossary links to it instead of redefining them.
@@ -31,6 +40,21 @@ The workspace lives inside this repo's manifest, and many topics serve work in t
 - **Keep repo facts in their homes.** Cheat sheets summarize and link the manifest docs; they are never the only home of a fact about this repo. When a session reveals a durable fact, a project decision, or a stale or wrong manifest doc, tell the user and offer [`manifest-capture`](../manifest-capture/SKILL.md) or a direct fix.
 - **Practise without side effects.** Exercises that need code or trial runs work in `scratch/teach-me/<topic>/`. Teaching never changes `source/`, flows, the manifest outside the topic folder, or anything outside the repo unless the user asks.
 - **Keep the workspace safe to commit.** It is tracked with the manifest. Never copy secret values, credentials, or personal or financial data from `inputs/`, `runs/`, `outputs/`, or `library/` into it; point to the source instead.
+
+## Codebase Flavour
+
+A codebase topic teaches a concept as this repo implements it, so the repo is both the subject and the only source.
+
+- **Repo sources only.** Teach from the code (including tests, config, and scripts), the manifest (ADRs, `reference/*.ref.md`, `terms.rule.md`, plans, findings), `library/` originals, and git history. Do not search the web, and do not fill gaps from parametric knowledge: every claim about the code traces to a file you read this session. When a lesson needs background the repo does not hold (such as the maths behind a filter), say so and offer a separate world-flavour topic instead of filling the gap.
+- **Code is the truth for how it works.** ADRs and reference docs say why, and what was intended. When they disagree with the code, teach what the code does, show the gap, and handle it as in [Learning In This Repo](#learning-in-this-repo).
+- **Cite exact places.** Back each claim with a relative link to the file and its line range or symbol. Mark anything you inferred rather than read (from a name or a pattern, for example) as an inference.
+- **Pin to a commit.** Stamp each lesson and cheat sheet with the short commit hash it was built from. At the start of each session, check whether the files they cite have changed since then (for example `git diff --stat <hash> -- <paths>`), tell the user which lessons or cheat sheets may be stale, and refresh a cheat sheet before building on it.
+- **Shape the lesson to the concept.**
+  - *Knowledge* (how a part works): its inputs, steps, and outputs; one concrete example traced through the real code path; the edge cases the code handles; and the tests that pin the behaviour.
+  - *Architecture* (how parts fit together): each module's responsibility and boundary, the direction of dependencies, how data and control cross between modules, and the ADRs behind the shape. Draw diagrams in which every box names a real path and every arrow a real import, call, or message.
+- **Practise on the real code.** Use retrieval tasks: predict what a real snippet returns, trace a call path, name the module that owns a responsibility, choose where a change belongs, or find the line that does a job. Feedback shows the answer with its file and line. For automatic feedback, run existing tests that have no outside effects, or a small script in `scratch/teach-me/<topic>/`.
+- **Primary source.** The primary source a lesson recommends is the file or doc to read next.
+- **Community.** For wisdom, point to the people who own or maintain the code, as named in reference docs or git history, rather than outside forums.
 
 ## Philosophy
 

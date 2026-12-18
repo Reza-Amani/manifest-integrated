@@ -12,7 +12,7 @@ Material from this repository is used as follows:
 | --- | --- | --- |
 | `.agents/skills/sdd-epic/SKILL.md` | `grilling` | Adapted (via `manifest-template`'s `grill-to-master`) |
 | `.agents/skills/sdd-spec/SKILL.md` | `grilling`, `domain-modeling` | Adapted (via `manifest-template`'s `grill-to-spec`) |
-| `.agents/skills/teach-me/` | `teach` | Adapted from `skills/productivity/teach` at `349eb10` (renamed; workspace in `.agents/learning/<topic>/`; grounded in the manifest) |
+| `.agents/skills/teach-me/` | `teach` | Adapted from `skills/productivity/teach` at `349eb10` (renamed; workspace in `.agents/learning/<topic>/`; grounded in the manifest; adds a codebase flavour) |
 
 When adding more skills or docs derived from `mattpocock/skills`, append a row to the table above.
 

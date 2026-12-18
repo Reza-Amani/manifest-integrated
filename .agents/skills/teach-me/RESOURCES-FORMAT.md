@@ -26,6 +26,7 @@
 
 - **High-trust only.** Prefer primary sources, recognised experts, peer-reviewed work, and communities with strong moderation. If a resource is marketing dressed as education, leave it out.
 - **Repo files count as sources.** For topics about this repo, list the manifest docs, `library/` originals, and code you taught from, with relative links from the topic folder (for example `../../reference/<topic>.ref.md`).
+- **Codebase topics list repo files only.** Group Knowledge by role (entry points, core code, tests, docs and ADRs), and list under Wisdom the people who own or maintain the code. Record what the repo does not document under `## Gaps`.
 - **Annotate every entry.** A bare link is useless in three months. Add one line: what it covers and when to reach for it.
 - **Group by Knowledge / Wisdom.** Mirrors the philosophy in [SKILL.md](./SKILL.md). It is fine for a resource to appear in only one group.
 - **Surface gaps explicitly.** If no good resource exists for an area the mission needs, write a `## Gaps` section listing what is missing. This drives future search.

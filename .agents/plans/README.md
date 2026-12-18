@@ -26,7 +26,7 @@ For single-feature or day-scale coding tasks. All pre-implementation files are o
 - `<task>.spec.md` — intended behavior and scenarios in plain language (from [`sdd-spec`](../skills/sdd-spec/SKILL.md)). When skipped, `sdd-plan` or `sdd-criteria` embeds a brief `## Spec` section instead.
 - `<task>.planning.md` — detailed implementation plan (from [`sdd-plan`](../skills/sdd-plan/SKILL.md)).
 - `<task>.criteria.md` — behavioral and narrative criteria plus red tests when supported (from [`sdd-criteria`](../skills/sdd-criteria/SKILL.md)).
-- `<task>.auto.md` — orchestration checkpoint when run end to end through [`sdd-auto`](../skills/sdd-auto/SKILL.md).
+- `<task>.auto.md` — orchestration checkpoint when run end to end through [`sdd-auto`](../skills/sdd-auto/SKILL.md). For a small task run through [`code-auto`](../skills/code-auto/SKILL.md), it is the only file in the folder and holds the task's spec, optional plan and review, and run log.
 
 When to add each stage:
 
@@ -50,7 +50,7 @@ For multi-day coding tasks that need to be broken down into independent phases:
 
 ### Archive (`plans/archive/`)
 
-Created on demand when closing completed work. Move each finished task or epic folder into `archive/` as a whole, keeping its name, while active folders and `backlog.plan.md` stay in place.
+Created on demand when closing completed work. Move each finished task or epic folder into `archive/` as a whole, keeping its name, while active folders and `backlog.plan.md` stay in place. `code-auto` task folders are not archived: they stay in place so a later session finds the spec of the code they describe.
 
 ## Rules
 

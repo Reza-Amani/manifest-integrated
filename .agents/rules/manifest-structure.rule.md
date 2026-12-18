@@ -46,6 +46,8 @@ Application, library, or tool code. A target repo may rename or replace it with 
 
 Repo and manifest helper scripts, such as [`link-claude-skills.ps1`](../../scripts/link-claude-skills.ps1) / [`.sh`](../../scripts/link-claude-skills.sh). Use `.ps1` on Windows and `.sh` on macOS/Linux. A script that serves only one flow goes in that flow's companion folder instead.
 
+In a repo without `.agents/plans/` (such as a flows-only repo), each task run through [`code-auto`](../skills/code-auto/SKILL.md) gets its own `scripts/<task>/` folder holding its scripts and `<task>.auto.md`, the task's spec and run record. These folders are not archived.
+
 ### `library/`
 
 Original files brought in from outside the repo that carry lasting knowledge: manuals, contracts, policies, API specs, diagrams, scans, and reference spreadsheets. Keep them untouched as source material; extract agent-ready facts into `.agents/reference/`. `reference/` is the working copy; `library/` stays the original.
@@ -123,7 +125,7 @@ Role-specific agent focus and constraints (`<role>.agent.md`), with `name` and `
 
 ### `plans/`
 
-Coding specs, implementation plans, criteria, initial explorations, epics, and the backlog (`backlog.plan.md`). Flows and operational work do not go here. A quick coding task with no planning files creates nothing in `plans/`. When an initial exploration, spec, plan, or criteria file is created, that task gets its own folder under `plans/`; only `backlog.plan.md` and `archive/` sit directly in `plans/`. An agent creates a task folder only when the user asks. Which files each task keeps and how stages connect are set by [`plans/README.md`](../plans/README.md) and [`reference/sdd-lifecycle.ref.md`](../reference/sdd-lifecycle.ref.md). Suffixes: `*.initial.md`, `*.master.md`, `*.spec.md`, `*.planning.md`, `*.criteria.md`, `*.auto.md`. Completed work archives under `plans/archive/`. Human intent controls initial ideas and specs; link between stages instead of copying them.
+Coding specs, implementation plans, criteria, initial explorations, epics, and the backlog (`backlog.plan.md`). Flows and operational work do not go here. A quick coding task with no planning files creates nothing in `plans/`. When an initial exploration, spec, plan, or criteria file is created, that task gets its own folder under `plans/`; only `backlog.plan.md` and `archive/` sit directly in `plans/`. An agent creates a task folder only when the user asks. Which files each task keeps and how stages connect are set by [`plans/README.md`](../plans/README.md) and [`reference/sdd-lifecycle.ref.md`](../reference/sdd-lifecycle.ref.md). Suffixes: `*.initial.md`, `*.master.md`, `*.spec.md`, `*.planning.md`, `*.criteria.md`, `*.auto.md`. Completed work archives under `plans/archive/`, except a [`code-auto`](../skills/code-auto/SKILL.md) task folder, which holds only `<task>.auto.md` and stays in place. Human intent controls initial ideas and specs; link between stages instead of copying them.
 
 ### `findings/`
 
@@ -136,7 +138,7 @@ Workspaces of the [`teach-me`](../skills/teach-me/SKILL.md) skill, one dash-case
 ## Placement Rules
 
 1. Put application, library, or tool code in `source/` (or the ecosystem's standard layout).
-2. Put repo and manifest helper scripts in top-level `scripts/`.
+2. Put repo and manifest helper scripts in top-level `scripts/`. In a repo without `.agents/plans/`, a `code-auto` task keeps its scripts and `<task>.auto.md` together in `scripts/<task>/`.
 3. Put raw external files that carry lasting knowledge in `library/`, and data to process for a current or upcoming task in `inputs/`.
 4. Put finished deliverables in `outputs/`. Put a draft or handoff in `outputs/review/` only when a person asked to keep it as a file.
 5. Put flow run records and per-flow carry-over state in `runs/<flow>/`.
@@ -199,7 +201,7 @@ do noy ignore `.agents/`, unless for any team-related reason, manifest is not to
 | `plans/` | `<task>/` or `<epic>/` folders holding `*.initial.md`, `*.master.md`, `*.spec.md`, `*.planning.md`, `*.criteria.md`, `*.auto.md`; plus `backlog.plan.md` |
 | `findings/` | `YYYY-MM-DD-topic.md` |
 | `learning/` | `<topic>/` folders (inner layout set by the `teach-me` skill) |
-| `scripts/` | `<verb>-<noun>.ps1` / `.sh` |
+| `scripts/` | `<verb>-<noun>.ps1` / `.sh`; `code-auto` task folders `<task>/` holding `<task>.auto.md` (repos without `.agents/plans/`) |
 
 Every folder also keeps its `README.md`.
 

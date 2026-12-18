@@ -68,6 +68,8 @@ Use these exact names under `exempt_capabilities`. Exempting a capability covers
 | `findings` | `.agents/findings/**` | Findings row in `routing.rule.md`; `findings/` section and placement rule in `manifest-structure.rule.md` |
 | `claude-link` | `scripts/link-claude-skills.ps1`, `scripts/link-claude-skills.sh` | `.claude/` entry in `.gitignore`; `Claude skills link` term in `terms.rule.md`; Claude link notes in `AGENTS.md`, `manifest-structure.rule.md`, and `setup.ref.md` |
 
+`code-auto` belongs to no capability, so exempting `code` or `flows` keeps it: flows-only repos use it for small scripts, keeping its task folders under `scripts/<task>/`. Keep the `scripts/<task>/` notes in `manifest-structure.rule.md` and `scripts/README.md` even when `code` is exempted. Exempt the skill alone with `.agents/skills/code-auto/**` under `exempt_paths`.
+
 ## Individual Top-Level Paths (`exempt_paths`)
 
 Top-level work areas (`library/`, `inputs/`, `outputs/`) are exempted **individually** under `exempt_paths` rather than as one bundle, so a repo can keep one and drop another. When exempted, skip both the folder and its shared-file ripple effects:

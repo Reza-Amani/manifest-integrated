@@ -2,7 +2,7 @@
 
 This reference defines how coding work moves from user intent to shipped, documented code in an integrated repository. Every pre-implementation artifact is optional, so you run only the stages a task actually warrants while keeping clear boundaries between stages.
 
-A quick coding change that needs no exploration, spec, plan, or criteria file creates nothing under [`.agents/plans/`](../plans/). Invoking any `sdd-*` skill opens a dedicated dash-case folder under `.agents/plans/<task>/` (or `.agents/plans/<epic>/`), and all files for that work live inside that folder; see [`plans/README.md`](../plans/README.md). 
+A quick coding change that needs no exploration, spec, plan, or criteria file creates nothing under [`.agents/plans/`](../plans/). Invoking any `sdd-*` skill opens a dedicated dash-case folder under `.agents/plans/<task>/` (or `.agents/plans/<epic>/`), and all files for that work live inside that folder; see [`plans/README.md`](../plans/README.md). The lighter, self-contained [`code-auto`](../skills/code-auto/SKILL.md) also opens one, holding only `<task>.auto.md`.
 
 ## Artifacts and Roles
 
@@ -13,7 +13,7 @@ A quick coding change that needs no exploration, spec, plan, or criteria file cr
 | `<stem>.spec.md` | `sdd-spec` (or `sdd-auto`) | Optional | Plain-language intended behavior and scenarios |
 | `<stem>.planning.md` | `sdd-plan` | Optional | Cursor Plan Mode implementation steps; links to `<stem>.spec.md` or embeds `## Spec` |
 | `<stem>.criteria.md` | `sdd-criteria` | Optional | Behavioral and narrative acceptance criteria plus pre-implementation red test contract; links to spec source or embeds `## Spec` |
-| `<stem>.auto.md` | `sdd-auto` | `sdd-auto` runs only | Orchestration checkpoint: chosen stages, delegation log, review findings, and pending human checks |
+| `<stem>.auto.md` | `sdd-auto` or `code-auto` | Their runs only | `sdd-auto`: orchestration checkpoint with chosen stages, delegation log, review findings, and pending human checks. `code-auto`: the small task's spec, optional plan and review, and run log (its header names `code-auto`) |
 
 For a standalone task or newly explored feature, `<stem>` matches the folder name (`.agents/plans/<stem>/<stem>.*` — a future session turns `<stem>.initial.md` into `<stem>.spec.md` or `<stem>.master.md`). For an epic phase, `<stem>` is the exact numbered phase ID from `<epic>.master.md` inside the epic folder (`.agents/plans/<epic>/<01-phase-slug>.*`).
 
@@ -38,6 +38,7 @@ Any combination below is valid for a standalone task or a single epic phase (whe
 - **Plan-led (large or structural change):** prompt → `sdd-plan` → `sdd-implement` → `sdd-wrapup` _(optionally running_ `sdd-criteria` _after_ `sdd-plan` _before_ `sdd-implement`_)_
 - **Criteria-led (focused on heavy testing and acceptance criteria, small change that needs no prior planning):** prompt (or `sdd-spec`) → `sdd-criteria` → `sdd-implement` → `sdd-wrapup`
 - **Spec-led (tricky unexplored behavior, direct easy build):** `sdd-spec` → `sdd-implement` → `sdd-wrapup`
+- **Small task, light ceremony:** `code-auto` (judges the task simple or relatively complex, grills at `Light` or `Standard` depth accordingly, writes the spec into `<task>.auto.md`, plans and reviews only when relatively complex, implements against the spec with no tests or criteria, updates affected docs and routing, and does not archive; it also ships to flows-only repos, where its folder is `scripts/<task>/`). When a task outgrows it, `code-auto` stops and recommends `sdd-auto`.
 - **End-to-end managed:** `sdd-auto` (picks up a task or phase at any stage — a prompt, `.initial.md`, spec, plan, or criteria file, or the task folder — grills inline only when no spec exists, confirms the remaining optional stages — planning, criteria, post-implementation test run, and pre-wrapup reviewer — delegates chosen stages when the user invokes `delegator`, and wraps up)
 
 ## Grilling Depth
@@ -47,6 +48,8 @@ Any combination below is valid for a standalone task or a single epic phase (whe
 - `Deep` — walk every branch of the design tree one question at a time, stress-testing edge cases, failure and recovery behavior, and domain terms against [`terms.rule.md`](../rules/terms.rule.md) and [`adr/`](../adr/).
 - `Standard` **(default recommendation)** — ask one question at a time only about genuine trade-offs, unclear boundaries, and high-impact scenarios; infer straightforward details and list those assumptions before writing the file.
 - `Light` — ask only blocking essentials where guessing risks building the wrong thing (zero to a few questions); infer the rest and list assumptions before writing.
+
+`code-auto` does not ask: it uses `Light` for a simple task and `Standard` for a relatively complex one.
 
 Across all depths: look up facts in relevant `reference/*.ref.md` docs, ADRs, and the codebase rather than asking the user, reuse answers already settled earlier in the chat (or in `<stem>.initial.md`) without re-asking, and give a recommended answer with every question.
 
@@ -123,7 +126,7 @@ The user may give a verbal prompt or point at the task folder, any of its SDD fi
 - **A spec source, no implementation yet** → a gap check instead of grilling, then Step 2 offering only the stages whose artifacts are missing (Planning is not offered once criteria exist).
 - **Implementation started** → gap check, then Step 2 offering tests and reviewer only, then Step 5 continues the remaining work.
 - **Implementation finished** → Step 2 offering tests and reviewer only, then Step 6.
-- **`<stem>.auto.md` exists** → resume from it; an archived folder → reopen.
+- **`<stem>.auto.md` exists** → resume from it; an archived folder → reopen. A `<stem>.auto.md` written by `code-auto` is not resumed: its `## Spec` seeds Step 1 grilling, and the file becomes the `sdd-auto` checkpoint.
 
 Gap-check answers go into a standalone `<stem>.spec.md`, or into `<stem>.auto.md` when the spec is embedded in a plan or criteria file, so no second spec is ever written. When entering after implementation started, the baseline is the merge-base with the main branch (or the uncommitted changes on the main branch) so review and wrap-up see the task's whole delta. Naming the stages in the invocation skips the Step 2 question, so a run started from an existing spec, plan, or criteria file stops only for the pause conditions below.
 
@@ -166,4 +169,5 @@ The user may accept the recommended set or choose any combination (including ski
 - `sdd-plan` owns `<stem>.planning.md` only; it never edits `<stem>.spec.md`, `<stem>.criteria.md`, tests, or production code.
 - `sdd-criteria` owns `<stem>.criteria.md` and new pre-implementation tests; it never edits `<stem>.spec.md`, `<stem>.planning.md`, or production code.
 - `sdd-implement` owns production code, deferred tests, in-scope manifest updates, `scratch/<stem>/`, and completion status markers; it never silently edits spec/plan/criteria requirements and must explain and get user approval before editing pre-existing or criteria-authored tests.
+- `code-auto` owns `<task>.auto.md`, the task's code, `scratch/<task>/`, and the reference, flow, and routing updates the task makes necessary; it writes no tests or criteria, asks before editing an existing test or wiring a new script into a flow, and never archives.
 - `sdd-wrapup` owns proactive `reference/*.ref.md` updates and creation, remaining manifest updates (including fixes to flows affected by the task), checkbox closeout, scratch cleanup, and moving finished folders to `.agents/plans/archive/`; it never runs flows or tests or prompts the user to run tests.
