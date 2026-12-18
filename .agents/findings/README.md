@@ -28,7 +28,7 @@ Summarise sensitive data instead of copying it. Point to personal or financial r
 - System, subsystem, and account mechanics → [`reference/`](../reference/)
 - Repeatable domain procedures → [`flows/`](../flows/)
 - Multi-session plans and specs → [`plans/`](../plans/)
-- `teach` session records → [`learning/`](../learning/)
+- `teach-me` learning workspaces → [`learning/`](../learning/)
 - The log of a single flow run → [`runs/`](../../runs/)
 
 ## Promote durable insights

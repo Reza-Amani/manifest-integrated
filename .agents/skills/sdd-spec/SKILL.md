@@ -1,7 +1,7 @@
 ---
-
-## name: sdd-spec
-description: "Interview the user to stress-test a task or epic phase, sharpen domain terms against repo rules and ADRs, and write a plain-language behavioral spec to .agents/plans//.spec.md (or /<01-phase-slug>.spec.md). Use when turning a verbal prompt, .initial.md, or an epic phase into a spec, or when the user asks to grill a design or invokes /sdd-spec."
+name: sdd-spec
+description: "Interview the user to stress-test a task or epic phase, sharpen domain terms against repo rules and ADRs, and write a plain-language behavioral spec to .agents/plans/<stem>/<stem>.spec.md (or <epic>/<01-phase-slug>.spec.md). Use when turning a verbal prompt, <stem>.initial.md, or an epic phase into a spec, or when the user asks to grill a design or invokes /sdd-spec."
+---
 
 Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) — see [`THIRD_PARTY_NOTICES.md`](../../../THIRD_PARTY_NOTICES.md).
 

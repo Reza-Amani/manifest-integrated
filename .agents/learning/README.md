@@ -1,22 +1,20 @@
 # Learning
 
-Records of **`teach` skill sessions**. Use this folder to preserve what was taught, what examples and exercises were used, and what follow-up practice or open questions remain. These files are managed by the `teach` workflow rather than by general planning or reference skills.
+Workspaces of the **[`teach-me`](../skills/teach-me/SKILL.md) skill**, one folder per topic. Use this folder to preserve what was taught, what examples and exercises were used, and what follow-up practice or open questions remain. These files are managed by the `teach-me` skill rather than by general planning or reference skills.
 
-## The `teach` skill
+## The `teach-me` skill
 
-These records pair with Matt Pocock's `teach` skill, a stateful, multi-session teaching workflow on [skills.sh](https://www.skills.sh/mattpocock/skills/teach).
+[`teach-me`](../skills/teach-me/SKILL.md) is a stateful, multi-session teaching workflow adapted from Matt Pocock's `teach` skill in [mattpocock/skills](https://github.com/mattpocock/skills) (also on [skills.sh](https://www.skills.sh/mattpocock/skills/teach)). It teaches this repo's code, systems, domain, and tools, or any other topic, and grounds repo topics in the manifest.
 
-To start a session, open this folder (or a topic subfolder inside it) and ask your agent to use the `teach` skill on a topic. The skill may maintain its own workspace files (such as `MISSION.md`, `RESOURCES.md`, `learning-records/`, and `lessons/`) alongside the dated session records below.
+Start or continue a topic by invoking the skill yourself with `/teach-me <topic>`; agents do not start it on their own.
 
-## Naming
+## Layout
 
-Use dated, descriptive Markdown files:
-
-- `YYYY-MM-DD-topic.md`
+Each topic gets one dash-case folder, `<topic>/`, holding the files the skill defines: `MISSION.md`, `RESOURCES.md`, `NOTES.md`, `learning-records/`, `lessons/`, `cheatsheets/`, and `assets/`. See the skill's [Teaching Workspace](../skills/teach-me/SKILL.md#teaching-workspace) section for what each one holds and how its files are named.
 
 ## What belongs here
 
-- The topic and learning goal of a `teach` session.
+- The topic and learning goal of a `teach-me` session.
 - Key explanations, examples, and exercises used in the session.
 - Follow-up prompts, practice tasks, or open questions to revisit.
 

@@ -40,7 +40,7 @@ This architecture helps you mange your documentation, too. It is basically, a sh
     ├── personas/             # role-specific instructions (*.agent.md)
     ├── plans/                # coding specs, plans, criteria, epics, and backlog.plan.md
     ├── findings/             # dated analyses and investigations
-    └── learning/             # teach skill session records
+    └── learning/             # teach-me skill workspaces, one folder per topic
 ```
 
 Full placement rules, naming suffixes, and ignore conventions live in [`.agents/rules/manifest-structure.rule.md`](.agents/rules/manifest-structure.rule.md); canonical vocabulary lives in [`.agents/rules/terms.rule.md`](.agents/rules/terms.rule.md).
@@ -85,5 +85,5 @@ As `manifest-integrated` gains better skills, rules, personas, or conventions, u
 
 This project is licensed under the MIT License — see [`LICENSE`](LICENSE). Third-party material may be under separate terms; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-Parts of this template adapt or pair with [Matt Pocock's *Skills For Real Engineers](https://github.com/mattpocock/skills)* (`sdd-epic` and `sdd-spec` adapt `grilling` and `domain-modeling`, and `.agents/learning/` pairs with `teach`).
+Parts of this template adapt or pair with [Matt Pocock's *Skills For Real Engineers](https://github.com/mattpocock/skills)* (`sdd-epic` and `sdd-spec` adapt `grilling` and `domain-modeling`, and `teach-me` adapts `teach`, keeping its workspaces in `.agents/learning/`).
 

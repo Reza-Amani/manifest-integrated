@@ -23,7 +23,7 @@ The manifest should end smaller and sharper than it started. Work autonomously: 
   - run records and carry-over state in `runs/`;
   - task data in `inputs/`;
   - deliverables and review items in `outputs/`;
-  - `teach` session records in `.agents/learning/`.
+  - `teach-me` learning workspaces in `.agents/learning/`.
 - A flow is a procedure. You may fix its wording, links, and placement. A change to what it does (steps, inputs, gates, checks, trigger, or status) needs the user's agreement. Never edit a flow while a run of it is in progress.
 
 ## Procedure

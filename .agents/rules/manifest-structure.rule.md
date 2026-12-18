@@ -31,7 +31,7 @@ An integrated repo is a solo repo that does both coding and flows. It has one ma
     ├── personas/             # role-specific agent instructions (*.agent.md)
     ├── plans/                # specs, plans, epics, and backlog
     ├── findings/             # dated analyses and investigations
-    └── learning/             # teach skill session records
+    └── learning/             # teach-me skill workspaces, one folder per topic
 ```
 
 Every folder above has a short `README.md` that explains it. Create on-demand folders (`outputs/review/`, `.agents/plans/archive/`) only when needed. Git does not track empty folders, so a folder appears once it holds a real file; do not add placeholder files.
@@ -131,7 +131,7 @@ Dated records of point-in-time investigations, discrepancies, or root-cause anal
 
 ### `learning/`
 
-Dated records of `teach` skill sessions (`YYYY-MM-DD-topic.md`). The `teach` skill manages these files; do not put project decisions, mechanics, or plans here.
+Workspaces of the [`teach-me`](../skills/teach-me/SKILL.md) skill, one dash-case folder per topic (`<topic>/`), laid out by the skill. The `teach-me` skill manages these files; do not put project decisions, mechanics, or plans here.
 
 ## Placement Rules
 
@@ -148,7 +148,7 @@ Dated records of `teach` skill sessions (`YYYY-MM-DD-topic.md`). The `teach` ski
 11. Put reusable agent workflows in `.agents/skills/<skill>/SKILL.md`.
 12. Put role behavior in `.agents/personas/`.
 13. Put coding specs and plans in `.agents/plans/`. A planned task or epic gets its own folder, and `backlog.plan.md` stays directly in `.agents/plans/`. Create that folder only when the user asks. Quick coding work with no planning files, and all flows and operational work, stay out of `plans/`.
-14. Put dated investigations in `.agents/findings/` and `teach` session records in `.agents/learning/`.
+14. Put dated investigations in `.agents/findings/` and `teach-me` workspaces in `.agents/learning/<topic>/`.
 
 Keep each canonical fact in one place and link to it instead of copying it.
 
@@ -198,7 +198,7 @@ do noy ignore `.agents/`, unless for any team-related reason, manifest is not to
 | `personas/` | `<role>.agent.md` |
 | `plans/` | `<task>/` or `<epic>/` folders holding `*.initial.md`, `*.master.md`, `*.spec.md`, `*.planning.md`, `*.criteria.md`, `*.auto.md`; plus `backlog.plan.md` |
 | `findings/` | `YYYY-MM-DD-topic.md` |
-| `learning/` | `YYYY-MM-DD-topic.md` |
+| `learning/` | `<topic>/` folders (inner layout set by the `teach-me` skill) |
 | `scripts/` | `<verb>-<noun>.ps1` / `.sh` |
 
 Every folder also keeps its `README.md`.

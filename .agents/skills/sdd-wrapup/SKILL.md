@@ -1,7 +1,7 @@
 ---
-
-## name: sdd-wrapup
-description: "Close out a completed coding task, named epic phase, or finished epic in .agents/plans/: proactively update or create .agents/reference/*.ref.md docs, fix affected .agents/flows/*.flow.md procedures, tick plan/criteria/master/backlog checkboxes truthfully, clean scratch//, and archive finished folders to .agents/plans/archive/ without running tests or flows. Use when wrapping up finished coding work, archiving a completed task or epic, or invoking /sdd-wrapup."
+name: sdd-wrapup
+description: "Close out a completed coding task, named epic phase, or finished epic in .agents/plans/: proactively update or create .agents/reference/*.ref.md docs, fix affected .agents/flows/*.flow.md procedures, tick plan/criteria/master/backlog checkboxes truthfully, clean scratch/<stem>/, and archive finished folders to .agents/plans/archive/ without running tests or flows. Use when wrapping up finished coding work, archiving a completed task or epic, or invoking /sdd-wrapup."
+---
 
 # SDD Wrap-Up
 

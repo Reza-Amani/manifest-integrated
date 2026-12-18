@@ -1,7 +1,7 @@
 ---
-
-## name: sdd-criteria
-description: "Turn a plan, behavioral spec, verbal prompt, or single epic phase into behavioral and narrative acceptance criteria at .agents/plans//.criteria.md (or /<01-phase-slug>.criteria.md) plus verified pre-implementation red tests using existing test infrastructure, without editing specs, plans, or production code. Use when the user asks for acceptance criteria, pre-implementation red tests, verifiable completion checks, or invokes /sdd-criteria."
+name: sdd-criteria
+description: "Turn a plan, behavioral spec, verbal prompt, or single epic phase into behavioral and narrative acceptance criteria at .agents/plans/<stem>/<stem>.criteria.md (or <epic>/<01-phase-slug>.criteria.md) plus verified pre-implementation red tests using existing test infrastructure, without editing specs, plans, or production code. Use when the user asks for acceptance criteria, pre-implementation red tests, verifiable completion checks, or invokes /sdd-criteria."
+---
 
 # SDD Criteria
 

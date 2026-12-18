@@ -1,8 +1,8 @@
 ---
-
-## name: study-legacy
+name: study-legacy
 description: "Discover how a legacy codebase behaves around one topic and record it as a self-contained finding under `.agents/reference/legacy-docs/<legacy-repo>/<topic>.md`, compared against this repo's ADRs and reference docs. Use only when this repo and the legacy repo are both open in the same workspace and the user asks how the legacy code behaves, what it did around a topic, or how it differs from this repo."
 argument-hint: "Ask how the legacy code behaves around a topic, optionally naming the legacy repo"
+---
 
 # Study Legacy
 

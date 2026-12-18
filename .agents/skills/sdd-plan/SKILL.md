@@ -1,7 +1,7 @@
 ---
-
-## name: sdd-plan
-description: "Turn a behavioral spec, verbal prompt, or single epic phase into a Cursor Plan Mode implementation plan at .agents/plans//.planning.md (or /<01-phase-slug>.planning.md) without editing specs, adding criteria, or writing code. Use when the user asks to plan from a spec or prompt, create an implementation plan, or invokes /sdd-plan."
+name: sdd-plan
+description: "Turn a behavioral spec, verbal prompt, or single epic phase into a Cursor Plan Mode implementation plan at .agents/plans/<stem>/<stem>.planning.md (or <epic>/<01-phase-slug>.planning.md) without editing specs, adding criteria, or writing code. Use when the user asks to plan from a spec or prompt, create an implementation plan, or invokes /sdd-plan."
+---
 
 # SDD Plan
 

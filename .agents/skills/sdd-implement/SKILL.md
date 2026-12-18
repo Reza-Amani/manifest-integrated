@@ -1,7 +1,7 @@
 ---
-
-## name: sdd-implement
-description: "Build and verify a planned coding task or single epic phase from .planning.md, .criteria.md, and/or .spec.md, reproducing red criteria tests when present, enforcing production integrity and strict test protection, and updating affected reference docs on standalone closeout. Use when the user asks to implement a plan, criteria, or spec, build a phase, or invokes /sdd-implement."
+name: sdd-implement
+description: "Build and verify a planned coding task or single epic phase from <stem>.planning.md, <stem>.criteria.md, and/or <stem>.spec.md, reproducing red criteria tests when present, enforcing production integrity and strict test protection, and updating affected reference docs on standalone closeout. Use when the user asks to implement a plan, criteria, or spec, build a phase, or invokes /sdd-implement."
+---
 
 # SDD Implement
 
