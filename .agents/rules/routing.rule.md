@@ -24,7 +24,7 @@ Open a rule below only when the current task matches its trigger.
 
 - Adding, moving, renaming, or reorganizing files or editing `.agents/` (including `library/` vs `inputs/`) → [`manifest-structure.rule.md`](manifest-structure.rule.md)
 - Authoring, editing, or reviewing a rule file → [`rules/README.md`](README.md)
-- _(add scoped domain or language rules with concrete triggers here, e.g. "Editing_ `.c`_/_`.h` _files →_ `c-code.rule.md`_")_
+- _(add scoped domain or language rules with concrete triggers here, e.g. "Planning, writing criteria, implementing, debugging, or reviewing code or tests →_ `testing.rule.md`_" or "Editing_ `.c`_/_`.h` _files →_ `c-code.rule.md`_")_
 
 ## Task → ADRs
 
@@ -40,6 +40,7 @@ Read any `*.ref.md` row whose topic relates to the current session before explor
 - Authoring or reviewing a reference doc → [`reference/README.md`](../reference/README.md)
 - Setting up the repo on a new PC, including the `.claude/skills` link → [`reference/setup.ref.md`](../reference/setup.ref.md)
 - Spec-driven development (SDD) stages, optional artifacts, and `sdd-*` workflow → [`reference/sdd-lifecycle.ref.md`](../reference/sdd-lifecycle.ref.md)
+- Authoring, revising, or reviewing a project's `.agents/rules/testing.rule.md` testing policy (strong model + human guide and worked example) → [`reference/testing-rule-guide.ref.md`](../reference/testing-rule-guide.ref.md)
 - Flow lifecycle, authoring, execution, recovery, and `flow-*` / `explore` workflow → [`reference/flow-lifecycle.ref.md`](../reference/flow-lifecycle.ref.md)
 - How a legacy codebase behaved around a topic (legacy behaviour only, not this repo's intended behaviour; written by the `study-legacy` skill) → `reference/legacy-docs/<legacy-repo>/<topic>.md`, when present
 - _(add other technical reference docs like_ `commands.ref.md` _and subsystem, system, connector, and lifecycle docs under_ `reference/*.ref.md` _here. Any new document needs a trigger context here)_

@@ -1,11 +1,11 @@
 ---
 name: sdd-criteria
-description: "Turn a plan, behavioral spec, verbal prompt, or single epic phase into behavioral and narrative acceptance criteria at .agents/plans/<stem>/<stem>.criteria.md (or <epic>/<01-phase-slug>.criteria.md) plus verified pre-implementation red tests using existing test infrastructure, without editing specs, plans, or production code. Use when the user asks for acceptance criteria, pre-implementation red tests, verifiable completion checks, or invokes /sdd-criteria."
+description: "Turn a plan, behavioral spec, verbal prompt, or single epic phase into behavioral and narrative acceptance criteria at .agents/plans/<stem>/<stem>.criteria.md (or <epic>/<01-phase-slug>.criteria.md) plus the highest-value verification checks guided by .agents/rules/testing.rule.md — integration, simulator, HIL/on-device procedures, targeted pure-core unit tests only where justified, or zero new automated tests — without editing specs, plans, or production code. Use when the user asks for acceptance criteria, verification strategy, pre-implementation red tests, verifiable completion checks, or invokes /sdd-criteria."
 ---
 
 # SDD Criteria
 
-Turn intended behavior (and optional plan scope) into a plain-language acceptance contract (`<stem>.criteria.md`) plus verified pre-implementation **red** tests where supported. Owns `<stem>.criteria.md` and new pre-implementation tests only — never edit `<stem>.spec.md`, `<stem>.planning.md`, production code, flows, or manifest docs.
+Turn intended behavior (and optional plan scope) into a plain-language acceptance contract (`<stem>.criteria.md`) plus the **highest-value verification checks** guided by `.agents/rules/testing.rule.md` (when present) — preferring real integration, simulator, HIL, or on-device proof over unit tests, writing pre-implementation **red** automated tests only where they add durable signal, and accepting zero unit tests (or zero new automated tests) when justified. Owns `<stem>.criteria.md` and newly authored pre-implementation tests or HIL/harness scripts only — never edit `<stem>.spec.md`, `<stem>.planning.md`, production code, existing tests, flows, or manifest docs.
 
 ## 1. Resolve Target Repo, Inputs, and Spec Source
 
@@ -15,27 +15,35 @@ Turn intended behavior (and optional plan scope) into a plain-language acceptanc
   - `<stem>.planning.md` **exists, no** `<stem>.spec.md`**:** Build criteria from the plan's embedded `## Spec` section and link to `<stem>.planning.md`; do not write a second spec.
   - **Neither exists (verbal prompt or direct phase):** Ask brief clarifying questions only if too vague to verify safely (reuse settled answers from chat or `<stem>.initial.md` when present), then write a concise plain-language `## Spec` near the top of `<stem>.criteria.md` and build criteria from it.
 
-## 2. Study Manifest and Test Infrastructure
+## 2. Study Manifest, Testing Policy, and Verification Setup
 
-1. Read target `AGENTS.md` and `.agents/rules/routing.rule.md`, then open relevant `.agents/adr/*.adr.md`, `.agents/rules/` (including `terms.rule.md`), and `.agents/reference/*.ref.md` (especially `commands.ref.md` and affected subsystem refs) before inspecting raw code or tests.
-2. Inspect the repo's existing test setup: commands, config, nearby integration/E2E/API/CLI and unit tests, fixtures/helpers, layer ownership, relevant suite baseline, and external/environment limits. Note any unit-test limitations flagged in `<stem>.planning.md`.
-3. **Production-integrity rule:** Never trade production readability, performance, design integrity, code size, or speed for unit tests or coverage. Never edit production code — no hooks, wider visibility, exports, shims, or test-only paths — and never install a new test framework without user approval.
-4. Classify the change and record evidence:
-   - **Normal change:** Expressible through existing test architecture without invalidating all or effectively all of the relevant suite.
-   - **Test-invalidating redesign:** Deliberately replaces core boundaries so broadly that all or effectively all relevant existing unit tests become obsolete. Do not call merely difficult testing a redesign.
-   - **No suitable test infrastructure:** No existing framework or stable automated boundary can express the delta.
+1. Read target `AGENTS.md` and `.agents/rules/routing.rule.md`, then open **`.agents/rules/testing.rule.md` (when present)** alongside relevant `.agents/adr/*.adr.md`, `.agents/rules/` (including `terms.rule.md`), and `.agents/reference/*.ref.md` (especially `commands.ref.md` and affected subsystem refs) before inspecting raw code or tests.
+   - **When `.agents/rules/testing.rule.md` exists:** Treat it as the binding policy for verification hierarchy, module-level test expectations, unit-test bar, banned anti-patterns, test timing, HIL/on-device verification standards, and test-pruning policy.
+   - **When `.agents/rules/testing.rule.md` does not exist:** Apply value-first defaults — prioritize real integration, E2E, API, CLI, simulator, HIL, or on-device proof over unit tests; write unit tests only for non-trivial pure logic/invariants with little or no mocking; never write mock-heavy glue tests or chase coverage; accept zero unit tests (or zero new automated tests) when static checks, existing suites, or direct smoke/device checks cover the risk. Note in the handoff that authoring `.agents/rules/testing.rule.md` (per `.agents/reference/testing-rule-guide.ref.md`) with a strong model will tailor future runs.
+2. Inspect **all** available verification surfaces in the repo: build/typecheck/lint/sanitizer commands, integration/E2E/API/CLI suites, simulators, HIL or on-device harnesses and scripts, existing unit tests, fixtures/helpers, baseline health, and hardware/environment limits. Note verification considerations or test-pruning hints flagged in `<stem>.planning.md`.
+3. **Production-integrity rule:** Never trade production readability, performance, design integrity, code size, or speed for tests or coverage. Never edit production code — no hooks, wider visibility, exports, shims, or test-only paths — and never install a new test framework without user approval.
+4. **Select the verification strategy** per `.agents/rules/testing.rule.md` (a single task may combine tiers across different criteria, e.g., an integration test for CLI wiring, a pure-core unit test for a parser, and a HIL check for hardware timing):
+   - **Automated proof (pre-implementation red):** One or more criteria warrant automated tests through a stable, runnable boundary (integration, E2E, API, CLI, simulator, automated HIL, or a clearly justified pure-core unit/property test).
+   - **Automated proof (deferred to implementation):** Automated proof is warranted per `testing.rule.md`, but internal boundaries, signatures, or wiring are not settled enough to write red tests pre-implementation without guessing or freezing internal design; record an `Implement-time test note` instead.
+   - **HIL / on-device / human-executed primary:** Per `testing.rule.md`, the authoritative proof runs on a HIL rig, physical device, or live environment the agent cannot execute autonomously. Treat it as **first-class proof** (exact setup, build/flash/run command, inputs/stimuli, observable measurements/logs, pass/fail thresholds — plus in-repo HIL script updates when applicable); never substitute mock-heavy unit tests.
+   - **No new automated tests warranted:** Per `testing.rule.md` (or low-risk glue/wrapper/UI/config/script work already covered by static checks, existing regression suites, or a direct smoke/manual check). State the rationale clearly — zero new automated tests (or zero unit tests) is a normal, healthy outcome.
+   - **Test-invalidating redesign:** Core boundaries are deliberately replaced so broadly that all or effectively all relevant existing tests become obsolete (do not call merely difficult testing a redesign). Skip pre-implementation test authoring, name invalidated suites, and keep behavioral, narrative, build/lint, integration/HIL, and manual checks.
 
-## 3. Author and Verify Pre-Implementation Red Tests
+## 3. Select and Author Verification Checks
 
-Apply strictly by classification and whether `<stem>.planning.md` exists:
+Follow the verification hierarchy in `.agents/rules/testing.rule.md` (or value-first defaults when absent):
 
-- **Normal change WITH** `<stem>.planning.md`**:** Prefer **integration or high-level tests** through stable public boundaries first. Add a focused **unit test** only for an important remaining behavioral proof gap where planned boundaries and signatures are clear (state the gap it closes; never duplicate integration proof or write one test per function/branch/step).
-  - **Per-behavior deferral:** When a needed unit test is premature (internal interface/signature/boundary not yet settled, or testing requires test-only production changes), keep the normal-change classification, do not guess signatures, and add an `Implement-time unit-test note` specifying: deferral reason, required cases and observable outcomes, likely boundary/file if known, unresolved interface decision, interim proof (integration/command/inspection/manual check), and residual coverage gap. If a mandatory coverage gate conflicts, report the blocker rather than weakening the gate.
-- **Normal change WITHOUT** `<stem>.planning.md` **(spec or prompt only):** Write **high-level red tests** (integration, E2E, API, or CLI) if suitable infrastructure exists. **Never write unit tests without a plan**, so `sdd-implement` stays free to design internal module boundaries.
-- **Test-invalidating redesign:** Skip pre-implementation test authoring. Name the invalidated suite and reason; keep all behavioral, narrative, build/lint, regression, and manual checks in `<stem>.criteria.md`.
-- **No suitable test infrastructure:** Skip test authoring; write precise command-based or manual checks instead.
+- **Higher-level realistic boundaries first:** When automated proof is warranted and suitable infrastructure exists, prefer **integration, E2E, API, CLI, simulator, or automated HIL tests** through stable public boundaries. Do not duplicate that proof with lower-level unit tests.
+- **HIL / on-device / live-environment proof as first-class checks:** When hardware or live-environment verification is available and authoritative per `testing.rule.md`, give it primary attention in `<stem>.criteria.md`. Write crisp, repeatable procedures (exact commands, board/rig preconditions, inputs/stimuli, measurements or log assertions, pass/fail criteria). Author or extend runnable in-repo HIL/device harness scripts when the repo maintains them and the external contract is settled.
+- **Unit / property tests — high bar only:** Author a focused unit or property test **only** when **all** of the following hold:
+  1. `<stem>.planning.md` exists (**never write unit tests without a plan**, so `sdd-implement` stays free to design internal module boundaries).
+  2. `.agents/rules/testing.rule.md` allows unit tests for the touched module (or, if absent, the logic is non-trivial pure math, parsing/codec, state machine, or critical invariant that higher-level tests cannot cheaply cover exhaustively).
+  3. The test uses plain data inputs with **zero or trivial mocking** (never mock multiple collaborators, HAL/hardware registers, DB/API wrappers, or assert internal call order/counts; never write one test per function/branch/wrapper or chase coverage).
+  4. The target signature and boundary are already clear and unlikely to simplify during implementation — otherwise **defer** via an `Implement-time test note` specifying deferral reason, required cases and observable outcomes, likely boundary/file, unresolved interface decision, and interim proof. If a mandatory CI/coverage gate conflicts with production integrity, report the blocker rather than weakening the gate.
+- **Zero unit tests / zero new automated tests:** Do not invent tests just to fill a section. If higher-level tests, HIL/on-device checks, static checks, or existing regression suites already prove the change proportionally, skip authoring new automated tests and state why.
+- **Test-pruning scan (read-only proposal):** While inspecting touched modules, if you find existing unit tests that violate `.agents/rules/testing.rule.md` (sit in a "no unit tests" module, rely on heavy mocking, mirror internals, or duplicate existing integration/HIL proof), list them under **Test pruning candidates (requires user approval)** in `<stem>.criteria.md` with file path and reason. Never edit or delete existing tests during `sdd-criteria`.
 
-When authoring tests:
+When authoring runnable pre-implementation red tests:
 
 - Derive every assertion from intended post-change behavior; do not add characterization tests freezing old code. Keep preserve-current-behavior in narrative criteria or existing regression commands unless inseparable from the new behavior.
 - Cover key normal, boundary, error, permission, and retry/idempotency outcomes concisely using existing fixtures and patterns.
@@ -60,7 +68,7 @@ _(Omit whichever source does not exist. Link `<epic>.master.md` or `<stem>.initi
 
 ### Behavioral criteria
 
-- [ ] When <precondition/input> and <action>, <observable outcome> — **Proof:** `<test path / command / manual check>`.
+- [ ] When <precondition/input> and <action>, <observable outcome> — **Proof:** `<integration/HIL/device procedure / unit test path / command / manual check>`.
 - [ ] Cover normal, alternative, boundary, permission, failure, recovery, and preserve-current-behavior scenarios from the spec.
 
 ### Narrative and design criteria
@@ -68,25 +76,29 @@ _(Omit whichever source does not exist. Link `<epic>.master.md` or `<stem>.initi
 - [ ] <Concrete architecture, boundary, compatibility, migration, security, performance, or usability constraint> — **Proof:** code inspection / `<command or manual check>`.
 - [ ] Manifest updates applied during implementation/wrap-up: list affected or new `.agents/reference/*.ref.md`, `commands.ref.md`, `terms.rule.md`, `routing.rule.md`, affected `.agents/flows/`, and ADR candidates (or `None.`).
 
-### Pre-implementation test contract
+### Verification strategy
 
-- **Classification:** `Normal change` | `Test-invalidating redesign` | `No suitable test infrastructure` — short evidence.
-- **Authored red tests** _(or explicit skip reason + invalidated suite / infrastructure limit)_:
-  - `<path/to/test>` — covers <behavior> (if unit test, state distinct gap closed). Command: `<narrow cmd>`. Observed red result: `<exact expected failure>`.
-- **Deferred unit tests (`Implement-time unit-test note`):** _(Omit if none.)_
-  - `<behavior>`: why premature; required cases and desired observable outcomes; likely boundary/file; unresolved interface decision; interim proof; residual coverage gap.
-- **Existing regression commands:** `<commands>` _(listed separately; never presented as proof of the new delta)_.
+- **Testing policy:** [`.agents/rules/testing.rule.md`](../../rules/testing.rule.md) _(or `Default value-first heuristics — no testing.rule.md present`)_.
+- **Strategy & proof tiers:** `<Automated red | Deferred to implementation | HIL/on-device/human primary | No new automated tests | Test-invalidating redesign (may combine tiers)>` — concise rationale grounded in `testing.rule.md` (explicitly state why unit tests or new automated tests were omitted when omitted).
+- **Authored red tests / harness scripts:** _(or explicit skip reason + invalidated suite / policy rationale)_
+  - `<path/to/test>` — tier (`integration` | `simulator` | `HIL script` | `pure-core unit`), covers `<behavior>` (if unit test, state distinct gap closed beyond higher tiers). Command: `<narrow cmd>`. Observed red result: `<exact expected failure or "run on HIL/device during verification">`.
+- **Deferred tests (`Implement-time test note`):** _(Omit if none.)_
+  - `<behavior>`: tier; why deferred; required cases and desired observable outcomes; likely boundary/file; unresolved interface decision; interim proof.
+- **HIL / on-device / human verification procedures:** _(Omit or write `None.` When present, treat as first-class proof: exact setup/preconditions, build/flash/run command, inputs/stimuli, observable measurements/logs, and pass/fail thresholds.)_
+- **Test pruning candidates (requires user approval):** _(Omit if none.)_
+  - `<path/to/existing/test>` — why it violates `testing.rule.md` (mock-heavy glue, non-unit-tested module, redundant with integration/HIL, or obsolete) and recommended action (`remove` | `replace with integration/HIL`).
+- **Existing regression and static checks:** `<commands>` _(listed separately; never presented as proof of the new delta)_.
 
 ### Final validation
 
-- **Agent-executable checks:**
-  - [ ] `<build / typecheck / lint / migration / integration tests (before unit tests) / regression commands>`
-- **Human-required checks:** _(Omit or write `None.` if all checks are agent-executable; pending human checks are never passing evidence.)_
-  - [ ] <Exact steps and expected observable result>.
+- **Agent-executable checks (in `testing.rule.md` priority order):**
+  - [ ] `<build / typecheck / lint / sanitizers / integration or simulator tests / automated HIL / focused unit tests (if any) / regression commands>`
+- **HIL / on-device / human-required checks:** _(Omit or write `None.` if all checks are agent-executable; pending human/device checks are never passing evidence.)_
+  - [ ] <Exact setup, command/stimulus, and expected observable result>.
 ```
 
 ## 5. Handoff and Guardrails
 
-- **Standalone:** Report `<stem>.criteria.md` path, classification, authored test paths + narrow red command/result (or skip reason), any `Implement-time unit-test note` entries, and blockers. Suggest `sdd-implement` next without starting implementation.
-- **Under** `sdd-auto`**:** Return the criteria path, classification, authored test paths/commands/red results, deferred notes, human-required checks, and blockers to the main agent without asking for document approval or starting implementation.
-- **Strict boundary:** Edit only `<stem>.criteria.md` and new/extended pre-implementation test files. Leave `<stem>.spec.md`, `<stem>.planning.md`, `<stem>.initial.md`, `<epic>.master.md`, production code, flows, and manifest docs byte-for-byte unchanged.
+- **Standalone:** Report `<stem>.criteria.md` path, chosen verification strategy and proof tiers (including any intentional omission of unit tests), authored test/script paths + narrow red command/result (or skip reason), any `Implement-time test note` entries, HIL/on-device procedures, test pruning candidates (if any), blockers, and (if `.agents/rules/testing.rule.md` was absent) a brief note that authoring one per `.agents/reference/testing-rule-guide.ref.md` will tailor future runs. Suggest `sdd-implement` next without starting implementation.
+- **Under** `sdd-auto`**:** Return the criteria path, verification strategy, authored test paths/commands/red results, deferred notes, HIL/on-device/human checks, test pruning candidates, and blockers to the main agent without asking for document approval or starting implementation.
+- **Strict boundary:** Edit only `<stem>.criteria.md` and newly authored pre-implementation test or HIL harness files. Leave `<stem>.spec.md`, `<stem>.planning.md`, `<stem>.initial.md`, `<epic>.master.md`, production code, pre-existing tests, flows, and manifest docs byte-for-byte unchanged.

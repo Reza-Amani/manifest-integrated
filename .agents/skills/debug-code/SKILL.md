@@ -14,7 +14,7 @@ Debug one specific issue in the repository that contains the affected code. Pref
 
 ## 1. Load relevant context
 
-Read the issue and the authoritative behavior description. Read all relevant reference files for intended documented behaviour. If the issue, spec, plan, or code disagrees in a way that changes the scope or intended behavior, show the conflict and resolve it with the user before editing.
+Read the issue, the authoritative behavior description, `.agents/rules/testing.rule.md` (when present), and all relevant reference files for intended documented behaviour. If the issue, spec, plan, or code disagrees in a way that changes the scope or intended behavior, show the conflict and resolve it with the user before editing.
 
 ## 2. Establish a red-to-green check
 
@@ -38,7 +38,7 @@ Use one unique prefix such as `[DEBUG-a4f2]` for all temporary source markers. K
 
 ## 4. Fix and verify
 
-1. Where there is a suitable test seam, turn the minimal reproduction into a durable regression test and confirm it fails for the expected reason before changing production behavior. If no suitable seam exists, explain why and validate with the strongest available check.
+1. Follow `.agents/rules/testing.rule.md` (when present) to choose the right durable regression check: prefer the highest-value boundary (integration, CLI/API, simulator, or HIL harness test), or a mock-free pure-core unit test only where justified, and confirm it fails for the expected reason before changing production behavior. Do not force a brittle mock-heavy unit test just to have one; if no suitable automated seam exists or `testing.rule.md` favors hardware/manual proof, explain why and validate with the strongest available check.
 2. Make the smallest fix consistent with the intended behavior, ADRs, and architecture. Do not weaken existing tests or redefine behavior to make them pass.
 3. Verify that the regression test passes, rerun the original unminimised check, and run proportionate checks for adjacent behavior.
 

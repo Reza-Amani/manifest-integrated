@@ -10,7 +10,7 @@ Name rule files `<category>.rule.md`. Typical files in this folder include:
 - **`manifest-structure.rule.md`** — folder purposes, naming patterns, and placement rules for `.agents/` and top-level folders.
 - **`terms.rule.md`** — canonical project vocabulary used consistently across code, docs, and agent output.
 - **`template-sync.rule.md`** (in target repos) — tracks the last synced template commit, exempted capabilities/paths, and protected local customizations.
-- **Domain rules (per repo, as needed)** — such as `authority.rule.md` (what the agent may do alone vs with approval) or `data-handling.rule.md` (what may be committed vs redacted or pointed to).
+- **Domain rules (per repo, as needed)** — such as `authority.rule.md` (what the agent may do alone vs with approval), `data-handling.rule.md` (what may be committed vs redacted or pointed to), or `testing.rule.md` (project-specific verification hierarchy, module test map, unit-test bar, HIL/device checks, and test-pruning policy — authored with a strong model and the human per [`reference/testing-rule-guide.ref.md`](../reference/testing-rule-guide.ref.md)).
 
 ## Rules for rules
 

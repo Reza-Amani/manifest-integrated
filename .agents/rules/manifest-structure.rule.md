@@ -93,6 +93,7 @@ Project-wide rules and the routing map (`<category>.rule.md`).
 - Target repos add domain rules alongside these, for example:
   - `authority.rule.md` — what the agent may do alone, what needs approval, and what it must never do.
   - `data-handling.rule.md` — what may be committed, what must be redacted, and how binary or sensitive outputs are pointed to instead of stored.
+  - `testing.rule.md` — project-specific verification hierarchy, module test map, unit-test bar, HIL/on-device standards, and test-pruning policy (when coding is included; see [`testing-rule-guide.ref.md`](../reference/testing-rule-guide.ref.md)).
 
 ### `adr/`
 
@@ -104,6 +105,7 @@ Descriptive mechanics written for agents (`*.ref.md`): code subsystems, external
 
 - [`setup.ref.md`](../reference/setup.ref.md) — setting up the repo and tools on a new PC.
 - [`sdd-lifecycle.ref.md`](../reference/sdd-lifecycle.ref.md) — spec-driven development stages, optional artifacts, and `sdd-*` workflow (unless `code` is exempted).
+- [`testing-rule-guide.ref.md`](../reference/testing-rule-guide.ref.md) — how a strong model and the human author or revise a target repo's `.agents/rules/testing.rule.md`, including a complete example (unless `code` is exempted).
 - [`flow-lifecycle.ref.md`](../reference/flow-lifecycle.ref.md) — flow lifecycle, authoring, execution, recovery, and `flow-*` / `explore` workflow (unless `flows` is exempted).
 - `commands.ref.md` — build, test, run, and maintenance commands (when needed).
 - `legacy-docs/<legacy-repo>/<topic>.md` — self-contained findings on how a legacy codebase behaves, written by the [`study-legacy`](../skills/study-legacy/SKILL.md) skill (on demand). They describe the legacy code only, not this repo, so they use plain `.md` rather than `*.ref.md`.

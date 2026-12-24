@@ -16,7 +16,7 @@ When multiple repositories are open in one workspace, operate on the target repo
 1. Require the target branch name. If the user did not give one, ask. Offer the base of an open PR for this branch (`gh pr view --json baseRefName`) or the `github-pr-base-branch` git config as the suggestion; never assume `main`.
 2. Run `git fetch origin <target>`, then compare against the merge base: `git diff --name-status -M origin/<target>...HEAD`. The three-dot form matters because branches may be stacked on other feature branches.
 3. Note uncommitted changes and unpushed commits as warnings; they are not part of the PR. Review only the committed branch diff.
-4. Load the rules, ADRs, and `reference/*.ref.md` docs the changed paths need through [`routing.rule.md`](../../rules/routing.rule.md). Always include [`terms.rule.md`](../../rules/terms.rule.md) and any coding-standards rules routed for the touched languages.
+4. Load the rules, ADRs, and `reference/*.ref.md` docs the changed paths need through [`routing.rule.md`](../../rules/routing.rule.md). Always include [`terms.rule.md`](../../rules/terms.rule.md), `.agents/rules/testing.rule.md` (when present), and any coding-standards rules routed for the touched languages.
 
 ## 2. Deterministic checks
 
@@ -27,8 +27,8 @@ Run the repository's real verification commands from `.agents/reference/commands
 | Format / style | project formatter check | any file the diff touched |
 | Lint / static analysis | project linter or typechecker | findings in changed lines or files |
 | Build | project build for affected targets | errors or new warnings |
-| Unit tests | project unit test suite | any failure |
-| Integration / E2E | project integration, scenario, or end-to-end checks when applicable | any failure; note whether the scenario or test changed in this diff |
+| Integration / E2E / HIL | project integration, simulator, scenario, HIL, or end-to-end checks when applicable and runnable | any failure; note whether the scenario or test changed in this diff, and note any HIL/on-device checks pending human execution |
+| Unit tests | project unit test suite (when used per `.agents/rules/testing.rule.md`) | any failure |
 | Generated / protected paths | any rules governing generated or read-only directories | hand edits that violate project rules |
 | Release / config safety | any release-readiness or config check defined by the project | debug-only or unsafe options left enabled |
 
@@ -40,7 +40,7 @@ Review only lines the branch changed. Prefer a fresh subagent (adopting `.agents
 - **Terminology** matches [`terms.rule.md`](../../rules/terms.rule.md).
 - **ADRs and architecture:** layer and module boundaries, ownership, dependency direction, files in the right directory, and conformance with [`adr/`](../../adr/).
 - **Single source of truth and duplication** introduced by the diff.
-- **Tests:** new or changed behavior without a focused unit or integration test.
+- **Tests:** verification that misses the proof tier required by `.agents/rules/testing.rule.md` (when present), or newly added brittle, mock-heavy, or redundant unit tests. Do not warn on intentionally omitted unit tests when higher-level, HIL/on-device, or static/smoke proof satisfies `testing.rule.md`.
 - **Docs in sync (check only — do not apply fixes):** verify whether the diff drifted from `.agents/reference/*.ref.md` (including `.agents/reference/commands.ref.md` for changed commands, flags, config, or defaults, and subsystem references for changed mechanics or interfaces), affected `.agents/flows/*.flow.md` procedures (when flows exist), accepted ADRs in [`adr/`](../../adr/) (flag contradictions without editing), `.agents/plans/backlog.plan.md` (completed backlog items still unchecked), or introduced broken relative links in `.agents/`.
 
 High-signal filter: drop pre-existing issues, linter-catchable issues (the lint row covers them), style preferences, and anything you cannot point to in the code. Before reporting, re-read the code for each candidate and drop any that do not hold up. Quote the rule or ADR line for every standards or architecture warning.

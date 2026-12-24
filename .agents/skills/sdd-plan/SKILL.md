@@ -16,8 +16,8 @@ Research the repo and write a Cursor Plan Mode implementation plan (`<stem>.plan
 
 ## 2. Research Before Writing
 
-1. Read target `AGENTS.md` and `.agents/rules/routing.rule.md`, then open relevant `.agents/adr/*.adr.md`, `.agents/rules/` (including `terms.rule.md`), and `.agents/reference/*.ref.md` docs before inspecting raw source code.
-2. Verify affected files, symbols, call sites, and nearby tests directly in the repo; prefer facts over guesses. Nearby tests may inform feasibility and risks, but leave test-infrastructure discovery and test authoring to `sdd-criteria`.
+1. Read target `AGENTS.md` and `.agents/rules/routing.rule.md`, then open **`.agents/rules/testing.rule.md` (when present)** alongside relevant `.agents/adr/*.adr.md`, `.agents/rules/` (including `terms.rule.md`), and `.agents/reference/*.ref.md` docs before inspecting raw source code.
+2. Verify affected files, symbols, call sites, and nearby tests or verification harnesses directly in the repo; prefer facts over guesses. Use `.agents/rules/testing.rule.md` and nearby harnesses to keep module boundaries cleanly verifiable at the repo's preferred level (for example, keeping pure logic separable where pure-core tests apply, without adding test-only hooks), while leaving test-strategy selection and test authoring to `sdd-criteria`.
 3. Planning only — write no code or tests.
 
 ## 3. Choose Detail Level
@@ -76,7 +76,7 @@ Explicit non-goals and nearby code/call sites left untouched.
 
 ## Risks / things to watch
 
-Ordering constraints, compatibility traps, and known unit-test limitations (name the affected behavior, why unit proof is impractical without test-only production changes, a feasible alternative check, and residual risk for `sdd-criteria`).
+Ordering constraints, compatibility traps, and verification considerations for `sdd-criteria` (HIL/on-device or integration prerequisites, known testing constraints where unit proof would require test-only production changes, feasible alternative checks, or existing low-value unit tests on touched modules that conflict with `.agents/rules/testing.rule.md`).
 ```
 
 ## 5. Handoff and Guardrails
