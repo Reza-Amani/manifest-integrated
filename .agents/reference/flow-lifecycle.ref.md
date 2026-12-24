@@ -72,7 +72,7 @@ Human confirmations happen in chat through two `gate` kinds:
 ### 1. [`explore`](../skills/explore/SKILL.md) — Operational Discovery and Brainstorming
 
 - **Inputs:** Rough operational spark, painful existing flow, tool/vendor comparison, or existing exploration note.
-- **Behavior:** Off-leash, anti-sycophantic brainstorming grounded in current repo reality (flows, runs, references, `library/`) and web research; challenges premises, offers simpler (`0.1x`) and bolder (`10x`) alternatives, and separates user agreements from open suggestions and ruled-out ideas.
+- **Behavior:** Runs as the [`off-leash`](../personas/off-leash.agent.md) persona, with brainstorming grounded in current repo reality (flows, runs, references, `library/`) and web research; challenges premises, offers simpler (`0.1x`) and bolder (`10x`) alternatives, and separates user agreements from open suggestions and ruled-out ideas.
 - **Output:** `.agents/findings/YYYY-MM-DD-<topic>.md` (or `scratch/<topic>-explore.md` fallback) — never a premature flow, rule, or ADR.
 
 ### 2. [`manifest-capture`](../skills/manifest-capture/SKILL.md) — Supporting Facts, Rules, ADRs, and Flow Handoff

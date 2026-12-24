@@ -81,7 +81,7 @@ Top-level work areas (`library/`, `inputs/`, `outputs/`) are exempted **individu
 | `outputs/**` | `outputs/README.md`; `outputs/` and `outputs/review/` mentions in `AGENTS.md` and `manifest-structure.rule.md` |
 | `scratch/**` | `scratch/README.md`; `scratch/*` and `!scratch/README.md` in `.gitignore`; `scratch/` mentions in `AGENTS.md` and `manifest-structure.rule.md` |
 | `tomorrow.txt` | `/tomorrow.txt` in `.gitignore`; `tomorrow.txt` entry in `manifest-structure.rule.md` |
-| `.agents/skills/<name>/**` or `.agents/personas/<role>.agent.md` | The named skill or persona and its row in `routing.rule.md`. If `reviewer.agent.md` alone is exempted, also omit the optional persona references in `review-changes` and `sdd-lifecycle.ref.md`; keep their read-only review behavior. |
+| `.agents/skills/<name>/**` or `.agents/personas/<role>.agent.md` | The named skill or persona and its row in `routing.rule.md`. If `reviewer.agent.md` alone is exempted, also omit the optional persona references in `review-changes` and `sdd-lifecycle.ref.md`; keep their read-only review behavior. `explore` and `sdd-explore` depend on `off-leash.agent.md`; warn the user before exempting it while either skill stays. |
 
 ## Starter Template for Target Repos
 

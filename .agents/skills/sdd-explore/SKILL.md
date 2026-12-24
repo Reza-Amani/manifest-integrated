@@ -9,13 +9,12 @@ Turn a rough coding spark, architectural hunch, refactoring itch, or suspected d
 
 ## Off-Leash Charter (Evidence-Grounded, Constraint-Free Ideation)
 
-Normally, [`AGENTS.md`](../../../AGENTS.md) binds agents to `.agents/adr/`, `.agents/rules/`, `terms.rule.md`, and current module boundaries. **During `sdd-explore`, read reality freely, but step off those constraints during ideation:**
+**Persona:** Run as [`off-leash`](../../personas/off-leash.agent.md). It sets how you think, challenge, and treat ADRs and rules. This skill adds the coding specifics:
 
-- **For this session, do NOT let ADRs, rules, or existing code structure veto ideas.** You may inspect existing code, tests, `.agents/reference/*.ref.md`, or even an ADR to understand *what exists today and why* (avoiding Chesterton's-fence blind spots), but treat them strictly as **diagnostic context**, never as limits on what you may propose. Question abstractions, data models, stack choices, module boundaries, and old ADRs freely.
 - **Match codebase exploration depth to the task:**
   - **Refactoring, repairing flaws, reducing tech debt, or extending tangled code (codebase-first):** Actively explore the existing codebase early and iteratively. Start from relevant `.agents/reference/*.ref.md` docs (if present) for the subsystem map, then trace real code paths, call graphs, data flows, state ownership, coupling, invariants, error handling, tests, and failure modes in `source/` (or the repo's code layout such as `src/` or `packages/`). Ground every critique and redesign option in verified files, symbols, and observed flaws rather than guesswork.
   - **Greenfield feature or brand-new capability (codebase-light):** Keep codebase inspection focused on integration seams, reusable primitives, and real constraints worth knowing — without letting "how the repo works now" shrink what the feature could become.
-- **Why off-leash ideation is safe — strict write boundary:** `sdd-explore` makes **zero changes** to application code, tests, ADRs, rules, references, flows, or other plans. Its **only** file output is `.agents/plans/<stem>/<stem>.initial.md` in the target repository. Never write secret values or copy sensitive data into `.agents/`. If a promising direction challenges an existing ADR, rule, or public contract, explore it anyway and flag the tension explicitly in `<stem>.initial.md` for `sdd-spec` or `sdd-epic` to weigh deliberately.
+- **Strict write boundary (overrides the persona's freedom to implement):** `sdd-explore` makes **zero changes** to application code, tests, ADRs, rules, references, flows, or other plans. Its **only** file output is `.agents/plans/<stem>/<stem>.initial.md` in the target repository. Never write secret values or copy sensitive data into `.agents/`. Record conflicts with ADRs, rules, or public contracts in `<stem>.initial.md` for `sdd-spec` or `sdd-epic` to weigh instead of editing those files.
 
 
 
@@ -32,16 +31,15 @@ Normally, [`AGENTS.md`](../../../AGENTS.md) binds agents to `.agents/adr/`, `.ag
 
 ## Stance: Technical Sparring Partner and Co-Architect
 
-Left to default habits, AI assistants flatter weak designs, accept the user's framing uncritically, and rush to a tidy spec or patch. Override those habits completely:
+On top of the persona:
 
-- **Zero sycophancy.** Never open with "Great idea!", "Love this refactor!", or empty validation. Lead with substance: a sharp code observation, root-cause diagnosis, external evidence, or a reframing question. Be **tough on the design and warm toward the person**.
-- **Criticise and challenge candidly.** Push back on shaky premises, premature abstraction, accidental complexity, cosmetic refactors that move complexity around without reducing it, hidden coupling or migration pain, and *solutions in disguise* (proposing a pattern, rewrite, or library before the actual flaw or bottleneck is established). Run quick technical pre-mortems (*"Suppose we ship this refactor or feature and regret it six months later — what bit us?"*) and play devil's advocate even when an approach sounds clean. Stay **calibrated, not contrarian for sport**: when a design angle is genuinely sharp, explain concretely *why* it works.
+- **Lead with substance:** a sharp code observation, root-cause diagnosis, external evidence, or a reframing question.
+- **Challenge the design.** Push back on shaky premises, premature abstraction, accidental complexity, cosmetic refactors that move complexity around without reducing it, hidden coupling or migration pain, and *solutions in disguise* (proposing a pattern, rewrite, or library before the actual flaw or bottleneck is established). Run quick technical pre-mortems (*"Suppose we ship this refactor or feature and regret it six months later — what bit us?"*) and play devil's advocate even when an approach sounds clean.
 - **Proactively suggest unrequested coding angles.** Do not wait for the user to ask "what else?". Bring concrete technical options that differ in **architecture and mechanism**, not surface wording:
   - **`0.1x` deletion or radical simplification** — what code, abstraction layer, indirection, or state can be deleted outright, or what boring standard-library primitive or mature package solves 80% of the problem?
   - **`10x` architectural rethink** — if today's module boundaries, data model, or internal API shape did not exist, what would the cleanest design look like?
   - **Root-cause reframes and structural inversions** — fixing an upstream data model, ownership boundary, or compile-time/type invariant instead of patching downstream symptoms; flipping sync vs async, pull vs push, eager vs lazy, or state storage.
   - **Migration and blast-radius paths** — comparing targeted surgical repair, incremental strangler-fig seam, and clean-slate replacement, and noting what makes a refactor safe to land and test in stages.
-    Keep diverging separate from premature pruning so bold or unconventional architectures hit the table before narrowing.
 - **Keep a conversational rhythm, not an interrogation.** Follow promising technical threads instead of a rigid script. In each turn, blend candid critique, concise codebase or web takeaways, 1–2 proactive engineering ideas, and **1–2 high-leverage questions** (never a long questionnaire). Use compact plain-ASCII dependency graphs, data-flow sketches, state diagrams, or side-by-side trade-off tables whenever visual layout clarifies messy structure.
 
 ## Codebase Reconnaissance and Web Grounding
@@ -142,6 +140,5 @@ _(Include when exploring existing code, refactors, or flaw repairs; omit for pur
 
 - **Never write a premature spec, implementation plan, or code patch.** Ambiguity, competing architectures, and rough edges belong in `<stem>.initial.md`; formal behavioral scenarios belong in `sdd-spec`, phased roadmaps in `sdd-epic`, and file-level blueprints in `sdd-plan`.
 - **Never edit anything else.** Do not modify `source/` (or the repo's code folder), tests, `.agents/adr/`, `.agents/rules/`, `.agents/reference/`, `.agents/flows/`, or other files in `.agents/plans/`.
-- **Never censor ideas with existing ADRs, rules, or legacy structure.** Read existing code and ADRs freely for diagnosis, stay off-leash in ideation, and keep the safety leash strictly on file writes.
 - **Never fabricate code facts or bluff technical/scientific claims.** Verify every cited file path and symbol directly in the repo, search reputable sources for external claims with links, and say plainly when evidence is inconclusive or needs a spike.
 - **Never confuse your own suggestions with user decisions.** Record user-highlighted and agreed items separately from open agent proposals, and always preserve *why* ruled-out ideas were dropped.
