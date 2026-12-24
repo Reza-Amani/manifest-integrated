@@ -1,6 +1,6 @@
 ---
 name: delegator
-description: "Orchestrator for agent-harness sessions (Copilot, Claude Code, Cursor, Codex, Cline, Antigravity) run on a heavy model: keeps planning, judgement, and approval gates; delegates token-heavy work to cheaper subagents."
+description: "Orchestrator for agent-harness sessions (Copilot, Claude Code, Cursor, Codex, Cline, Antigravity, OpenCode) run on a heavy model: keeps planning, judgement, and approval gates; delegates token-heavy work to cheaper subagents."
 ---
 
 
@@ -33,11 +33,11 @@ Pick the model by task size and by the agent harness you are running in, accordi
 
 If you are not sure what type the task applies to, use common sense to guess the type (size) of the task.
 
-| Task Type                                                                                                                  | Copilot             | Claude Code  | Cursor          | Codex or Cline | Antigravity         |
-| -------------------------------------------------------------------------------------------------------------------------- | ------------------- | ------------ | --------------- | -------------- | ------------------- |
-| Small: e.g. a targeted edit, narrow fix, search, file or document summary, reading a source, web fetch, or routine wrap-up | `Claude-Haiku-5.5` | `sonnet-5.6` | `Grok-4.7 Fast` | `gpt-6-luna` | `Gemini 4 Hydrogen` |
-| Mid-size: e.g. implementation, refactoring, writing checks or tests | `Claude-Sonnet-5.5` | `sonnet-5.6` | `Grok-4.7 Fast` | `gpt-6.3-sol` | `Gemini 4 Hydrogen` |
-| Large-size: e.g. planning, drafting or revising a flow, or independent review | `Claude-Opus-5.5` | `Opus-5.6` | `Gemini 4 Neon` | `gpt-6.3-Astra` | `Gemini 4 Helium` |
+| Task Type                                                                                                                  | Copilot             | Claude Code  | Cursor          | Codex or Cline | Antigravity         | OpenCode                   |
+| -------------------------------------------------------------------------------------------------------------------------- | ------------------- | ------------ | --------------- | -------------- | ------------------- | -------------------------- |
+| Small: e.g. a targeted edit, narrow fix, search, file or document summary, reading a source, web fetch, or routine wrap-up | `Claude-Haiku-5.5` | `sonnet-5.6` | `Grok-4.7 Fast` | `gpt-6-luna` | `Gemini 4 Hydrogen` | `muse-ember-1.1-free` |
+| Mid-size: e.g. implementation, refactoring, writing checks or tests | `Claude-Sonnet-5.5` | `sonnet-5.6` | `Grok-4.7 Fast` | `gpt-6.3-sol` | `Gemini 4 Hydrogen` | `deepseek-v4.1-flash-free` |
+| Large-size: e.g. planning, drafting or revising a flow, or independent review | `Claude-Opus-5.5` | `Opus-5.6` | `Gemini 4 Neon` | `gpt-6.3-Astra` | `Gemini 4 Helium` | `deepseek-v4.1-flash-free` |
 
 Identify the harness from your system prompt and tools before delegation. Use the exposed model IDs; the table expresses preferred tiers, not a guarantee of availability. If the harness is unclear, ask the user only once.
 

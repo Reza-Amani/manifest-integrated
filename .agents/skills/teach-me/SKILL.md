@@ -19,7 +19,7 @@ Treat `.agents/learning/<topic>/` as the teaching workspace, one dash-case folde
 - `./assets/*`: Reusable **components** shared across lessons. See [Assets](#assets).
 - `NOTES.md`: A scratchpad for you to jot down user preferences, or working notes.
 
-At the start of each session, pick the topic folder as above, then read its `MISSION.md`, `NOTES.md`, `RESOURCES.md`, and `learning-records/` before teaching.
+At the start of each session, pick the topic folder as above, then read its `MISSION.md`, `NOTES.md`, `RESOURCES.md`, `learning-records/`, `cheatsheets/`, and the latest lesson in `lessons/` before teaching. List the filenames of the earlier lessons to see what has been covered, and open one only when the next lesson builds on it. A covered lesson is not proof of learning: when no learning record backs it, ask the user how it went.
 
 ## Flavours
 
