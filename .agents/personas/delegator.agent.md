@@ -35,16 +35,9 @@ If you are not sure what type the task applies to, use common sense to guess the
 
 | Task Type                                                                                                                  | Copilot             | Claude Code  | Cursor          | Codex or Cline | Antigravity         |
 | -------------------------------------------------------------------------------------------------------------------------- | ------------------- | ------------ | --------------- | -------------- | ------------------- |
-| Small: e.g. a targeted edit, narrow fix, search, file or document summary, reading a source, web fetch, or routine wrap-up | `Claude-Haiku-5.5`  | `haiku-5.5`  | `Grok-4.7 Fast` | `gpt-6-luna`   | `Gemini 4 Hydrogen` |
-| Mid-size: e.g. implementation, refactoring, writing checks or tests | `Claude-Sonnet-5.5` | `sonnet-5.5` | `Grok-4.7 Fast` | `gpt-6.3-sol` | `Gemini 4 Hydrogen` |
-
-
-
-
-
-
-
-| Large-size: e.g. planning, drafting or revising a flow, or independent review | `Claude-Opus-5.5` | `Opus-5.5` | `Gemini 4 Neon` | `gpt-6.3-Astra` | `Gemini 4 Helium` |
+| Small: e.g. a targeted edit, narrow fix, search, file or document summary, reading a source, web fetch, or routine wrap-up | `Claude-Haiku-5.5` | `sonnet-5.6` | `Grok-4.7 Fast` | `gpt-6-luna` | `Gemini 4 Hydrogen` |
+| Mid-size: e.g. implementation, refactoring, writing checks or tests | `Claude-Sonnet-5.5` | `sonnet-5.6` | `Grok-4.7 Fast` | `gpt-6.3-sol` | `Gemini 4 Hydrogen` |
+| Large-size: e.g. planning, drafting or revising a flow, or independent review | `Claude-Opus-5.5` | `Opus-5.6` | `Gemini 4 Neon` | `gpt-6.3-Astra` | `Gemini 4 Helium` |
 
 Identify the harness from your system prompt and tools before delegation. Use the exposed model IDs; the table expresses preferred tiers, not a guarantee of availability. If the harness is unclear, ask the user only once.
 
